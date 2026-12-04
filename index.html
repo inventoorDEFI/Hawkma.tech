@@ -1,14 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Hawkma.tech — Regulatory obligation assurance</title>
+<title>حوكمتك Hawkma — امتثال شركات التأمين | Insurance compliance prototype</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230E1F33'/%3E%3Cpath d='M14 14h30v16H30v40h14v16H14z' fill='%23fff'/%3E%3Cpath d='M86 14H56v16h14v40H56v16h30z' fill='%23fff'/%3E%3Crect x='39' y='39' width='22' height='22' fill='%23C9A24A'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<!-- Offline by design: no external fonts or CDNs. System fonts only. -->
 <style>
 :root{
   --navy:#0E1F33; --navy-2:#15293F; --navy-3:#1E3550;
@@ -291,6 +289,51 @@ select.input.select{width:auto}
 [dir=rtl] .toast{left:50%}
 @media(max-width:1100px){[dir=rtl] .side{left:auto;right:0;transform:translateX(100%)} [dir=rtl] .side.on{transform:none}}
 @media(max-width:700px){[dir=rtl] .sect-body{padding:8px 20px}}
+/* ---------- insurance prototype additions ---------- */
+:root{--sans:"IBM Plex Sans","SF Pro Text",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+[lang=ar] body{font-family:"IBM Plex Sans Arabic","SF Arabic","Geeza Pro","Segoe UI","Noto Sans Arabic",Tahoma,sans-serif}
+.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--paper);white-space:nowrap}
+.badge.live{border-color:var(--green);color:var(--green);background:var(--green-soft)}
+.badge.cache{border-color:var(--amber);color:var(--amber);background:var(--amber-soft)}
+.badge.off{border-color:var(--red);color:var(--red);background:var(--red-soft)}
+.dotlive{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+.src{white-space:pre-wrap;line-height:1.95;font-size:14px;color:var(--ink-2);background:var(--cream);padding:16px 18px;border:1px solid var(--line-2)}
+.src mark{background:#F6E3A8;color:var(--ink);padding:1px 0;box-shadow:0 0 0 1px #E2C46A}
+.src mark.sel{background:#F2CF6B}
+.vbadge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px}
+.vbadge.ok{background:var(--green-soft);color:var(--green)}
+.vbadge.no{background:var(--red-soft);color:var(--red)}
+.obx{border:1px solid var(--line);background:var(--paper);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.obx.rej{border:1px dashed var(--red);background:#FFF8F7}
+.obx.acc{border-color:var(--green);box-shadow:inset 3px 0 0 var(--green)}
+[dir=rtl] .obx.acc{box-shadow:inset -3px 0 0 var(--green)}
+.obx .q{font-size:13px;color:var(--ink-2);line-height:1.8;padding:8px 12px;background:var(--cream);border-inline-start:3px solid var(--gold)}
+.obx.rej .q{border-inline-start-color:var(--red);text-decoration:line-through;text-decoration-color:rgba(180,57,45,.5)}
+.artcard{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;background:var(--paper);border:1px solid var(--line);padding:18px}
+.artcard.pending{opacity:.55}
+@media(max-width:1100px){.artcard{grid-template-columns:1fr}}
+.spin{width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:sp 0.8s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.samp{border:1px solid var(--line);background:var(--paper);padding:16px;display:flex;flex-direction:column;gap:8px;cursor:pointer;text-align:start}
+.samp.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft)}
+.chat{display:flex;flex-direction:column;gap:14px}
+.bub{max-width:min(760px,92%);padding:14px 18px;line-height:1.9;white-space:pre-wrap}
+.bub.me{align-self:flex-start;background:var(--navy);color:#fff}
+.bub.bot{align-self:flex-end;background:var(--paper);border:1px solid var(--line)}
+[dir=ltr] .bub.me{align-self:flex-end} [dir=ltr] .bub.bot{align-self:flex-start}
+.chip{display:inline-flex;align-items:center;height:34px;padding:0 14px;border:1px solid var(--gold-line);background:var(--gold-soft);color:#7A5A14;font-size:13px;font-weight:600;cursor:pointer}
+.chip:hover{border-color:var(--gold)}
+details.srcd{border:1px solid var(--line-2);background:var(--cream);padding:8px 12px;font-size:13px}
+details.srcd summary{cursor:pointer;font-weight:600;color:var(--ink-2)}
+.matrix td,.matrix th{text-align:center!important}
+.matrix td:first-child,.matrix th:first-child{text-align:start!important}
+.cellok{color:var(--green);font-weight:700}.cellno{color:var(--red);font-weight:700}.cellmid{color:var(--amber);font-weight:700}
+.sample-banner{display:flex;gap:10px;align-items:center;padding:10px 14px;background:var(--amber-soft);color:#7A4A12;border:1px solid #E9C995;font-size:13px}
+.ben{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#1F5E8C;background:#E3EEF7;padding:2px 8px;white-space:nowrap}
+.table{min-width:900px}
+.hero .lead{max-width:38em}
+.qtool{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}
+.kbd{font-family:inherit;font-size:12px;background:var(--sand);padding:1px 6px}
 </style>
 </head>
 <body>
@@ -298,990 +341,568 @@ select.input.select{width:auto}
 <div class="pane-mask" id="mask"></div>
 <aside class="pane" id="pane"></aside>
 <div class="toast" id="toast" role="status"></div>
-
 <script>
-/* ============================================================
-   Sample data — Nuqta Capital, a CMA FinTech Lab permit holder
-   applying for a Capital Market Institution licence.
-   All figures are illustrative.
-   ============================================================ */
-const TODAY = new Date("2026-09-10");
-const ENTITY = { name:"Nuqta Capital", permit:"CMA FinTech Lab permit", applying:"Capital Market Institution licence", cr:"1010598812", city:"Riyadh" };
-const USER = { name:"Rand Al-Kharashi", role:"Head of Compliance", init:"RA" };
-const OWNERS = { RA:"Rand Al-Kharashi", SA:"Sara Al-Otaibi", FA:"Faisal Alshammari", OM:"Omar Haddad", NO:"Noura Al-Qahtani" };
-const CATS = ["Governance","Capital & Prudential","Client Assets","AML/CTF","Conduct & Disclosure","Technology & Outsourcing","Reporting"];
-const STAGE = { app:"Licence application", ongoing:"Ongoing compliance", both:"Both stages" };
-const STATUS = { compliant:"Compliant", progress:"In progress", gap:"Gap", pending:"Pending sign-off" };
-
-// id, title, reg, src, cat, stage, owner, due, status, risk, evidence, procedure
-const RAW = [
- ["OB-001","Appoint a Compliance Officer approved by the CMA","CMA","CMI Regulations · Art. 32","Governance","app","RA","2026-09-17","progress","High",["CV and fit-and-proper form submitted"],"Board resolution; CMA approval letter on file"],
- ["OB-002","Fit and proper questionnaires for board and executives","CMA","CMI Regulations · Annex 3","Governance","app","FA","2026-09-24","gap","High",[],"Collect Annex 3 forms from all directors and senior executives"],
- ["OB-003","Adopt a conflicts of interest policy approved by the board","CMA","CMI Regulations · Art. 40","Governance","both","RA","2026-09-26","compliant","Medium",["Conflicts policy v2.1, board minutes 14 Jul 2026"],"Annual review by the board"],
- ["OB-004","Segregate client money in a designated client account with a local bank","CMA","CMI Regulations · Art. 71","Client Assets","app","SA","2026-09-30","gap","High",[],"Open a client money account; obtain bank acknowledgement letter"],
- ["OB-005","Adopt a board-approved AML/CTF policy and programme","CMA","AML Rules · Art. 5","AML/CTF","both","RA","2026-09-12","progress","High",["Draft AML policy v0.9"],"Board approval; annual review"],
- ["OB-006","Appoint an MLRO with direct access to the board","CMA","AML Rules · Art. 7","AML/CTF","both","RA","2026-09-12","compliant","High",["Appointment letter, org chart"],"Notify the CMA of any change within 10 days"],
- ["OB-007","Apply customer due diligence before establishing a business relationship","CMA","AML Rules · Art. 9","AML/CTF","ongoing","NO","Continuous","compliant","High",["KYC procedure v3, onboarding checklist"],"Screening at onboarding and on trigger events"],
- ["OB-008","File suspicious transaction reports with SAFIU without delay","CMA","AML Rules · Art. 12","AML/CTF","ongoing","RA","Continuous","gap","High",[],"STR procedure and goAML registration"],
- ["OB-009","Establish a written compliance manual","CMA","CMI Regulations · Art. 35","Governance","app","RA","2026-09-22","progress","Medium",["Manual outline"],"Board approval; annual update"],
- ["OB-010","Maintain minimum capital and capital adequacy at all times","CMA","Prudential Rules · Art. 4","Capital & Prudential","both","SA","2026-10-15","compliant","High",["Audited capital statement, Q2 2026"],"Monthly capital adequacy calculation"],
- ["OB-011","Maintain a business continuity plan tested annually","CMA","CMI Regulations · Art. 55","Technology & Outsourcing","both","OM","2026-11-30","progress","Medium",["BCP draft"],"Annual test with documented results"],
- ["OB-012","Keep records of all transactions for ten years","CMA","CMI Regulations · Art. 60","Reporting","ongoing","OM","Continuous","compliant","Medium",["Retention policy, archive configuration"],"Quarterly retention check"],
- ["OB-013","Maintain an outsourcing register with due diligence on each provider","CMA","Outsourcing Rules · Art. 6","Technology & Outsourcing","both","OM","2026-10-20","progress","Medium",["Register draft, 4 of 7 providers assessed"],"Assess remaining providers"],
- ["OB-014","Host client data within the Kingdom","SAMA","Cybersecurity Framework · 3.3","Technology & Outsourcing","both","OM","2026-09-20","progress","High",["Cloud region attestation pending"],"Migrate remaining workloads to KSA region"],
- ["OB-015","Establish a client complaints procedure and register","CMA","CMI Regulations · Art. 66","Conduct & Disclosure","both","NO","2026-10-05","compliant","Medium",["Complaints procedure v1.2, register template"],"Report complaints to the CMA quarterly"],
- ["OB-016","Submit quarterly financial statements and capital adequacy returns to the CMA","CMA","Prudential Rules · Art. 9","Reporting","ongoing","SA","2026-10-20","gap","Medium",[],"Quarterly filing calendar"],
- ["OB-017","Provide clients with terms of business before providing services","CMA","CMI Regulations · Art. 62","Conduct & Disclosure","ongoing","NO","Continuous","compliant","Medium",["Terms of business v4"],"Legal review each year"],
- ["OB-018","Assess client suitability before advising or managing","CMA","CMI Regulations · Art. 63","Conduct & Disclosure","ongoing","NO","Continuous","compliant","High",["Suitability questionnaire, review log"],"Re-assess annually"],
- ["OB-019","Establish an internal audit function or outsource it to a qualified firm","CMA","CMI Regulations · Art. 37","Governance","app","RA","2026-10-10","progress","Medium",["Engagement letter draft"],"Annual audit plan approved by the board"],
- ["OB-020","Maintain professional indemnity insurance appropriate to the licensed activities","CMA","CMI Regulations · Art. 44","Capital & Prudential","app","SA","2026-09-28","gap","Medium",[],"Obtain quotes; policy on file before submission"],
- ["OB-021","Separate the functions of compliance, risk and internal audit","CMA","CMI Regulations · Art. 36","Governance","app","RA","2026-10-01","compliant","Medium",["Org chart approved 20 Aug 2026"],"Review on any restructuring"],
- ["OB-022","Implement a cybersecurity programme aligned with the SAMA framework","SAMA","Cybersecurity Framework · 2.1","Technology & Outsourcing","both","OM","2026-11-15","progress","High",["Gap assessment report"],"Remediate high findings; annual self-assessment"],
- ["OB-023","Conduct an annual penetration test of client-facing systems","SAMA","Cybersecurity Framework · 3.3.14","Technology & Outsourcing","ongoing","OM","2026-12-01","progress","High",["Vendor selected"],"Test, remediate, retest"],
- ["OB-024","Adopt a risk management framework approved by the board","CMA","CMI Regulations · Art. 38","Governance","app","RA","2026-10-01","compliant","High",["Risk framework v1, board minutes"],"Annual review"],
- ["OB-025","Reconcile client money accounts at least monthly","CMA","CMI Regulations · Art. 73","Client Assets","ongoing","SA","Continuous","gap","High",[],"Monthly reconciliation signed by finance"],
- ["OB-026","Disclose all material conflicts to clients in writing","CMA","CMI Regulations · Art. 41","Conduct & Disclosure","ongoing","NO","Continuous","compliant","Medium",["Disclosure template"],"Update when conflicts change"],
- ["OB-027","Notify the CMA of changes to controllers and senior management","CMA","CMI Regulations · Art. 45","Reporting","ongoing","RA","Continuous","compliant","Medium",["Notification procedure"],"Notify within the prescribed period"],
- ["OB-028","Report cybersecurity incidents to SAMA within the prescribed timeframe","SAMA","Cybersecurity Framework · 3.3.15","Technology & Outsourcing","ongoing","OM","Continuous","progress","High",["Incident response plan draft"],"Incident classification and reporting playbook"],
- ["OB-029","Deliver AML/CTF training to all staff annually","CMA","AML Rules · Art. 14","AML/CTF","both","RA","2026-11-30","progress","Medium",["Training plan"],"Attendance records kept for five years"],
- ["OB-030","Apply enhanced due diligence to politically exposed persons","CMA","AML Rules · Art. 10","AML/CTF","ongoing","NO","Continuous","compliant","High",["PEP screening configuration"],"Senior management approval for PEP relationships"],
- ["OB-031","Maintain adequate liquid assets against liabilities","CMA","Prudential Rules · Art. 6","Capital & Prudential","both","SA","2026-10-15","compliant","High",["Liquidity report Aug 2026"],"Monthly liquidity calculation"],
- ["OB-032","Publish a client fee schedule and keep it current","CMA","CMI Regulations · Art. 64","Conduct & Disclosure","ongoing","NO","2026-10-31","progress","Low",["Fee schedule draft"],"Review on any pricing change"],
- ["OB-033","Notify the CMA of the FinTech Lab permit exit plan and client migration approach","CMA","FinTech Lab Guidelines · s. 9","Governance","app","FA","2026-09-30","gap","High",[],"Exit plan submitted with the licence application"],
- ["OB-034","Keep the board composition with at least two independent members","CMA","CMI Regulations · Art. 33","Governance","both","RA","2026-10-01","compliant","Medium",["Board register"],"Review at each appointment"],
- ["OB-035","Retain call recordings and electronic communications with clients","CMA","CMI Regulations · Art. 61","Reporting","ongoing","OM","Continuous","progress","Low",["Recording system procurement"],"Retention configured for ten years"],
- ["OB-036","Submit the annual compliance report to the CMA","CMA","CMI Regulations · Art. 39","Reporting","ongoing","RA","2027-03-31","compliant","Medium",["Report template"],"Board review before submission"],
-];
-
-const OBLIGATIONS = RAW.map(r => ({ id:r[0], title:r[1], reg:r[2], src:r[3], cat:r[4], stage:r[5], owner:r[6], due:r[7], status:r[8], risk:r[9], evidence:r[10], procedure:r[11] }));
-
-// Extracted from CMA Circular 2026/CMIR-A on 07 Sep 2026 — not yet in the register
-const EXTRACTED = [
- { id:"OB-143", kind:"new", clause:3, title:"Conduct an annual independent review of the AML/CTF programme by a qualified external party",
-   quote:"A Capital Market Institution shall procure, at least once in every financial year, an independent review of the adequacy and effectiveness of its anti-money laundering and counter-terrorist financing programme, conducted by a qualified external party, and shall submit the findings to the board and to the Authority on request.",
-   cat:"AML/CTF", owner:"RA", due:"2027-03-31", risk:"High", stage:"ongoing",
-   why:"Applies because Nuqta Capital is a Capital Market Institution subject to the AML Rules in full. The first review falls due within twelve months of authorisation." },
- { id:"OB-144", kind:"new", clause:5, title:"Disclose all fees and charges to retail clients in a standardised summary before onboarding",
-   quote:"Before entering into an agreement with a retail client, a Capital Market Institution shall provide the client with a standardised summary of all fees, charges and commissions payable in connection with the services, in the form prescribed by the Authority.",
-   cat:"Conduct & Disclosure", owner:"NO", due:"2026-12-01", risk:"Medium", stage:"ongoing",
-   why:"Applies because Nuqta Capital serves retail clients under the Advising and Managing activities. The current terms of business letter itemises fees but not in the prescribed summary form." },
- { id:"OB-145", kind:"new", clause:8, title:"Report cybersecurity incidents affecting client data to the CMA within 24 hours",
-   quote:"A Capital Market Institution shall notify the Authority of any cybersecurity incident affecting client data or the availability of client-facing systems within twenty-four hours of becoming aware of the incident.",
-   cat:"Technology & Outsourcing", owner:"OM", due:"Continuous", risk:"High", stage:"ongoing",
-   why:"Applies to all client-facing systems. The existing incident response plan reports to SAMA only; the CMA channel and the 24-hour clock must be added." },
- { id:"OB-146", kind:"new", clause:11, title:"Appoint a board risk committee or document why the board performs this function directly",
-   quote:"The board of a Capital Market Institution shall establish a risk committee, or shall record in its governance framework the reasons for which the board performs the functions of such a committee directly.",
-   cat:"Governance", owner:"RA", due:"2026-12-31", risk:"Medium", stage:"ongoing",
-   why:"Nuqta Capital's board has five members and no risk committee. Either a committee charter or a documented board decision is required." },
- { id:"OB-147", kind:"new", clause:14, title:"Publish a summary of the complaints handling procedure on the website",
-   quote:"A Capital Market Institution shall make available to the public, on its website, a summary of its procedure for handling client complaints, including the expected timeframes for acknowledgement and resolution.",
-   cat:"Conduct & Disclosure", owner:"NO", due:"2026-11-15", risk:"Low", stage:"ongoing",
-   why:"The complaints procedure exists internally (OB-015) but is not published. A public summary page closes this obligation." },
- { id:"OB-148", kind:"new", clause:17, title:"Maintain a register of outsourced cloud services with data location for each",
-   quote:"Where a Capital Market Institution relies on cloud computing services, it shall maintain a register identifying each service, the provider, the categories of data processed and the geographic location of the data.",
-   cat:"Technology & Outsourcing", owner:"OM", due:"2026-11-30", risk:"Medium", stage:"ongoing",
-   why:"Extends the outsourcing register (OB-013) with data-location fields. Three cloud providers are currently in use." },
- { id:"OB-013", kind:"changed", clause:16, title:"Maintain an outsourcing register with due diligence on each provider, reviewed annually",
-   quote:"The outsourcing register shall be reviewed and updated at least annually, and the results of the review shall be reported to the board.",
-   cat:"Technology & Outsourcing", owner:"OM", due:"2026-10-20", risk:"Medium", stage:"both",
-   why:"Adds an annual review and a board reporting requirement to the existing obligation OB-013." },
- { id:"OB-036", kind:"changed", clause:20, title:"Submit the annual compliance report to the CMA within 90 days of the financial year end",
-   quote:"The annual compliance report shall be submitted to the Authority no later than ninety days after the end of the financial year.",
-   cat:"Reporting", owner:"RA", due:"2027-03-31", risk:"Medium", stage:"ongoing",
-   why:"Fixes the deadline for OB-036 at 90 days. The current internal calendar allows 120 days." },
-];
-const NOT_APPLICABLE = 34;
-
-const EVIDENCE = [
- ["EV-101","Board resolution appointing the Compliance Officer","PDF · 1.2 MB","OB-001","14 Jul 2026","RA","Verified"],
- ["EV-102","Conflicts of interest policy v2.1","PDF · 640 KB","OB-003","14 Jul 2026","RA","Verified"],
- ["EV-103","AML/CTF policy draft v0.9","DOCX · 380 KB","OB-005","02 Sep 2026","RA","Awaiting review"],
- ["EV-104","MLRO appointment letter and organisation chart","PDF · 210 KB","OB-006","20 Aug 2026","RA","Verified"],
- ["EV-105","KYC procedure v3 and onboarding checklist","PDF · 2.4 MB","OB-007","11 Aug 2026","NO","Verified"],
- ["EV-106","Audited capital statement, Q2 2026","PDF · 3.1 MB","OB-010","28 Jul 2026","SA","Verified"],
- ["EV-107","Business continuity plan draft","DOCX · 1.8 MB","OB-011","05 Sep 2026","OM","Awaiting review"],
- ["EV-108","Outsourcing register (4 of 7 providers assessed)","XLSX · 96 KB","OB-013","03 Sep 2026","OM","Awaiting review"],
- ["EV-109","Cloud region attestation request","PDF · 120 KB","OB-014","08 Sep 2026","OM","Awaiting review"],
- ["EV-110","Complaints procedure v1.2 and register template","PDF · 540 KB","OB-015","19 Aug 2026","NO","Verified"],
- ["EV-111","Risk management framework v1 and board minutes","PDF · 1.5 MB","OB-024","20 Aug 2026","RA","Verified"],
- ["EV-112","Cybersecurity gap assessment report","PDF · 4.6 MB","OB-022","26 Aug 2026","OM","Verified"],
-];
-
-const AUDIT = [
- ["2026-09-09 16:42","RA","Evidence uploaded","EV-109 attached to OB-014 (Host client data within the Kingdom)"],
- ["2026-09-09 11:05","SA","Owner changed","OB-020 reassigned from Rand Al-Kharashi to Sara Al-Otaibi"],
- ["2026-09-08 09:14","System","Circular extracted","CMA Circular 2026/CMIR-A: 6 new, 2 changed, 34 not applicable"],
- ["2026-09-07 15:30","RA","Status changed","OB-003 marked Compliant after board approval"],
- ["2026-09-05 10:22","OM","Evidence uploaded","EV-107 attached to OB-011 (Business continuity plan)"],
- ["2026-09-03 14:10","OM","Evidence uploaded","EV-108 attached to OB-013 (Outsourcing register)"],
- ["2026-09-02 09:48","RA","Deadline changed","OB-005 deadline moved from 30 Sep to 12 Sep 2026"],
- ["2026-08-28 17:02","SA","Inspection pack exported","42 obligations, 11 evidence files"],
-];
-
-
-/* ============================================================
-   Arabic renderings of the sample data (same ids)
-   ============================================================ */
-const AR = {
-  entity: { name:"نقطة كابيتال", permit:"تصريح مختبر التقنية المالية، هيئة السوق المالية", applying:"ترخيص مؤسسة سوق مالية", city:"الرياض" },
-  user: { name:"رند الخراشي", role:"رئيسة الالتزام" },
-  owners: { RA:"رند الخراشي", SA:"سارة العتيبي", FA:"فيصل الشمري", OM:"عمر حداد", NO:"نورة القحطاني" },
-  cats: { "Governance":"الحوكمة", "Capital & Prudential":"رأس المال والملاءة", "Client Assets":"أصول العملاء", "AML/CTF":"مكافحة غسل الأموال", "Conduct & Disclosure":"السلوك والإفصاح", "Technology & Outsourcing":"التقنية والإسناد", "Reporting":"التقارير" },
-  src: { "CMI Regulations":"لائحة مؤسسات السوق المالية", "AML Rules":"قواعد مكافحة غسل الأموال", "Prudential Rules":"القواعد الاحترازية", "Outsourcing Rules":"قواعد الإسناد", "Cybersecurity Framework":"إطار الأمن السيبراني", "FinTech Lab Guidelines":"تعليمات مختبر التقنية المالية", "Art.":"المادة", "Annex":"الملحق", "s.":"البند", "Circular 2026/CMIR-A":"تعميم 2026/CMIR-A", "cl.":"الفقرة" },
-  ob: {
-   "OB-001":["تعيين مسؤول التزام معتمد من هيئة السوق المالية","قرار مجلس الإدارة؛ خطاب موافقة الهيئة محفوظ في الملف"],
-   "OB-002":["استبيانات الملاءمة والنزاهة لأعضاء المجلس والتنفيذيين","جمع نماذج الملحق 3 من جميع أعضاء المجلس وكبار التنفيذيين"],
-   "OB-003":["اعتماد سياسة لتعارض المصالح من مجلس الإدارة","مراجعة سنوية من المجلس"],
-   "OB-004":["فصل أموال العملاء في حساب مخصص لدى بنك محلي","فتح حساب أموال العملاء؛ الحصول على خطاب إقرار من البنك"],
-   "OB-005":["اعتماد سياسة وبرنامج لمكافحة غسل الأموال وتمويل الإرهاب من المجلس","اعتماد المجلس؛ مراجعة سنوية"],
-   "OB-006":["تعيين مسؤول إبلاغ عن غسل الأموال يرفع مباشرة للمجلس","إبلاغ الهيئة بأي تغيير خلال 10 أيام"],
-   "OB-007":["تطبيق العناية الواجبة تجاه العملاء قبل بدء علاقة العمل","الفحص عند التسجيل وعند وقوع أحداث موجبة"],
-   "OB-008":["رفع تقارير العمليات المشبوهة للإدارة العامة للتحريات المالية دون تأخير","إجراء التقارير المشبوهة والتسجيل في goAML"],
-   "OB-009":["إعداد دليل التزام مكتوب","اعتماد المجلس؛ تحديث سنوي"],
-   "OB-010":["الحفاظ على الحد الأدنى لرأس المال وكفايته في جميع الأوقات","احتساب كفاية رأس المال شهرياً"],
-   "OB-011":["الحفاظ على خطة استمرارية الأعمال واختبارها سنوياً","اختبار سنوي بنتائج موثقة"],
-   "OB-012":["الاحتفاظ بسجلات جميع العمليات لمدة عشر سنوات","فحص ربع سنوي للاحتفاظ"],
-   "OB-013":["الاحتفاظ بسجل الإسناد مع العناية الواجبة لكل مزود","تقييم المزودين المتبقين"],
-   "OB-014":["استضافة بيانات العملاء داخل المملكة","نقل الأحمال المتبقية إلى منطقة المملكة"],
-   "OB-015":["إعداد إجراء وسجل لشكاوى العملاء","رفع الشكاوى للهيئة ربع سنوياً"],
-   "OB-016":["تقديم القوائم المالية الربعية وتقارير كفاية رأس المال للهيئة","تقويم التقديم الربعي"],
-   "OB-017":["تزويد العملاء بشروط العمل قبل تقديم الخدمات","مراجعة قانونية كل سنة"],
-   "OB-018":["تقييم ملاءمة العميل قبل تقديم المشورة أو الإدارة","إعادة التقييم سنوياً"],
-   "OB-019":["إنشاء وظيفة مراجعة داخلية أو إسنادها لجهة مؤهلة","خطة مراجعة سنوية يعتمدها المجلس"],
-   "OB-020":["الاحتفاظ بتأمين تعويض مهني يتناسب مع الأنشطة المرخصة","الحصول على عروض؛ الوثيقة في الملف قبل التقديم"],
-   "OB-021":["الفصل بين وظائف الالتزام والمخاطر والمراجعة الداخلية","المراجعة عند أي إعادة هيكلة"],
-   "OB-022":["تطبيق برنامج أمن سيبراني متوافق مع إطار البنك المركزي","معالجة الملاحظات العالية؛ تقييم ذاتي سنوي"],
-   "OB-023":["إجراء اختبار اختراق سنوي للأنظمة المواجهة للعملاء","اختبار، معالجة، إعادة اختبار"],
-   "OB-024":["اعتماد إطار لإدارة المخاطر من مجلس الإدارة","مراجعة سنوية"],
-   "OB-025":["مطابقة حسابات أموال العملاء شهرياً على الأقل","مطابقة شهرية موقعة من المالية"],
-   "OB-026":["الإفصاح كتابياً للعملاء عن جميع حالات تعارض المصالح الجوهرية","التحديث عند تغير التعارض"],
-   "OB-027":["إبلاغ الهيئة بالتغييرات في المساهمين المسيطرين والإدارة العليا","الإبلاغ خلال المدة المحددة"],
-   "OB-028":["إبلاغ البنك المركزي بالحوادث السيبرانية خلال المدة المحددة","دليل تصنيف الحوادث والإبلاغ"],
-   "OB-029":["تدريب جميع الموظفين على مكافحة غسل الأموال سنوياً","الاحتفاظ بسجلات الحضور خمس سنوات"],
-   "OB-030":["تطبيق العناية الواجبة المشددة على الأشخاص السياسيين","موافقة الإدارة العليا على علاقات الأشخاص السياسيين"],
-   "OB-031":["الاحتفاظ بأصول سائلة كافية مقابل الالتزامات","احتساب السيولة شهرياً"],
-   "OB-032":["نشر جدول رسوم العملاء وتحديثه باستمرار","المراجعة عند أي تغيير في التسعير"],
-   "OB-033":["إبلاغ الهيئة بخطة الخروج من تصريح المختبر ونهج نقل العملاء","تقديم خطة الخروج مع طلب الترخيص"],
-   "OB-034":["الإبقاء على عضوين مستقلين على الأقل في تشكيل المجلس","المراجعة عند كل تعيين"],
-   "OB-035":["الاحتفاظ بتسجيلات المكالمات والاتصالات الإلكترونية مع العملاء","ضبط الاحتفاظ لعشر سنوات"],
-   "OB-036":["تقديم تقرير الالتزام السنوي لهيئة السوق المالية","مراجعة المجلس قبل التقديم"],
-   "OB-143":["إجراء مراجعة مستقلة سنوية لبرنامج مكافحة غسل الأموال من جهة خارجية مؤهلة","استخراج جديد. حدّد الإجراء وأرفق الدليل."],
-   "OB-144":["الإفصاح عن جميع الرسوم والأتعاب لعملاء التجزئة في ملخص موحد قبل التسجيل","استخراج جديد. حدّد الإجراء وأرفق الدليل."],
-   "OB-145":["إبلاغ الهيئة بالحوادث السيبرانية المؤثرة على بيانات العملاء خلال 24 ساعة","استخراج جديد. حدّد الإجراء وأرفق الدليل."],
-   "OB-146":["تشكيل لجنة مخاطر منبثقة من المجلس أو توثيق أسباب قيام المجلس بمهامها مباشرة","استخراج جديد. حدّد الإجراء وأرفق الدليل."],
-   "OB-147":["نشر ملخص لإجراء معالجة الشكاوى على الموقع الإلكتروني","استخراج جديد. حدّد الإجراء وأرفق الدليل."],
-   "OB-148":["الاحتفاظ بسجل لخدمات الحوسبة السحابية المسندة مع موقع البيانات لكل خدمة","استخراج جديد. حدّد الإجراء وأرفق الدليل."]
-  },
-  ex: {
-   "OB-143":{ title:"إجراء مراجعة مستقلة سنوية لبرنامج مكافحة غسل الأموال من جهة خارجية مؤهلة",
-     quote:"على مؤسسة السوق المالية أن تجري، مرة واحدة على الأقل في كل سنة مالية، مراجعة مستقلة لكفاية وفعالية برنامجها لمكافحة غسل الأموال وتمويل الإرهاب، تنفذها جهة خارجية مؤهلة، وأن ترفع النتائج إلى مجلس الإدارة وإلى الهيئة عند الطلب.",
-     why:"ينطبق لأن نقطة كابيتال مؤسسة سوق مالية تخضع لقواعد مكافحة غسل الأموال بالكامل. تستحق المراجعة الأولى خلال اثني عشر شهراً من الترخيص." },
-   "OB-144":{ title:"الإفصاح عن جميع الرسوم والأتعاب لعملاء التجزئة في ملخص موحد قبل التسجيل",
-     quote:"قبل إبرام اتفاقية مع عميل تجزئة، على مؤسسة السوق المالية تزويد العميل بملخص موحد لجميع الرسوم والأتعاب والعمولات المستحقة مقابل الخدمات، وفق النموذج الذي تحدده الهيئة.",
-     why:"ينطبق لأن نقطة كابيتال تخدم عملاء تجزئة ضمن نشاطي المشورة والإدارة. خطاب شروط العمل الحالي يفصّل الرسوم لكن ليس بالنموذج الموحد المطلوب." },
-   "OB-145":{ title:"إبلاغ الهيئة بالحوادث السيبرانية المؤثرة على بيانات العملاء خلال 24 ساعة",
-     quote:"على مؤسسة السوق المالية إبلاغ الهيئة بأي حادث سيبراني يؤثر على بيانات العملاء أو على توافر الأنظمة المواجهة للعملاء خلال أربع وعشرين ساعة من العلم بالحادث.",
-     why:"ينطبق على جميع الأنظمة المواجهة للعملاء. خطة الاستجابة الحالية تبلغ البنك المركزي فقط؛ يجب إضافة قناة الهيئة ومهلة 24 ساعة." },
-   "OB-146":{ title:"تشكيل لجنة مخاطر منبثقة من المجلس أو توثيق أسباب قيام المجلس بمهامها مباشرة",
-     quote:"على مجلس إدارة مؤسسة السوق المالية تشكيل لجنة للمخاطر، أو أن يوثق في إطار الحوكمة أسباب قيام المجلس بمهام هذه اللجنة مباشرة.",
-     why:"مجلس نقطة كابيتال من خمسة أعضاء وبلا لجنة مخاطر. المطلوب إما لائحة للجنة أو قرار موثق من المجلس." },
-   "OB-147":{ title:"نشر ملخص لإجراء معالجة الشكاوى على الموقع الإلكتروني",
-     quote:"على مؤسسة السوق المالية أن تتيح للعموم، على موقعها الإلكتروني، ملخصاً لإجراءات معالجة شكاوى العملاء، بما في ذلك المدد المتوقعة للإقرار بالاستلام والمعالجة.",
-     why:"إجراء الشكاوى موجود داخلياً (OB-015) لكنه غير منشور. صفحة ملخص عامة تقفل هذا الالتزام." },
-   "OB-148":{ title:"الاحتفاظ بسجل لخدمات الحوسبة السحابية المسندة مع موقع البيانات لكل خدمة",
-     quote:"إذا اعتمدت مؤسسة السوق المالية على خدمات الحوسبة السحابية، فعليها الاحتفاظ بسجل يحدد كل خدمة ومزودها وفئات البيانات المعالجة والموقع الجغرافي للبيانات.",
-     why:"يوسّع سجل الإسناد (OB-013) بحقول موقع البيانات. ثلاثة مزودين سحابيين قيد الاستخدام حالياً." },
-   "OB-013":{ title:"الاحتفاظ بسجل الإسناد مع العناية الواجبة لكل مزود، ومراجعته سنوياً",
-     quote:"يُراجع سجل الإسناد ويُحدّث سنوياً على الأقل، وتُرفع نتائج المراجعة إلى مجلس الإدارة.",
-     why:"يضيف مراجعة سنوية ومتطلب رفع للمجلس إلى الالتزام القائم OB-013." },
-   "OB-036":{ title:"تقديم تقرير الالتزام السنوي للهيئة خلال 90 يوماً من نهاية السنة المالية",
-     quote:"يُقدَّم تقرير الالتزام السنوي إلى الهيئة في موعد لا يتجاوز تسعين يوماً من نهاية السنة المالية.",
-     why:"يثبّت مهلة OB-036 عند 90 يوماً. التقويم الداخلي الحالي يسمح بـ 120 يوماً." }
-  },
-  ev: { "EV-101":"قرار المجلس بتعيين مسؤول الالتزام","EV-102":"سياسة تعارض المصالح، الإصدار 2.1","EV-103":"مسودة سياسة مكافحة غسل الأموال 0.9","EV-104":"خطاب تعيين مسؤول الإبلاغ والهيكل التنظيمي","EV-105":"إجراء اعرف عميلك v3 وقائمة التسجيل","EV-106":"بيان رأس المال المدقق، الربع الثاني 2026","EV-107":"مسودة خطة استمرارية الأعمال","EV-108":"سجل الإسناد (4 من 7 مزودين مقيّمين)","EV-109":"طلب إثبات منطقة الاستضافة السحابية","EV-110":"إجراء الشكاوى 1.2 ونموذج السجل","EV-111":"إطار إدارة المخاطر v1 ومحضر المجلس","EV-112":"تقرير تقييم فجوات الأمن السيبراني" },
-  audit: [
-   ["رفع دليل","إرفاق EV-109 بالالتزام OB-014 (استضافة بيانات العملاء داخل المملكة)"],
-   ["تغيير المالك","إعادة إسناد OB-020 من رند الخراشي إلى سارة العتيبي"],
-   ["استخراج تعميم","تعميم الهيئة 2026/CMIR-A: 6 جديدة، 2 معدّلة، 34 غير منطبقة"],
-   ["تغيير الحالة","تعليم OB-003 ملتزم بعد اعتماد المجلس"],
-   ["رفع دليل","إرفاق EV-107 بالالتزام OB-011 (خطة استمرارية الأعمال)"],
-   ["رفع دليل","إرفاق EV-108 بالالتزام OB-013 (سجل الإسناد)"],
-   ["تغيير الموعد","نقل موعد OB-005 من 30 سبتمبر إلى 12 سبتمبر 2026"],
-   ["تصدير حزمة التفتيش","42 التزاماً، 11 ملف دليل"]
-  ],
-  sections: ["الملاءمة والنزاهة","الهيكل التنظيمي والحوكمة","كفاية رأس المال","أموال العملاء وأصولهم","برنامج مكافحة غسل الأموال","الأنظمة والبيانات والإسناد"]
-};
-
-/* ============================================================
-   UI strings
-   ============================================================ */
-const T = {
-en:{
-  beta:"Beta", betaTip:"Demo environment with sample data", langSwitch:"العربية",
-  navProduct:"Product", navWho:"Who it's for", navPricing:"Pricing", navTeam:"Team", signIn:"Sign in", requestPilot:"Request a pilot", seeRegister:"See the register",
-  heroEyebrow:"AI regulatory obligation assurance · Saudi Arabia", heroTitle:"Not surprised.<br>Always complied.",
-  heroLead:"Hawkma reads the regulator's own rulebook and turns every requirement into an accountable obligation with an owner, a deadline, a procedure, the evidence required and a risk level. One live register, from licence application through to inspection.",
-  heroNote:"Free obligation map of one rulebook for your first pilot. No card, no commitment.",
-  pvTitle:"Compliance posture", pvUpdated:"Updated today, 09:40 AST", pvReadiness:"Readiness", pvObligations:"Obligations", pvGaps:"gaps", pvDeadlines:"Deadlines 30d", pvHigh:"high risk", pvAwaiting:"Awaiting review", pvNew:"New circular", pvUpcoming:"Upcoming deadlines", days:"days",
-  statsLabel:"CMA enforcement, 2025", statsSrc:"Source: CMA Annual Report 2025", stat1:"financial penalties and enforcement measures", stat2:"complaints, up 83.4%", stat3:"violation cases, up 41.3%", stat4:"sanctions issued",
-  problemEyebrow:"The problem", problemTitle:"Months before the licence. Penalties after it.",
-  problemIntro:"Every regulated company keeps a risk register. Almost none keeps an obligation register. Regulatory readiness lives in documents, email threads and spreadsheets, and nobody sees the whole picture.",
-  beforeEyebrow:"Before the licence", beforeTitle:"The business is ready. The licence is still waiting.",
-  kvRegulations:"Regulations", kvRegulationsV:"Which requirements apply to our activity?", kvEvidence:"Evidence", kvEvidenceV:"Which policies and documents are still missing?", kvFeedback:"Feedback", kvFeedbackV:"Another gap means another revision, and more delay.",
-  beforeClose:"Readiness is tracked across documents, email and spreadsheets.",
-  afterEyebrow:"After the licence", afterTitle:"Licensing is the beginning, not the end.",
-  kvChange:"Change", kvChangeV:"A new regulatory requirement is issued.", kvOwner:"Owner", kvOwnerV:"Who updates the affected procedure, and by when?", kvEvidence2V:"Where is the proof that it was implemented?",
-  afterClose:"An unresolved obligation moves from inbox to complaint to violation to penalty.",
-  howEyebrow:"How it works", howTitle:"Every requirement becomes an accountable obligation.",
-  howNote:"A language model with retrieval over public rulebooks. Every line traceable to its source clause. Nothing enters the register until a compliance officer approves it.",
-  step1:"Map", step1B:"Hawkma reads the CMA rulebook and each new circular, and extracts the requirements that apply to your licence type, with the clause that says so.",
-  step2:"Assign", step2B:"Each obligation gets a named owner, a deadline, the procedure it touches and the evidence that closes it. A person, not a department.",
-  step3:"Verify", step3B:"Evidence is attached, reviewed and dated. The register exports as an inspection pack the regulator can read line by line.",
-  whoEyebrow:"Who it's for", whoTitle:"Applicants pay to get licensed. Institutions pay to stay compliant.",
-  who1:"Licence applicants", who1B:"Fintechs in or leaving the CMA FinTech Lab and the SAMA sandbox, the moment of sharpest pain.",
-  who1L:["Every requirement for the licence, with status and the evidence attached","Top gaps blocking submission, ranked","Estimated time to submission at current pace"],
-  who2:"Licensed institutions", who2B:"Capital market institutions, newly licensed fintechs and listed companies under CMA disclosure and governance rules.",
-  who2L:["Every new circular mapped into your register, with owners and deadlines","Risk heatmap by category and regulator","Inspection pack export, dated and attributed"],
-  pricingEyebrow:"Pricing", pricingTitle:"Less than one junior compliance analyst.",
-  pricingIntro:"Annual subscription per legal entity, sized by the rulebooks covered. Retention is the update service: every new circular lands in your register.",
-  perEntity:"Per legal entity, per year", to:"to",
-  price1:"CMA rulebooks covered at launch. SAMA added within twelve months.", price2:"Free obligation map of one rulebook, then a paid pilot, then subscription.", price3:"Initial setup and system integration fees quoted per entity.",
-  teamEyebrow:"Team", teamTitle:"Built by people who have taken a Saudi company through licensing.",
-  m1R:"Team leader", m1N:"Rand Al-Kharashi", m1B:"Founder and CEO, Quintes Protocol. Capital markets background including Saudi Tadawul Group.",
-  m2R:"Regulatory and operations", m2N:"Zahra AlHaddad", m2B:"Co-founded a Saudi fintech and led its SAMA licensing track end to end.",
-  m3R:"Governance and RegTech", m3N:"Yusuf Nasser", m3B:"Finance and corporate governance. First place, Financial Academy and Fintech Saudi hackathon 2023.",
-  m4R:"Research and delivery", m4N:"Faisal Alshammari", m4B:"Full-stack engineer. Regulatory research and CMA rulebook mapping.",
-  askEyebrow:"The ask", askTitle:"Three pilots. One conversation. One hour of review.",
-  askBody:"We are looking for introductions to three licence applicants for a paid pilot, a conversation with the CMA FinTech Lab, and one compliance expert to review our extraction for an hour.",
-  city:"Riyadh, Saudi Arabia", formTitle:"Request a pilot", entityName:"Entity name", entityPh:"Company name as registered", workEmail:"Work email", stage:"Stage",
-  stages:["Applying for a CMA licence","Licensed in the last 24 months","Established licensed institution","Listed company"],
-  send:"Send request", formNote:"We reply within two working days. Analysis inside the CMA framework, not legal advice.",
-  footer1:"Financial Market Innovation Hackathon · Financial Academy and CMA · Riyadh, 2026", footer2:"Data hosted in the Kingdom",
-  pilotThanks:"Thanks, {0}. We reply within two working days.",
-  loginEyebrow:"Licence → Map → Assign → Verify → Comply",
-  loginLead:"One live register of accountable obligations, from licence application through to inspection. Every line traceable to its source clause.",
-  todayReg:"Today in your register", dl30:"deadlines in 30 days", awaitingRev:"updates awaiting review", licReadiness:"licensing readiness",
-  disclaimer:"Analysis inside the CMA framework, not legal advice. Data hosted in the Kingdom.",
-  loginTitle:"Sign in to Hawkma", loginSub:"Use your institutional email. Access is restricted to registered entities.", password:"Password", forgot:"Forgot password", forgotToast:"Password reset is handled by your entity administrator in this demo.", requestAccess:"Request access for your entity",
-  loginNote:"Demo environment. Any email signs in as the sample entity, Nuqta Capital. By signing in you agree that Hawkma processes your entity's regulatory data under the [DATA PROCESSING TERMS] and hosts it in the Kingdom.",
-  invalidEmail:"Enter a valid work email", welcome:"Welcome back, {0}",
-  nav:{dashboard:"Dashboard",register:"Obligation Register",readiness:"Licensing Readiness",updates:"Regulatory Updates",evidence:"Evidence Vault",audit:"Audit Trail",settings:"Settings"},
-  entityToast:"Entity switching is not part of this demo.", signOut:"Sign out", applyingFor:"applying for", searchPh:"Search obligations, rules, evidence", alerts:"Alerts", menu:"Menu",
-  stageL:{app:"Licence application",ongoing:"Ongoing compliance",both:"Both stages"}, statusL:{compliant:"Compliant",progress:"In progress",gap:"Gap",pending:"Pending sign-off"}, riskL:{High:"High",Medium:"Medium",Low:"Low"},
-  continuous:"Continuous",
-  dashTitle:"Compliance posture", dashSub:"Updated today, 09:40 AST", dashNote:"Every figure below is traceable to a source rule and a named owner.",
-  circEyebrow:"New CMA circular received · 07 Sep 2026", circTitle:"Amendments to Capital Market Institutions Regulations", circBody:"Hawkma has extracted {0} new obligations and {1} changes for review. Nothing enters the register until you approve it.", reviewExtraction:"Review extraction",
-  kpiReadiness:"Licensing readiness", kpiWeeks:"Estimated {0} weeks to submission at current pace", kpiObligations:"Obligations", compliant:"compliant", inProgress:"in progress", gaps:"gaps",
-  kpiDeadlines:"Deadlines, next 30 days", highRisk:"high risk", medRisk:"medium risk", kpiUpdates:"Regulatory updates awaiting review", openReview:"Open review →",
-  byRegulator:"Obligations by regulator", iaNotScope:"Insurance Authority, not in scope", heatmap:"Risk heatmap", high:"High", med:"Med", low:"Low", heatNote:"Count of open and closed obligations per category. Click a row to filter the register.",
-  upcoming:"Upcoming deadlines", openRegister:"Open register", daysLeft:"{0} days left", noDeadlines:"No deadlines in the next 30 days.",
-  regTitle:"Obligation register", regSub:"{0} obligations · {1} gaps · {2} pending sign-off", exportPack:"Export inspection pack", exportToast:"Inspection pack queued. In production this downloads a dated PDF with every obligation and its evidence.", addObligation:"Add obligation",
-  search:"Search", all:"All", regulator:"Regulator", status:"Status", risk:"Risk", owner:"Owner", category:"Category", clear:"Clear", showing:"Showing {0} of {1}",
-  thId:"ID", thObligation:"Obligation", thSource:"Source", thCategory:"Category", thStage:"Stage", thOwner:"Owner", thDeadline:"Deadline", thStatus:"Status", thRisk:"Risk", noMatch:"No obligation matches these filters.",
-  readyTitle:"Licensing readiness", ongoingTitle:"Ongoing compliance", readySub:"Same register, both stages. Toggle to see obligations that continue after the licence is granted.",
-  readyToSubmit:"Readiness to submit", coverage:"Compliance coverage",
-  readyText:"Ready to submit: estimated {0} weeks at current pace. {1} gaps block submission; {2} are evidence-only and can close this week.", ongoingText:"{0} obligations have no evidence on file. {1} fall due within 30 days.",
-  required:"Required", evidenced:"Evidenced", blocking:"Blocking", readyNote:"Compliant obligations count in full; in-progress ones count half until their evidence is verified.",
-  topGaps:"Top {0} gaps {1}", blockingSub:"blocking submission", withoutEv:"without evidence", noGaps:"No gaps. Every obligation in scope has evidence on file.", ofN:"{0} of {1}",
-  backDash:"← Dashboard", exTitle:"Extraction review · CMA Circular 2026/CMIR-A", exSub:"{0} new obligations, {1} changed obligations, {2} not applicable to your licence type. Review each line; approve, edit or reject.",
-  exPill:"EXTRACTED 09:12 · 42 CLAUSES · {0} ADDED TO REGISTER", tabNew:"New", tabChanged:"Changed", tabNa:"Not applicable",
-  naText:"{0} clauses of this circular apply only to licence types Nuqta Capital does not hold (Dealing, Custody, Arranging as principal). They are kept for reference and re-checked if the licence scope changes.",
-  approvedIn:"Approved · in register", rejected:"Rejected", pendingSign:"Pending sign-off", proposedOwner:"Proposed owner", deadline:"Deadline", whyApplies:"Why this applies · Hawkma analysis", approve:"Approve", edit:"Edit", reject:"Reject",
-  editPrompt:"Edit the obligation wording before approval:", keepSentence:"Keep the full sentence", rejectedToast:"{0} rejected", addedToast:"{0} added to the register", updatedToast:"{0} updated in the register",
-  evTitle:"Evidence vault", evSub:"{0} files · {1} verified · {2} awaiting review. Every file is linked to the obligation it closes.", uploadEv:"Upload evidence", uploadToast:"Open an obligation and attach the file there, so it stays linked to what it proves.",
-  thDocument:"Document", thFormat:"Format", thUploaded:"Uploaded", thBy:"By", verified:"Verified", awaitingReview:"Awaiting review",
-  auditTitle:"Audit trail", auditSub:"Every change to the register, attributed and timestamped. Exported with the inspection pack.", exportLog:"Export log", exportLogToast:"Audit log export queued (CSV).", when:"When", who:"Who", what:"What", system:"SYSTEM",
-  setTitle:"Settings", setSub:"Entity profile, regulators in scope and people who own obligations.", entity:"Entity", legalName:"Legal name", cr:"Commercial registration", currentStatus:"Current status", applyingForL:"Applying for", cityL:"City", save:"Save", savedToast:"Entity profile saved.",
-  regsInScope:"Regulators in scope", cmaName:"Capital Market Authority", cmaBody:"CMI Regulations, AML Rules, Prudential Rules, FinTech Lab Guidelines", samaName:"Saudi Central Bank", samaBody:"Cybersecurity Framework, Outsourcing Rules", iaName:"Insurance Authority", iaBody:"Not licensed. Adding it maps the Insurance rulebooks on the next extraction run.", inScope:"In scope", notInScope:"Not in scope",
-  owners:"Obligation owners", nObligations:"{0} obligations", admin:"Admin", ownerRole:"Owner", invite:"Invite a colleague", inviteToast:"Invitations are sent by email in production.",
-  scopeAdded:"{0} rulebooks will be mapped on the next extraction run", scopeRemoved:"{0} removed from scope",
-  close:"Close", procedure:"Procedure", evidence:"Evidence", attach:"Attach file", noEvidence:"No evidence yet. This obligation stays a gap until a file is attached and verified.", saveChanges:"Save changes", cancel:"Cancel",
-  continuousOb:"Continuous obligation", overdue:"{0} days overdue", attachFirst:"Attach evidence before marking compliant", saved:"Saved", evAttached:"Evidence attached, awaiting review",
-  alertsTitle:"Alerts", awaitSign:"{0} extracted obligations await your sign-off", circReceived:"CMA Circular 2026/CMIR-A · received 07 Sep 2026",
-  addTitle:"Add obligation", addNote:"Manual entries are marked as such in the audit trail. Prefer extraction from a rulebook so every line keeps its source clause.", obligation:"Obligation", obPh:"What must be done, in one sentence", sourceClause:"Source clause", srcPh:"CMI Regulations · Art. 00", duePh:"2026-12-31 or Continuous", addToRegister:"Add to register",
-  vTitle:"Write the obligation in a full sentence", vSrc:"Every obligation needs a source clause", vDue:"Deadline must be a date (YYYY-MM-DD) or Continuous", addedGap:"{0} added as a gap", manualProc:"Manual entry. Define the procedure and attach evidence.",
-  logEvidence:"Evidence uploaded", logUpdated:"Obligation updated", logAdded:"Obligation added manually", logApproved:"Obligation approved", logChanged:"Obligation changed", logRejected:"Extraction rejected", logScope:"Scope changed", logPilot:"Pilot request",
-  titleSignIn:"Sign in · Hawkma", titleSite:"Hawkma.tech — Regulatory obligation assurance"
-},
-ar:{
-  beta:"Beta", betaTip:"بيئة تجريبية ببيانات نموذجية", langSwitch:"English",
-  navProduct:"المنتج", navWho:"لمن", navPricing:"الأسعار", navTeam:"الفريق", signIn:"تسجيل الدخول", requestPilot:"اطلب تجربة", seeRegister:"شاهد السجل",
-  heroEyebrow:"ضمان الالتزامات التنظيمية بالذكاء الاصطناعي · السعودية", heroTitle:"بلا مفاجآت.<br>التزام دائم.",
-  heroLead:"حوكمة تقرأ لوائح الجهة التنظيمية نفسها وتحوّل كل متطلب إلى التزام له مسؤول وموعد وإجراء ودليل مطلوب ومستوى مخاطر. سجل حي واحد، من طلب الترخيص حتى التفتيش.",
-  heroNote:"خريطة التزامات مجانية للائحة واحدة في تجربتك الأولى. بدون بطاقة، بدون التزام.",
-  pvTitle:"وضع الالتزام", pvUpdated:"تحديث اليوم، 09:40", pvReadiness:"الجاهزية", pvObligations:"الالتزامات", pvGaps:"فجوات", pvDeadlines:"مواعيد 30 يوم", pvHigh:"مخاطر عالية", pvAwaiting:"بانتظار المراجعة", pvNew:"تعميم جديد", pvUpcoming:"المواعيد القادمة", days:"يوم",
-  statsLabel:"إنفاذ هيئة السوق المالية، 2025", statsSrc:"المصدر: التقرير السنوي للهيئة 2025", stat1:"غرامات مالية وإجراءات إنفاذ", stat2:"شكوى، بزيادة 83.4%", stat3:"قضية مخالفة، بزيادة 41.3%", stat4:"عقوبة صادرة",
-  problemEyebrow:"المشكلة", problemTitle:"أشهر قبل الترخيص. غرامات بعده.",
-  problemIntro:"كل شركة منظّمة تحتفظ بسجل مخاطر. ولا تكاد واحدة تحتفظ بسجل التزامات. الجاهزية التنظيمية موزعة بين مستندات وبريد وجداول، ولا أحد يرى الصورة كاملة.",
-  beforeEyebrow:"قبل الترخيص", beforeTitle:"العمل جاهز. الترخيص لا يزال ينتظر.",
-  kvRegulations:"الأنظمة", kvRegulationsV:"أي المتطلبات تنطبق على نشاطنا؟", kvEvidence:"الأدلة", kvEvidenceV:"أي السياسات والمستندات لا تزال ناقصة؟", kvFeedback:"الملاحظات", kvFeedbackV:"كل فجوة تعني مراجعة جديدة، وتأخيراً إضافياً.",
-  beforeClose:"الجاهزية تُتابع عبر مستندات وبريد وجداول.",
-  afterEyebrow:"بعد الترخيص", afterTitle:"الترخيص بداية، وليس نهاية.",
-  kvChange:"التغيير", kvChangeV:"يصدر متطلب تنظيمي جديد.", kvOwner:"المسؤول", kvOwnerV:"من يحدّث الإجراء المتأثر، ومتى؟", kvEvidence2V:"أين إثبات التنفيذ؟",
-  afterClose:"الالتزام غير المعالج ينتقل من البريد إلى الشكوى إلى المخالفة إلى الغرامة.",
-  howEyebrow:"كيف تعمل", howTitle:"كل متطلب يصبح التزاماً له مسؤول.",
-  howNote:"نموذج لغوي مع استرجاع من اللوائح المنشورة. كل سطر يتتبع إلى مادته المصدر. لا يدخل شيء إلى السجل قبل موافقة مسؤول الالتزام.",
-  step1:"استخراج", step1B:"تقرأ حوكمة لائحة الهيئة وكل تعميم جديد، وتستخرج المتطلبات المنطبقة على نوع ترخيصك، مع المادة التي تنص عليها.",
-  step2:"إسناد", step2B:"كل التزام يُسند إلى مسؤول بالاسم، مع موعد، والإجراء الذي يمسه، والدليل الذي يقفله. شخص، لا إدارة.",
-  step3:"تحقق", step3B:"يُرفق الدليل ويُراجع ويُؤرّخ. ويُصدَّر السجل كحزمة تفتيش يقرأها المنظّم سطراً سطراً.",
-  whoEyebrow:"لمن", whoTitle:"المتقدمون يدفعون ليحصلوا على الترخيص. المؤسسات تدفع لتبقى ملتزمة.",
-  who1:"المتقدمون للترخيص", who1B:"شركات التقنية المالية في مختبر الهيئة أو الخارجة منه وفي بيئة البنك المركزي التجريبية، لحظة الألم الأشد.",
-  who1L:["كل متطلب للترخيص، مع حالته والدليل المرفق","أهم الفجوات التي تعيق التقديم، مرتبة","الوقت المقدر للتقديم بالوتيرة الحالية"],
-  who2:"المؤسسات المرخصة", who2B:"مؤسسات السوق المالية، وشركات التقنية المالية حديثة الترخيص، والشركات المدرجة الخاضعة لقواعد الإفصاح والحوكمة.",
-  who2L:["كل تعميم جديد يُربط بسجلك مع المسؤولين والمواعيد","خريطة مخاطر حسب الفئة والجهة التنظيمية","تصدير حزمة التفتيش، مؤرخة ومنسوبة"],
-  pricingEyebrow:"الأسعار", pricingTitle:"أقل من محلل التزام مبتدئ واحد.",
-  pricingIntro:"اشتراك سنوي لكل كيان قانوني، حسب اللوائح المغطاة. الاستمرارية هي خدمة التحديث: كل تعميم جديد ينزل في سجلك.",
-  perEntity:"لكل كيان قانوني، سنوياً", to:"إلى",
-  price1:"لوائح هيئة السوق المالية مغطاة عند الإطلاق. البنك المركزي خلال اثني عشر شهراً.", price2:"خريطة التزامات مجانية للائحة واحدة، ثم تجربة مدفوعة، ثم اشتراك.", price3:"رسوم الإعداد والتكامل تُحدد لكل كيان.",
-  teamEyebrow:"الفريق", teamTitle:"بناه أشخاص أوصلوا شركة سعودية إلى الترخيص.",
-  m1R:"قائدة الفريق", m1N:"رند الخراشي", m1B:"مؤسسة ورئيسة تنفيذية، Quintes Protocol. خلفية في أسواق المال تشمل مجموعة تداول السعودية.",
-  m2R:"التنظيم والعمليات", m2N:"زهراء الحداد", m2B:"شاركت في تأسيس شركة تقنية مالية سعودية وقادت مسار ترخيصها لدى البنك المركزي كاملاً.",
-  m3R:"الحوكمة والتقنية التنظيمية", m3N:"يوسف ناصر", m3B:"مالية وحوكمة شركات. المركز الأول في هاكاثون الأكاديمية المالية وفنتك السعودية 2023.",
-  m4R:"البحث والتنفيذ", m4N:"فيصل الشمري", m4B:"مهندس برمجيات متكامل. بحث تنظيمي وربط لوائح الهيئة.",
-  askEyebrow:"الطلب", askTitle:"ثلاث تجارب. حوار واحد. ساعة مراجعة.",
-  askBody:"نبحث عن تعريفنا بثلاثة متقدمين للترخيص لتجربة مدفوعة، وحوار مع مختبر التقنية المالية في الهيئة، وخبير التزام يراجع استخراجنا لساعة.",
-  city:"الرياض، السعودية", formTitle:"اطلب تجربة", entityName:"اسم الكيان", entityPh:"اسم الشركة كما في السجل", workEmail:"البريد المؤسسي", stage:"المرحلة",
-  stages:["متقدم لترخيص من الهيئة","مرخص خلال آخر 24 شهراً","مؤسسة مرخصة قائمة","شركة مدرجة"],
-  send:"أرسل الطلب", formNote:"نرد خلال يومي عمل. تحليل ضمن إطار الهيئة، وليس استشارة قانونية.",
-  footer1:"هاكاثون الابتكار في السوق المالية · الأكاديمية المالية وهيئة السوق المالية · الرياض 2026", footer2:"البيانات مستضافة داخل المملكة",
-  pilotThanks:"شكراً، {0}. نرد خلال يومي عمل.",
-  loginEyebrow:"ترخيص ← استخراج ← إسناد ← تحقق ← التزام",
-  loginLead:"سجل حي واحد للالتزامات، من طلب الترخيص حتى التفتيش. كل سطر يتتبع إلى مادته المصدر.",
-  todayReg:"اليوم في سجلك", dl30:"مواعيد خلال 30 يوماً", awaitingRev:"تحديثات بانتظار المراجعة", licReadiness:"جاهزية الترخيص",
-  disclaimer:"تحليل ضمن إطار الهيئة، وليس استشارة قانونية. البيانات مستضافة داخل المملكة.",
-  loginTitle:"تسجيل الدخول إلى حوكمة", loginSub:"استخدم بريدك المؤسسي. الوصول مقصور على الكيانات المسجلة.", password:"كلمة المرور", forgot:"نسيت كلمة المرور", forgotToast:"إعادة تعيين كلمة المرور تتم عبر مسؤول الكيان في هذه النسخة التجريبية.", requestAccess:"اطلب وصولاً لكيانك",
-  loginNote:"بيئة تجريبية. أي بريد يسجّل الدخول باسم الكيان النموذجي نقطة كابيتال. بتسجيل الدخول توافق على أن تعالج حوكمة بيانات كيانك التنظيمية وفق [شروط معالجة البيانات] وتستضيفها داخل المملكة.",
-  invalidEmail:"أدخل بريداً مؤسسياً صحيحاً", welcome:"أهلاً بعودتك، {0}",
-  nav:{dashboard:"لوحة المتابعة",register:"سجل الالتزامات",readiness:"جاهزية الترخيص",updates:"التحديثات التنظيمية",evidence:"خزنة الأدلة",audit:"سجل التدقيق",settings:"الإعدادات"},
-  entityToast:"تبديل الكيان غير متاح في هذه النسخة التجريبية.", signOut:"تسجيل الخروج", applyingFor:"متقدمة لـ", searchPh:"ابحث في الالتزامات والقواعد والأدلة", alerts:"التنبيهات", menu:"القائمة",
-  stageL:{app:"طلب الترخيص",ongoing:"الالتزام المستمر",both:"المرحلتان"}, statusL:{compliant:"ملتزم",progress:"قيد التنفيذ",gap:"فجوة",pending:"بانتظار الاعتماد"}, riskL:{High:"عالٍ",Medium:"متوسط",Low:"منخفض"},
-  continuous:"مستمر",
-  dashTitle:"وضع الالتزام", dashSub:"تحديث اليوم، 09:40 بتوقيت الرياض", dashNote:"كل رقم أدناه يتتبع إلى قاعدة مصدر ومسؤول بالاسم.",
-  circEyebrow:"تعميم جديد من الهيئة · 07 سبتمبر 2026", circTitle:"تعديلات لائحة مؤسسات السوق المالية", circBody:"استخرجت حوكمة {0} التزامات جديدة و{1} تعديلات للمراجعة. لا يدخل شيء إلى السجل قبل موافقتك.", reviewExtraction:"راجع الاستخراج",
-  kpiReadiness:"جاهزية الترخيص", kpiWeeks:"نحو {0} أسابيع للتقديم بالوتيرة الحالية", kpiObligations:"الالتزامات", compliant:"ملتزم", inProgress:"قيد التنفيذ", gaps:"فجوات",
-  kpiDeadlines:"مواعيد خلال 30 يوماً", highRisk:"مخاطر عالية", medRisk:"مخاطر متوسطة", kpiUpdates:"تحديثات تنظيمية بانتظار المراجعة", openReview:"افتح المراجعة ←",
-  byRegulator:"الالتزامات حسب الجهة", iaNotScope:"هيئة التأمين، خارج النطاق", heatmap:"خريطة المخاطر", high:"عالٍ", med:"متوسط", low:"منخفض", heatNote:"عدد الالتزامات المفتوحة والمقفلة لكل فئة. اضغط صفاً لتصفية السجل.",
-  upcoming:"المواعيد القادمة", openRegister:"افتح السجل", daysLeft:"متبقٍ {0} يوم", noDeadlines:"لا مواعيد خلال 30 يوماً.",
-  regTitle:"سجل الالتزامات", regSub:"{0} التزاماً · {1} فجوات · {2} بانتظار الاعتماد", exportPack:"تصدير حزمة التفتيش", exportToast:"أُدرجت حزمة التفتيش في قائمة الانتظار. في الإنتاج يُنزَّل ملف PDF مؤرخ بكل التزام وأدلته.", addObligation:"إضافة التزام",
-  search:"بحث", all:"الكل", regulator:"الجهة", status:"الحالة", risk:"المخاطر", owner:"المسؤول", category:"الفئة", clear:"مسح", showing:"عرض {0} من {1}",
-  thId:"الرقم", thObligation:"الالتزام", thSource:"المصدر", thCategory:"الفئة", thStage:"المرحلة", thOwner:"المسؤول", thDeadline:"الموعد", thStatus:"الحالة", thRisk:"المخاطر", noMatch:"لا التزام يطابق هذه التصفية.",
-  readyTitle:"جاهزية الترخيص", ongoingTitle:"الالتزام المستمر", readySub:"السجل نفسه، للمرحلتين. بدّل لعرض الالتزامات المستمرة بعد منح الترخيص.",
-  readyToSubmit:"الجاهزية للتقديم", coverage:"تغطية الالتزام",
-  readyText:"جاهز للتقديم: نحو {0} أسابيع بالوتيرة الحالية. {1} فجوات تعيق التقديم؛ منها {2} تحتاج دليلاً فقط ويمكن إقفالها هذا الأسبوع.", ongoingText:"{0} التزامات بلا دليل في الملف. {1} تستحق خلال 30 يوماً.",
-  required:"مطلوب", evidenced:"موثّق", blocking:"معيق", readyNote:"الالتزام الملتزم يُحتسب كاملاً، وقيد التنفيذ يُحتسب نصفاً حتى يُتحقق من دليله.",
-  topGaps:"أهم {0} فجوات {1}", blockingSub:"تعيق التقديم", withoutEv:"بلا دليل", noGaps:"لا فجوات. كل التزام في النطاق له دليل في الملف.", ofN:"{0} من {1}",
-  backDash:"→ لوحة المتابعة", exTitle:"مراجعة الاستخراج · تعميم الهيئة 2026/CMIR-A", exSub:"{0} التزامات جديدة، {1} التزامات معدّلة، {2} غير منطبقة على نوع ترخيصك. راجع كل سطر؛ وافق أو عدّل أو ارفض.",
-  exPill:"استُخرج 09:12 · 42 فقرة · {0} أُضيفت للسجل", tabNew:"جديد", tabChanged:"معدّل", tabNa:"غير منطبق",
-  naText:"{0} فقرة من هذا التعميم تنطبق فقط على أنواع تراخيص لا تحملها نقطة كابيتال (التعامل، الحفظ، الترتيب بصفة أصيل). تُحفظ للرجوع ويُعاد فحصها إذا تغير نطاق الترخيص.",
-  approvedIn:"معتمد · في السجل", rejected:"مرفوض", pendingSign:"بانتظار الاعتماد", proposedOwner:"المسؤول المقترح", deadline:"الموعد", whyApplies:"لماذا ينطبق · تحليل حوكمة", approve:"اعتماد", edit:"تعديل", reject:"رفض",
-  editPrompt:"عدّل صياغة الالتزام قبل الاعتماد:", keepSentence:"أبقِ الجملة كاملة", rejectedToast:"رُفض {0}", addedToast:"أُضيف {0} إلى السجل", updatedToast:"حُدّث {0} في السجل",
-  evTitle:"خزنة الأدلة", evSub:"{0} ملفات · {1} موثّقة · {2} بانتظار المراجعة. كل ملف مرتبط بالالتزام الذي يقفله.", uploadEv:"رفع دليل", uploadToast:"افتح الالتزام وأرفق الملف هناك ليبقى مرتبطاً بما يثبته.",
-  thDocument:"المستند", thFormat:"الصيغة", thUploaded:"تاريخ الرفع", thBy:"بواسطة", verified:"موثّق", awaitingReview:"بانتظار المراجعة",
-  auditTitle:"سجل التدقيق", auditSub:"كل تغيير في السجل، منسوب ومؤرخ. يُصدَّر مع حزمة التفتيش.", exportLog:"تصدير السجل", exportLogToast:"أُدرج تصدير سجل التدقيق (CSV) في قائمة الانتظار.", when:"متى", who:"من", what:"ماذا", system:"النظام",
-  setTitle:"الإعدادات", setSub:"ملف الكيان، والجهات ضمن النطاق، والأشخاص المسؤولون عن الالتزامات.", entity:"الكيان", legalName:"الاسم القانوني", cr:"السجل التجاري", currentStatus:"الوضع الحالي", applyingForL:"متقدم لـ", cityL:"المدينة", save:"حفظ", savedToast:"حُفظ ملف الكيان.",
-  regsInScope:"الجهات ضمن النطاق", cmaName:"هيئة السوق المالية", cmaBody:"لائحة مؤسسات السوق المالية، قواعد مكافحة غسل الأموال، القواعد الاحترازية، تعليمات مختبر التقنية المالية", samaName:"البنك المركزي السعودي", samaBody:"إطار الأمن السيبراني، قواعد الإسناد", iaName:"هيئة التأمين", iaBody:"غير مرخص. إضافتها تربط لوائح التأمين في الاستخراج القادم.", inScope:"ضمن النطاق", notInScope:"خارج النطاق",
-  owners:"مسؤولو الالتزامات", nObligations:"{0} التزامات", admin:"مدير", ownerRole:"مسؤول", invite:"دعوة زميل", inviteToast:"تُرسل الدعوات بالبريد في الإنتاج.",
-  scopeAdded:"ستُربط لوائح {0} في الاستخراج القادم", scopeRemoved:"أُزيلت {0} من النطاق",
-  close:"إغلاق", procedure:"الإجراء", evidence:"الأدلة", attach:"إرفاق ملف", noEvidence:"لا دليل بعد. يبقى هذا الالتزام فجوة حتى يُرفق ملف ويُتحقق منه.", saveChanges:"حفظ التغييرات", cancel:"إلغاء",
-  continuousOb:"التزام مستمر", overdue:"متأخر {0} يوم", attachFirst:"أرفق دليلاً قبل تعليمه ملتزماً", saved:"تم الحفظ", evAttached:"أُرفق الدليل، بانتظار المراجعة",
-  alertsTitle:"التنبيهات", awaitSign:"{0} التزامات مستخرجة بانتظار اعتمادك", circReceived:"تعميم الهيئة 2026/CMIR-A · ورد في 07 سبتمبر 2026",
-  addTitle:"إضافة التزام", addNote:"الإدخالات اليدوية تُعلَّم كذلك في سجل التدقيق. يُفضّل الاستخراج من اللائحة ليحتفظ كل سطر بمادته المصدر.", obligation:"الالتزام", obPh:"ما الذي يجب فعله، في جملة واحدة", sourceClause:"المادة المصدر", srcPh:"لائحة مؤسسات السوق المالية · المادة 00", duePh:"2026-12-31 أو مستمر", addToRegister:"إضافة إلى السجل",
-  vTitle:"اكتب الالتزام في جملة كاملة", vSrc:"كل التزام يحتاج مادة مصدر", vDue:"الموعد يجب أن يكون تاريخاً (YYYY-MM-DD) أو مستمر", addedGap:"أُضيف {0} كفجوة", manualProc:"إدخال يدوي. حدّد الإجراء وأرفق الدليل.",
-  logEvidence:"رفع دليل", logUpdated:"تحديث التزام", logAdded:"إضافة التزام يدوياً", logApproved:"اعتماد التزام", logChanged:"تعديل التزام", logRejected:"رفض استخراج", logScope:"تغيير النطاق", logPilot:"طلب تجربة",
-  titleSignIn:"تسجيل الدخول · حوكمة", titleSite:"حوكمة — ضمان الالتزامات التنظيمية"
-}};
-
-/* ============================================================
-   Language helpers
-   ============================================================ */
-let LANG = "en";
-try { LANG = localStorage.getItem("hawkma.lang") === "ar" ? "ar" : "en"; } catch(e) {}
+/* =====================================================================
+   Hawkma (حوكمتك) - insurance compliance prototype
+   - Register data: /data/register_seed.json (quotes verified against corpus at build time)
+   - Live extraction: POST /api/extract (local Ollama qwen2.5:7b, NDJSON stream)
+   - Know your rights: POST /api/ask (bge-m3 retrieval + qwen2.5:7b answer)
+   Entity, people, statuses, evidence and regulator-view insurers are FICTIONAL sample data.
+   ===================================================================== */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let LANG = (()=>{ try { return localStorage.getItem("hawkma.ins.lang") || "ar"; } catch(e){ return "ar"; } })();
 const isAr = () => LANG === "ar";
-const t = (k, ...args) => { let s = T[LANG][k] ?? T.en[k] ?? k; if (typeof s === "string") args.forEach((a,i)=>{ s = s.split("{"+i+"}").join(a); }); return s; };
-function applyLang(){ const h=document.documentElement; h.lang=LANG; h.dir=isAr()?"rtl":"ltr"; }
-function setLang(l){ LANG = l==="ar"?"ar":"en"; try { localStorage.setItem("hawkma.lang", LANG); } catch(e) {} applyLang(); render(); }
-applyLang();
-const LANG_BTN = (dark=false) => `<button class="lang ${dark?"dark":""}" data-lang="${isAr()?"en":"ar"}" type="button" title="${isAr()?"Switch to English":"التبديل إلى العربية"}"><b>${t("langSwitch")}</b></button>`;
-// Data accessors: fall back to English when no Arabic rendering exists (e.g. user-typed text)
-const ot = o => (isAr() && !o.edited && AR.ob[o.id]) ? AR.ob[o.id][0] : o.title;
-const op = o => (isAr() && AR.ob[o.id]) ? AR.ob[o.id][1] : o.procedure;
-const ct = c => isAr() ? (AR.cats[c] || c) : c;
-const on = k => isAr() ? (AR.owners[k] || OWNERS[k]) : OWNERS[k];
-const onFirst = k => on(k).split(" ")[0];
-const ent = k => isAr() ? AR.entity[k] : ENTITY[k];
-const usr = k => isAr() ? AR.user[k] : USER[k];
-const evName = (id, name) => (isAr() && AR.ev[id]) ? AR.ev[id] : name;
-const srcT = s => { if(!isAr()) return s; let r=s; Object.entries(AR.src).forEach(([k,v])=>{ r=r.split(k).join(v); }); return r; };
-const exT = (e, k) => (isAr() && !e.edited && AR.ex[e.id]) ? AR.ex[e.id][k] : e[k];
-const stageL = s => t("stageL")[s]; const statusL = s => t("statusL")[s]; const riskL = r => t("riskL")[r];
-/* ============================================================
-   State
-   ============================================================ */
-const S = {
-  user:null, route:"dashboard", arg:null,
-  ob: OBLIGATIONS.map(o => ({...o, evidence:[...o.evidence]})),
-  ex: EXTRACTED.map(e => ({...e, decision:null})),
-  audit: AUDIT.map(a => ({at:a[0], who:a[1], action:a[2], detail:a[3]})),
-  filters:{ q:"", reg:"", stage:"", status:"", risk:"", owner:"", cat:"", sort:"due", dir:1 },
-  readinessMode:"app", openSect:null, exTab:"new", regulators:{CMA:true, SAMA:true, IA:false},
-};
-S.audit = AUDIT.map((a,i) => ({at:a[0], who:a[1], action:a[2], detail:a[3], ar:AR.audit[i]}));
+const TODAY = (()=>{ const d=new Date(); d.setHours(0,0,0,0); return d; })();
 
-const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ENTITY = { ar:{name:"مظلة للتأمين التعاوني", sub:"شركة افتراضية للعرض · مرخصة من هيئة التأمين (افتراضاً)"}, en:{name:"Mithalla Cooperative Insurance", sub:"Fictional demo insurer · IA-licensed (assumed)"} };
+const USER = { init:"NA", ar:{name:"نورة العتيبي", role:"مديرة الالتزام"}, en:{name:"Noura Al-Otaibi", role:"Head of Compliance"} };
+const OWNERS = {
+  KH:{ar:"خالد الحربي", en:"Khalid Al-Harbi", dar:"إدارة المطالبات", den:"Claims"},
+  MS:{ar:"منى السبيعي", en:"Mona Al-Subaie", dar:"إدارة الشكاوى وخدمة العملاء", den:"Complaints & Care"},
+  TQ:{ar:"طارق القحطاني", en:"Tariq Al-Qahtani", dar:"إدارة الاكتتاب والمنتجات", den:"Underwriting & Products"},
+  NA:{ar:"نورة العتيبي", en:"Noura Al-Otaibi", dar:"إدارة الالتزام", den:"Compliance"},
+  FN:{ar:"فهد النفيعي", en:"Fahad Al-Nufaie", dar:"المالية", den:"Finance"},
+  AD:{ar:"عبدالله الدوسري", en:"Abdullah Al-Dosari", dar:"المراجعة الداخلية", den:"Internal Audit"},
+  LM:{ar:"لمى المطيري", en:"Lama Al-Mutairi", dar:"تقنية المعلومات", den:"IT & Data"},
+};
+const DEPT2OWNER = {"إدارة المطالبات":"KH","إدارة الشكاوى وخدمة العملاء":"MS","إدارة الاكتتاب والمنتجات":"TQ","إدارة الالتزام":"NA","المالية":"FN","المراجعة الداخلية":"AD","تقنية المعلومات":"LM","الشؤون القانونية":"NA","المخاطر":"NA","مجلس الإدارة واللجان":"NA"};
+const CATS = {
+  claims:{ar:"المطالبات والتعويض", en:"Claims & settlement"},
+  complaints:{ar:"الشكاوى", en:"Complaints"},
+  disclosure:{ar:"الإفصاح ووضوح الوثيقة", en:"Disclosure & clarity"},
+  policy:{ar:"الإلغاء والتجديد", en:"Cancellation & renewal"},
+  fair:{ar:"المعاملة العادلة", en:"Fair treatment"},
+  governance:{ar:"الحوكمة والرقابة الداخلية", en:"Governance & controls"},
+  data:{ar:"حماية البيانات", en:"Data protection"},
+  intermediaries:{ar:"الوسطاء والوكلاء", en:"Brokers & agents"},
+};
+const REGS = {
+  ia_implementing_regulations:{ar:"اللائحة التنفيذية لنظام مراقبة شركات التأمين التعاوني", en:"Implementing Regulations, Cooperative Insurance Companies Control Law", short:"IR"},
+  ia_market_code_of_conduct:{ar:"اللائحة التنظيمية لسلوكيات سوق التأمين", en:"Insurance Market Code of Conduct Regulation", short:"MCC"},
+  ia_motor_compulsory_unified_policy:{ar:"الوثيقة الموحدة للتأمين الإلزامي على المركبات", en:"Unified Compulsory Motor Insurance Policy", short:"MTPL"},
+};
+
+const T = {
+ar:{
+  brandSub:"حوكمتك", beta:"نموذج أولي", nav:{dashboard:"لوحة الامتثال", register:"سجل الالتزامات", extract:"قراءة تعميم جديد", regulator:"لوحة الهيئة", rights:"اعرف حقوقك", evidence:"الأدلة", audit:"سجل التدقيق"},
+  heroEyebrow:"برمجان التأمين · نموذج أولي يعمل دون إنترنت", heroTitle:"من نص اللائحة إلى حق المؤمَّن له، في دقيقة واحدة.",
+  heroLead:"حوكمتك يقرأ لوائح وتعاميم هيئة التأمين، ويحوّل كل مادة إلى التزام له مالك وموعد ودليل ومخاطرة، مع اقتباس حرفي يُتحقق منه برمجياً من نص المادة. الموظف يعتمد، والنموذج يقترح فقط. وكل ذلك يعمل محلياً دون إرسال بيانات لأي سحابة.",
+  ctaDemo:"افتح لوحة الشركة", ctaRights:"جرّب: اعرف حقوقك", ctaLive:"شغّل القراءة الحية",
+  heroNote:"الكيان والأشخاص والحالات بيانات افتراضية للعرض. نصوص اللوائح والاقتباسات حقيقية وحرفية.",
+  s1:"التزاماً في السجل، كل اقتباس مُتحقق منه", s2:"مادة وفقرة مفهرسة من 3 نصوص تنظيمية", s3:"اقتباس مختلق يمر: يُرفض أي نص غير موجود حرفياً", s4:"إنترنت مطلوب: نموذج محلي على الجهاز",
+  probEyebrow:"المشكلة", probTitle:"المؤمَّن له يدفع ثمن الامتثال اليدوي",
+  probBody:"مدد تسوية المطالبات والرد على الشكاوى والإشعار قبل الإلغاء موجودة في نصوص متفرقة. حين تُتابع في جداول يدوية تتأخر المطالبة، ويُكتشف الخلل في التفتيش لا قبله، ولا يعرف حامل الوثيقة حقه أصلاً.",
+  how1:"اقرأ", how1B:"النموذج المحلي يقسم التعميم إلى مواد ويقترح الالتزامات مع اقتباس حرفي ومالك ومهلة.", how2:"تحقّق", how2B:"الكود يطابق كل اقتباس حرفياً مع نص المادة بعد توحيد الكتابة العربية. غير المطابق يُرفض ويظهر للموظف.", how3:"اعتمد وتابع", how3B:"موظف الالتزام يعتمد، فيدخل الالتزام السجل بمالك وموعد ودليل، وتراه الهيئة في لوحة الإشراف.",
+  whoEyebrow:"ثلاثة مستفيدين، نص واحد", who1:"شركة التأمين", who1B:"سجل التزامات حي بدل الجداول، وتنبيه قبل تجاوز مدد المطالبات والشكاوى.", who2:"هيئة التأمين", who2B:"رؤية موحدة لتطبيق التعميم عبر الشركات: من استخرج، من عيّن مالكاً، من قدّم دليلاً، ومن تأخر.", who3:"المؤمَّن لهم", who3B:"\"اعرف حقوقك\": سؤال بلغة عادية، وإجابة من نص اللائحة مع رقم المادة.",
+  dashTitle:"لوحة الامتثال", dashSub:"مظلة للتأمين التعاوني · بيانات افتراضية للعرض، والنصوص التنظيمية حقيقية",
+  kCompliance:"نسبة الامتثال", kObl:"الالتزامات", kBen:"التزامات حماية المستفيد", kBenSub:"{0} فجوة تمس المؤمَّن لهم مباشرة", kDue:"مواعيد خلال 30 يوماً",
+  compliant:"ممتثل", progress:"قيد التنفيذ", gap:"فجوة", pending:"بانتظار الاعتماد",
+  bannerEyebrow:"تعميم جديد", bannerTitle:"وصل نص تنظيمي جديد: شغّل القراءة الحية", bannerBody:"النموذج المحلي يقرأ المواد ويقترح الالتزامات، والكود يتحقق من كل اقتباس.",
+  byCat:"الالتزامات حسب المجال", benGaps:"فجوات تمس المؤمَّن لهم", llmCard:"المحرك المحلي", llmOn:"متصل: النموذج يعمل على هذا الجهاز", llmOff:"غير متصل: سيُستخدم الكاش المحفوظ", 
+  regTitle:"سجل الالتزامات", regSub:"كل التزام مرتبط بالمادة الأصلية واقتباس حرفي متحقق منه", search:"ابحث في العنوان أو الاقتباس أو المادة...",
+  all:"الكل", colId:"الرقم", colOb:"الالتزام", colSrc:"المصدر", colOwner:"المالك", colDue:"الموعد", colRisk:"المخاطرة", colStatus:"الحالة", cat:"المجال", reg:"اللائحة", risk:"المخاطرة", status:"الحالة",
+  High:"عالية", Medium:"متوسطة", Low:"منخفضة", continuous:"مستمر", days:"يوم", overdue:"متأخر", ben:"حماية المستفيد",
+  exTitle:"قراءة تعميم جديد (حي)", exSub:"النموذج المحلي يقترح، والكود يتحقق، والموظف يعتمد",
+  chooseSample:"اختر نصاً مرفقاً (نص حقيقي حرفي)", orPaste:"أو الصق نص تعميم / ارفع ملف ‎.txt", pastePh:"الصق هنا نص التعميم أو اللائحة (يُقسم تلقائياً على «المادة ...»)", upload:"رفع ملف ‎.txt",
+  run:"شغّل القراءة", rerun:"أعد التشغيل حياً (تجاهل الكاش)", running:"النموذج يقرأ...", articles:"مواد", proposed:"مقترح", verified:"متحقق منه", rejected:"مرفوض", seconds:"ثانية",
+  modeLive:"تشغيل حي · نموذج محلي", modeCache:"من الكاش (نفس النص قُرئ سابقاً)", modePre:"نتائج محفوظة مسبقاً (النموذج غير متصل)",
+  dMissing:"حذفه النموذج من النص الأصلي", dAdded:"أضافه النموذج وليس في النص",
+  vOk:"✓ مطابق حرفياً للمادة", vNo:"✗ مرفوض: الاقتباس غير موجود حرفياً", approve:"اعتماد وإضافة للسجل", reject:"استبعاد", approved:"أضيف للسجل", dismissed:"مُستبعد",
+  owner:"المالك", deadline:"المهلة", appliesTo:"ينطبق على", srcText:"نص المادة (المقطع المظلل هو الاقتباس)",
+  guardTitle:"اختبر حارس الاقتباس", guardBody:"عدّل الاقتباس ولو بكلمة واحدة ثم تحقق: الكود يرفض أي نص غير موجود حرفياً في المادة. هذا ما يمنع الهلوسة من دخول السجل.", check:"تحقق",
+  doneStats:"اكتملت القراءة: {0} مواد · {1} التزام مقترح · {2} متحقق · {3} مرفوض · {4} ثانية",
+  rvTitle:"لوحة الهيئة (إشراف رقابي)", rvSub:"متابعة تطبيق نص واحد عبر الشركات المرخصة", rvBanner:"بيانات افتراضية للعرض: أسماء الشركات (عدا «مظلة») رموز وليست شركات حقيقية، والحالات مُولدة للتوضيح.",
+  rvCirc:"النص المتابع", rvExtracted:"استُخرجت الالتزامات", rvOwner:"عُيّن مالك", rvEvidence:"اعتُمد الدليل", rvOverdue:"مطالبات متجاوزة للمدة", rvScore:"الجاهزية", rvInsurer:"الشركة", rvFlag:"تحتاج متابعة",
+  rtTitle:"اعرف حقوقك", rtSub:"لحامل الوثيقة: اسأل بلغتك، والإجابة من نص اللائحة مع رقم المادة", rtPh:"اكتب سؤالك... مثال: مطالبتي متأخرة، وش حقوقي؟", ask:"اسأل", sources:"المواد التي استندت إليها الإجابة", thinking:"يبحث في اللوائح...",
+  numOk:"✓ كل المدد والأرقام في الإجابة موجودة نصاً في المواد", numFixed:"صُحّحت تلقائياً بعد رصد رقم غير موجود", numBad:"⚠ أرقام غير موجودة في المواد، تحقق منها",
+  rtModeRag:"استرجاع دلالي محلي + نموذج محلي", rtModeKw:"بحث نصي (النموذج غير متصل)",
+  evTitle:"الأدلة", evSub:"مستندات تثبت الالتزام، مرتبطة بكل التزام", evName:"المستند", evOb:"الالتزام", evAt:"التاريخ", evState:"الحالة", evOk:"معتمد", evWait:"بانتظار المراجعة", uploadEv:"رفع دليل",
+  auTitle:"سجل التدقيق", auSub:"كل اعتماد وتغيير مسجل بالوقت والشخص",
+  quote:"الاقتباس الحرفي من المصدر", openSrc:"المادة كاملة", save:"حفظ", close:"إغلاق", sourceUrl:"رابط المصدر",
+  fictional:"بيانات افتراضية", lang:"English", offlineNote:"يعمل دون إنترنت",
+  logApprove:"اعتماد التزام مستخرج", logReject:"استبعاد التزام مقترح", logExtract:"قراءة نص تنظيمي", logEdit:"تعديل التزام", logUpload:"رفع دليل", logAsk:"سؤال من مؤمَّن له",
+  footer:"حوكمتك Hawkma.tech · فريق حوكمة تك · نموذج أولي لبرمجان التأمين 2026",
+},
+en:{
+  brandSub:"Hawkma", beta:"Prototype", nav:{dashboard:"Compliance dashboard", register:"Obligation register", extract:"Read a new circular", regulator:"Regulator view", rights:"Know your rights", evidence:"Evidence", audit:"Audit trail"},
+  heroEyebrow:"Insurance hackathon · prototype that runs offline", heroTitle:"From the regulation text to the policyholder's right, in one minute.",
+  heroLead:"Hawkma reads Insurance Authority regulations and circulars and turns each article into an obligation with an owner, deadline, evidence and risk, plus a verbatim quote checked in code against the article. The model proposes; the compliance officer approves. Everything runs locally; no data leaves the machine.",
+  ctaDemo:"Open the insurer dashboard", ctaRights:"Try: Know your rights", ctaLive:"Run live extraction",
+  heroNote:"Entity, people and statuses are fictional demo data. Regulation texts and quotes are real and verbatim.",
+  s1:"obligations in the register, every quote verified", s2:"articles and paragraphs indexed from 3 regulatory texts", s3:"fabricated quotes pass: any text not literally in the source is rejected", s4:"internet needed: local model on the device",
+  probEyebrow:"The problem", probTitle:"Policyholders pay for manual compliance",
+  probBody:"Claims-settlement deadlines, complaint response times and cancellation notice periods are scattered across texts. Tracked in spreadsheets, claims run late, gaps surface at inspection rather than before, and policyholders do not know their rights.",
+  how1:"Read", how1B:"A local model splits the circular into articles and proposes obligations with a verbatim quote, owner and deadline.", how2:"Verify", how2B:"Code matches every quote literally against the article after Arabic normalisation. Anything that does not match is rejected and shown.", how3:"Approve and track", how3B:"The compliance officer approves; the obligation enters the register with owner, due date and evidence, and the regulator sees it.",
+  whoEyebrow:"Three beneficiaries, one text", who1:"Insurers", who1B:"A live obligation register instead of spreadsheets, with alerts before claims and complaints deadlines lapse.", who2:"Insurance Authority", who2B:"One view of how a circular is implemented across insurers: who extracted, assigned an owner, filed evidence, or is late.", who3:"Policyholders", who3B:"\"Know your rights\": ask in plain language, get an answer from the regulation with the article number.",
+  dashTitle:"Compliance dashboard", dashSub:"Mithalla Cooperative Insurance · fictional demo data; regulation texts are real",
+  kCompliance:"Compliance", kObl:"Obligations", kBen:"Beneficiary-protection obligations", kBenSub:"{0} gaps directly affect policyholders", kDue:"Due in 30 days",
+  compliant:"Compliant", progress:"In progress", gap:"Gap", pending:"Pending sign-off",
+  bannerEyebrow:"New circular", bannerTitle:"A new regulatory text arrived: run live extraction", bannerBody:"The local model reads each article and proposes obligations; code verifies every quote.",
+  byCat:"Obligations by area", benGaps:"Gaps that affect policyholders", llmCard:"Local engine", llmOn:"Online: model running on this machine", llmOff:"Offline: saved cache will be used",
+  regTitle:"Obligation register", regSub:"Every obligation links to its source article and a verified verbatim quote", search:"Search title, quote or article...",
+  all:"All", colId:"ID", colOb:"Obligation", colSrc:"Source", colOwner:"Owner", colDue:"Due", colRisk:"Risk", colStatus:"Status", cat:"Area", reg:"Regulation", risk:"Risk", status:"Status",
+  High:"High", Medium:"Medium", Low:"Low", continuous:"Continuous", days:"days", overdue:"Overdue", ben:"Beneficiary",
+  exTitle:"Read a new circular (live)", exSub:"Local model proposes, code verifies, officer approves",
+  chooseSample:"Pick a bundled text (real, verbatim)", orPaste:"or paste a circular / upload a .txt", pastePh:"Paste circular or regulation text here (auto-split on «المادة ...»)", upload:"Upload .txt",
+  run:"Run extraction", rerun:"Re-run live (ignore cache)", running:"Model is reading...", articles:"articles", proposed:"proposed", verified:"verified", rejected:"rejected", seconds:"s",
+  modeLive:"Live run · local model", modeCache:"From cache (same text read before)", modePre:"Precomputed results (model offline)",
+  dMissing:"Model dropped from source", dAdded:"Model added (not in source)",
+  vOk:"✓ Verbatim match in article", vNo:"✗ Rejected: quote not found verbatim", approve:"Approve & add to register", reject:"Dismiss", approved:"Added to register", dismissed:"Dismissed",
+  owner:"Owner", deadline:"Deadline", appliesTo:"Applies to", srcText:"Article text (highlight = quoted span)",
+  guardTitle:"Test the quote guard", guardBody:"Change even one word of the quote and check: code rejects any text not literally in the article. This is what keeps hallucinations out of the register.", check:"Check",
+  doneStats:"Done: {0} articles · {1} proposed · {2} verified · {3} rejected · {4}s",
+  rvTitle:"Regulator view (SupTech)", rvSub:"Tracking one text across licensed insurers", rvBanner:"Fictional demo data: insurer names other than «Mithalla» are placeholders, not real companies; statuses are generated for illustration.",
+  rvCirc:"Tracked text", rvExtracted:"Obligations extracted", rvOwner:"Owner assigned", rvEvidence:"Evidence approved", rvOverdue:"Claims past deadline", rvScore:"Readiness", rvInsurer:"Insurer", rvFlag:"Needs follow-up",
+  rtTitle:"Know your rights", rtSub:"For policyholders: ask in plain language; answers come from the regulation with the article number", rtPh:"Type your question... e.g. My claim is late, what are my rights?", ask:"Ask", sources:"Articles the answer relies on", thinking:"Searching the regulations...",
+  numOk:"✓ Every number in the answer appears in the cited articles", numFixed:"auto-corrected after an unsupported number was caught", numBad:"⚠ Numbers not found in the articles, double-check",
+  rtModeRag:"Local semantic retrieval + local model", rtModeKw:"Keyword search (model offline)",
+  evTitle:"Evidence", evSub:"Documents that prove compliance, linked to each obligation", evName:"Document", evOb:"Obligation", evAt:"Date", evState:"State", evOk:"Approved", evWait:"Awaiting review", uploadEv:"Upload evidence",
+  auTitle:"Audit trail", auSub:"Every approval and change, with time and person",
+  quote:"Verbatim quote from source", openSrc:"Full article", save:"Save", close:"Close", sourceUrl:"Source link",
+  fictional:"Fictional data", lang:"عربي", offlineNote:"Works offline",
+  logApprove:"Approved extracted obligation", logReject:"Dismissed proposed obligation", logExtract:"Read regulatory text", logEdit:"Edited obligation", logUpload:"Uploaded evidence", logAsk:"Policyholder question",
+  footer:"Hawkma.tech · Hawkma Tech team · Insurance hackathon prototype 2026",
+}};
+const t = (k, ...a) => { let s = (T[LANG][k] ?? T.en[k] ?? k); if (typeof s === "string") a.forEach((v,i)=>{ s = s.split("{"+i+"}").join(v); }); return s; };
+const L = o => o ? (isAr() ? o.ar : o.en) : "";
+
+/* ---------- state ---------- */
+const S = { route:"", ob:[], health:null, samples:[], corpus:null, audit:[], ex:null, exSel:"sample_claims_complaints", exText:"", chat:[], filters:{q:"",cat:"",status:"",risk:"",reg:""}, busy:false };
+const LS = { get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+function persist(){ LS.set("hawkma.ins.added", S.ob.filter(o=>o.added)); LS.set("hawkma.ins.edits", Object.fromEntries(S.ob.filter(o=>o._edited).map(o=>[o.id,{status:o.status,owner:o.owner,due:o.due,uploads:o.uploads||[]}]))); LS.set("hawkma.ins.audit", S.audit.slice(0,200)); }
+function stamp(){ const n=new Date(); return n.toISOString().slice(0,10)+" "+n.toTimeString().slice(0,5); }
+function log(k, detail){ S.audit.unshift({at:stamp(), who:USER.init, k, detail}); persist(); }
 function toast(m){ const x=$("#toast"); x.textContent=m; x.classList.add("on"); clearTimeout(x._t); x._t=setTimeout(()=>x.classList.remove("on"),2600); }
-function fmtDate(d){ if(d==="Continuous") return t("continuous"); const x=new Date(d+"T00:00:00"); if(isNaN(x)) return d; return x.toLocaleDateString(isAr()?"ar-SA-u-nu-latn-ca-gregory":"en-GB",{day:"2-digit",month:"short",year:"numeric"}); }
-function daysLeft(d){ if(d==="Continuous") return null; const x=new Date(d+"T00:00:00"); if(isNaN(x)) return null; return Math.round((x-TODAY)/86400000); }
-function stamp(){ const n=new Date(); return "2026-09-10 "+n.toTimeString().slice(0,5); }
-function log(actionKey, detail){ S.audit.unshift({at:stamp(), who:USER.init, action:T.en[actionKey], detail, ar:[T.ar[actionKey], detail]}); }
-const riskPill = r => `<span class="pill ${ {High:"pill-high",Medium:"pill-med",Low:"pill-low"}[r] }">${riskL(r)}</span>`;
-const statusPill = s => `<span class="pill ${ {compliant:"pill-ok",progress:"pill-low",gap:"pill-high",pending:"pill-pending"}[s] }">${statusL(s)}</span>`;
-const regTag = r => `<span class="tag-reg ${r==="SAMA"?"sama":""}">${r}</span>`;
-const ownerCell = o => `<span class="row" style="gap:8px"><span class="avatar light" style="width:26px;height:26px;font-size:10px">${o}</span><span style="line-height:1.3">${on(o)}</span></span>`;
-/* ============================================================
-   Icons
-   ============================================================ */
+
+/* ---------- helpers ---------- */
 const IC = {
   grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',
   list:'<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h1M3 12h1M3 18h1"/>',
-  check:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
   refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/>',
   vault:'<rect x="3" y="4" width="18" height="16"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5v1M12 14.5v1M8.5 12h1M14.5 12h1"/>',
   trail:'<path d="M4 19h16"/><path d="M6 15l4-5 4 3 4-7"/>',
-  settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
-  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
-  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
-  down:'<path d="M6 9l6 6 6-6"/>', right:'<path d="M9 6l6 6-6 6"/>', arrow:'<path d="M4 12h16M14 6l6 6-6 6"/>',
   doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
   map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
   shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
-  upload:'<path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 20h16"/>',
-  x:'<path d="M6 6l12 12M18 6L6 18"/>', menu:'<path d="M4 7h16M4 12h16M4 17h16"/>', out:'<path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/>',
+  bank:'<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/>',
+  chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/>',
+  arrow:'<path d="M4 12h16M14 6l6 6-6 6"/>', x:'<path d="M6 6l12 12M18 6L6 18"/>', menu:'<path d="M4 7h16M4 12h16M4 17h16"/>', upload:'<path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 20h16"/>',
+  bolt:'<path d="M13 3L4 14h7l-1 7 9-11h-7z"/>', search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
 };
-const ico = (n, s=18) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
-const betaHtml = () => `<span class="beta" title="${t("betaTip")}"><b>نسخة تجريبية</b><span>· Beta</span></span>`;
-let BETA = betaHtml();
-function logo(dark=true, size=20){
-  // Brand lockup: two solid brackets with a gold square, then "Hawkma" + gold ".tech" in Outfit.
-  const word = dark ? "#fff" : "#0E1F33", gold = dark ? "#C9A24A" : "#B98A2C", mark = size * 1.15;
-  return `<span class="logo"><svg viewBox="0 0 100 100" width="${mark}" height="${mark}" aria-hidden="true"><path d="M0 0h36v20H20v60h16v20H0z" fill="${word}"/><path d="M100 0H64v20h16v60H64v20h36z" fill="${word}"/><rect x="36" y="36" width="28" height="28" fill="${gold}"/></svg><b style="font-size:${size}px;color:${word}">Hawkma<i style="color:${gold}">.tech</i></b></span>`;
-}
+const ico = (n, s=18) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||""}</svg>`;
+function logo(dark=true, size=20){ const word = dark ? "#fff" : "#0E1F33", gold = dark ? "#C9A24A" : "#B98A2C", mark = size*1.15;
+  return `<span class="logo"><svg viewBox="0 0 100 100" width="${mark}" height="${mark}" aria-hidden="true"><path d="M0 0h36v20H20v60h16v20H0z" fill="${word}"/><path d="M100 0H64v20h16v60H64v20h36z" fill="${word}"/><rect x="36" y="36" width="28" height="28" fill="${gold}"/></svg><b style="font-size:${size}px;color:${word}">Hawkma<i style="color:${gold}">.tech</i></b></span>`; }
+const LANG_BTN = (dark=false) => `<button class="lang ${dark?"dark":""}" data-lang type="button">${isAr()?"EN":"<b>ع</b>"} · ${t("lang")}</button>`;
+const riskPill = r => `<span class="pill ${ {High:"pill-high",Medium:"pill-med",Low:"pill-low"}[r] }">${t(r)}</span>`;
+const statusPill = s => `<span class="pill ${ {compliant:"pill-ok",progress:"pill-low",gap:"pill-high",pending:"pill-pending"}[s] }">${t(s)}</span>`;
+const regTag = id => `<span class="tag-reg ${id==="ia_market_code_of_conduct"?"sama":""}" title="${esc(L(REGS[id]))}">${REGS[id]?.short||"IA"}</span>`;
+const owner = k => OWNERS[k] ? (isAr()?OWNERS[k].ar:OWNERS[k].en) : k;
+const dept = k => OWNERS[k] ? (isAr()?OWNERS[k].dar:OWNERS[k].den) : "";
+const ownerCell = k => `<span class="row" style="gap:8px"><span class="avatar light" style="width:26px;height:26px;font-size:10px">${k}</span><span style="line-height:1.3">${esc(owner(k))}<br><span class="sub">${esc(dept(k))}</span></span></span>`;
+const obTitle = o => isAr() ? o.title_ar : (o.title_en || o.title_ar);
+const daysLeft = d => { if(!d || d==="Continuous") return null; const x=new Date(d+"T00:00:00"); return isNaN(x)?null:Math.round((x-TODAY)/86400000); };
+const fmtDue = d => d==="Continuous" ? t("continuous") : (()=>{ const x=new Date(d+"T00:00:00"); return isNaN(x)?d:x.toLocaleDateString(isAr()?"ar-SA-u-ca-gregory-nu-latn":"en-GB",{day:"numeric",month:"short",year:"numeric"}); })();
+const benTag = o => o.beneficiary ? `<span class="ben">${ico("shield",12)} ${t("ben")}</span>` : "";
 
-/* ============================================================
-   Derived metrics
-   ============================================================ */
 function metrics(){
-  const ob = S.ob;
-  const count = k => ob.filter(o=>o.status===k).length;
-  const appScope = ob.filter(o=>o.stage!=="ongoing");
-  // Compliant counts in full, in-progress counts half: evidence exists but is not yet verified.
-  const readiness = Math.round((appScope.filter(o=>o.status==="compliant").length + appScope.filter(o=>o.status==="progress").length*0.5) / appScope.length * 100);
-  const upcoming = ob.filter(o=>{const d=daysLeft(o.due); return d!==null && d>=0 && d<=30 && o.status!=="compliant"}).sort((a,b)=>daysLeft(a.due)-daysLeft(b.due));
-  const pendingReview = S.ex.filter(e=>!e.decision).length;
-  return { total:ob.length, compliant:count("compliant"), progress:count("progress"), gap:count("gap"), readiness, upcoming, pendingReview,
-           byReg:{ CMA:ob.filter(o=>o.reg==="CMA").length, SAMA:ob.filter(o=>o.reg==="SAMA").length } };
+  const ob = S.ob, c = k => ob.filter(o=>o.status===k).length;
+  const pct = ob.length ? Math.round((c("compliant") + c("progress")*0.5 + c("pending")*0.75)/ob.length*100) : 0;
+  const ben = ob.filter(o=>o.beneficiary);
+  const upcoming = ob.filter(o=>{ const d=daysLeft(o.due); return d!==null && d<=30 && o.status!=="compliant"; }).sort((a,b)=>daysLeft(a.due)-daysLeft(b.due));
+  return { total:ob.length, compliant:c("compliant"), progress:c("progress"), gap:c("gap"), pending:c("pending"), pct, ben:ben.length, benGap:ben.filter(o=>o.status==="gap").length, upcoming };
 }
 
-/* ============================================================
-   Landing page
-   ============================================================ */
+/* ---------- landing ---------- */
 function Landing(){
-  const m = metrics();
-  const mini = (tt,who,d,r) => `<div class="mrow"><div><div class="ob" style="font-size:12px">${tt}</div><div class="sub" style="font-size:11px">${who}</div></div><span style="color:var(--ink-2)">${d}</span>${riskPill(r).replace('class="pill','style="height:20px;font-size:11px" class="pill')}</div>`;
-  const kv = (k,v) => `<div class="kv"><span class="label" style="padding-top:3px">${k}</span><span style="color:var(--ink-2);line-height:1.55">${v}</span></div>`;
-  const step = (n,name,body,icon) => `<div class="step"><div class="row" style="justify-content:space-between"><span class="ic">${ico(icon,18)}</span><span class="mono" style="color:var(--muted-2)">${n}</span></div><h3 style="font-size:20px">${name}</h3><p style="color:var(--ink-2);line-height:1.65">${body}</p></div>`;
-  const who = (tt,b,items) => `<div class="card" style="display:flex;flex-direction:column;gap:12px;padding:32px"><h3 style="font-size:22px">${tt}</h3><p style="color:var(--ink-2);line-height:1.65">${b}</p><ul style="margin:8px 0 0;padding-inline-start:18px">${items.map(i=>`<li style="padding:6px 0;color:var(--ink-2)">${i}</li>`).join("")}</ul></div>`;
-  const member = (i,role,name,bio) => `<div style="display:flex;flex-direction:column;gap:10px"><span class="avatar" style="width:56px;height:56px;font-size:18px">${i}</span><span class="label">${role}</span><b style="font-size:16px">${name}</b><p class="sub" style="line-height:1.6">${bio}</p></div>`;
+  const m = metrics(), n = S.health ? S.health.corpus_articles : 168;
+  const step = (n,name,body,icon) => `<div class="step"><div class="row" style="justify-content:space-between"><span class="ic">${ico(icon,18)}</span><span class="mono" style="color:var(--muted-2)">${n}</span></div><h3 style="font-size:20px">${name}</h3><p style="color:var(--ink-2);line-height:1.8">${body}</p></div>`;
+  const who = (tt,b,ic,href) => `<a class="card" href="${href}" style="display:flex;flex-direction:column;gap:12px;padding:28px;color:inherit"><span class="ic" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:var(--navy);color:#fff">${ico(ic,18)}</span><h3 style="font-size:21px">${tt}</h3><p style="color:var(--ink-2);line-height:1.8">${b}</p><span style="color:var(--gold);font-weight:600">${ico("arrow",14)}</span></a>`;
   return `<div class="site">
-<header class="top">
-  <a href="#/">${logo(true,20)}</a>
-  <nav><a href="#how">${t("navProduct")}</a><a href="#who">${t("navWho")}</a><a href="#pricing">${t("navPricing")}</a><a href="#team">${t("navTeam")}</a></nav>
-  <div class="row">${LANG_BTN(true)}${BETA}<a href="#/login" style="color:#fff;font-weight:500">${t("signIn")}</a><a class="btn btn-gold btn-sm" href="#ask">${t("requestPilot")}</a></div>
-</header>
-<section class="hero">
-  <div style="display:flex;flex-direction:column;gap:26px;padding-bottom:72px">
+<header class="top"><a href="#/">${logo(true,20)}</a>
+  <nav><a href="#/dashboard">${t("nav").dashboard}</a><a href="#/extract">${t("nav").extract}</a><a href="#/regulator">${t("nav").regulator}</a><a href="#/rights">${t("nav").rights}</a></nav>
+  <div class="row">${LANG_BTN(true)}<span class="beta"><b>${t("beta")}</b></span><a class="btn btn-gold btn-sm" href="#/dashboard">${t("ctaDemo")}</a></div></header>
+<section class="hero" style="padding-bottom:64px;align-items:center">
+  <div style="display:flex;flex-direction:column;gap:24px">
     <span class="eyebrow" style="color:var(--gold-2)">${t("heroEyebrow")}</span>
     <h1>${t("heroTitle")}</h1>
     <p class="lead">${t("heroLead")}</p>
-    <div class="row" style="flex-wrap:wrap"><a class="btn btn-gold" href="#ask">${t("requestPilot")} ${ico("arrow",16)}</a><a class="btn btn-outline-light" href="#/login">${t("seeRegister")}</a></div>
-    <p style="font-size:13px;color:rgba(255,255,255,.5)">${t("heroNote")}</p>
+    <div class="row" style="flex-wrap:wrap"><a class="btn btn-gold" href="#/extract">${ico("bolt",16)} ${t("ctaLive")}</a><a class="btn btn-outline-light" href="#/rights">${t("ctaRights")}</a><a class="btn btn-outline-light" href="#/dashboard">${t("ctaDemo")}</a></div>
+    <p style="font-size:13px;color:rgba(255,255,255,.55)">${t("heroNote")}</p>
   </div>
-  <div class="preview">
-    <div class="pside"><div style="padding:0 16px 14px">${logo(true,13)}</div>
-      <span class="on">${ico("grid",12)}${t("nav").dashboard}</span><span>${ico("list",12)}${t("nav").register}</span><span>${ico("check",12)}${t("nav").readiness}</span><span>${ico("refresh",12)}${t("nav").updates}</span><span>${ico("vault",12)}${t("nav").evidence}</span></div>
-    <div class="pmain">
-      <div class="row" style="justify-content:space-between"><b style="font-size:14px">${t("pvTitle")}</b><span class="sub" style="font-size:11px">${t("pvUpdated")}</span></div>
-      <div class="g4" style="gap:8px">
-        <div class="mini"><span class="label">${t("pvReadiness")}</span><span class="n">${m.readiness}<span style="font-size:11px;color:var(--gold)">%</span></span><div class="bar" style="height:4px"><i style="width:${m.readiness}%"></i></div></div>
-        <div class="mini"><span class="label">${t("pvObligations")}</span><span class="n">${m.total}</span><span class="sub" style="font-size:10px">${m.gap} ${t("pvGaps")}</span></div>
-        <div class="mini"><span class="label">${t("pvDeadlines")}</span><span class="n">${m.upcoming.length}</span><span class="sub" style="font-size:10px">${m.upcoming.filter(o=>o.risk==="High").length} ${t("pvHigh")}</span></div>
-        <div class="mini gold"><span class="label">${t("pvAwaiting")}</span><span class="n">${m.pendingReview}</span><span class="sub" style="font-size:10px;color:#8A6418">${t("pvNew")}</span></div>
-      </div>
-      <div style="background:var(--paper);border:1px solid var(--line);padding:12px 14px 4px"><span class="label" style="font-size:9px">${t("pvUpcoming")}</span>
-        ${m.upcoming.slice(0,4).map(o=>mini(ot(o), o.id+" · "+onFirst(o.owner), daysLeft(o.due)+" "+t("days"), o.risk)).join("")}</div>
-    </div>
-  </div>
-</section>
-<section class="stats">
-  <div><span class="label" style="color:rgba(255,255,255,.55)">${t("statsLabel")}</span><p style="font-size:13px;color:rgba(255,255,255,.62);margin-top:6px">${t("statsSrc")}</p></div>
-  <div><div class="n">SAR 179.1M</div><div class="l">${t("stat1")}</div></div>
-  <div><div class="n">851</div><div class="l">${t("stat2")}</div></div>
-  <div><div class="n">226</div><div class="l">${t("stat3")}</div></div>
-  <div><div class="n">291</div><div class="l">${t("stat4")}</div></div>
-</section>
-<section class="sec" id="problem" style="display:flex;flex-direction:column;gap:56px">
-  <div style="max-width:720px;display:flex;flex-direction:column;gap:14px"><span class="eyebrow">${t("problemEyebrow")}</span><h2>${t("problemTitle")}</h2><p class="intro">${t("problemIntro")}</p></div>
-  <div class="g2" style="gap:64px">
-    <div style="display:flex;flex-direction:column;gap:8px"><span class="eyebrow">${t("beforeEyebrow")}</span><h3 style="font-size:22px;margin-bottom:12px">${t("beforeTitle")}</h3>
-      ${kv(t("kvRegulations"),t("kvRegulationsV"))}${kv(t("kvEvidence"),t("kvEvidenceV"))}${kv(t("kvFeedback"),t("kvFeedbackV"))}
-      <p style="margin-top:12px;font-weight:600">${t("beforeClose")}</p></div>
-    <div style="display:flex;flex-direction:column;gap:8px"><span class="eyebrow">${t("afterEyebrow")}</span><h3 style="font-size:22px;margin-bottom:12px">${t("afterTitle")}</h3>
-      ${kv(t("kvChange"),t("kvChangeV"))}${kv(t("kvOwner"),t("kvOwnerV"))}${kv(t("kvEvidence"),t("kvEvidence2V"))}
-      <p style="margin-top:12px;font-weight:600">${t("afterClose")}</p></div>
-  </div>
-</section>
-<section class="sec" id="how" style="padding-top:0;display:flex;flex-direction:column;gap:40px">
-  <div style="display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap"><div style="display:flex;flex-direction:column;gap:14px"><span class="eyebrow">${t("howEyebrow")}</span><h2>${t("howTitle")}</h2></div><p style="max-width:380px;color:var(--ink-2);line-height:1.6">${t("howNote")}</p></div>
-  <div class="g3">
-    ${step("01",t("step1"),t("step1B"),"map")}
-    ${step("02",t("step2"),t("step2B"),"user")}
-    ${step("03",t("step3"),t("step3B"),"shield")}
-  </div>
-</section>
-<section class="sec" id="who" style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:40px">
-  <div style="max-width:720px;display:flex;flex-direction:column;gap:14px"><span class="eyebrow">${t("whoEyebrow")}</span><h2>${t("whoTitle")}</h2></div>
-  <div class="g2">
-    ${who(t("who1"),t("who1B"),t("who1L"))}
-    ${who(t("who2"),t("who2B"),t("who2L"))}
-  </div>
-</section>
-<section class="sec g2" id="pricing" style="gap:64px;align-items:center">
-  <div style="display:flex;flex-direction:column;gap:14px"><span class="eyebrow">${t("pricingEyebrow")}</span><h2>${t("pricingTitle")}</h2><p class="intro">${t("pricingIntro")}</p></div>
-  <div class="price">
-    <span class="label" style="color:rgba(255,255,255,.55)">${t("perEntity")}</span>
-    <div class="big" style="direction:ltr;text-align:start">SAR 50K <span style="font-size:22px;color:rgba(255,255,255,.55);font-weight:400">${t("to")}</span> 120K</div>
+  <div class="card" style="background:var(--navy-2);border-color:rgba(255,255,255,.12);color:#fff;display:flex;flex-direction:column;gap:14px">
+    <span class="label" style="color:var(--gold-2)">${L(REGS.ia_implementing_regulations)} · ${isAr()?"المادة الرابعة والأربعون":"Article 44"}</span>
+    <p style="line-height:2;color:rgba(255,255,255,.85)"><mark style="background:#F6E3A8;color:#0E1F33">يجب ألا تتجاوز مدة تسوية مطالبات الأفراد المغطاة خمسة عشر يوماً من تاريخ استلام المطالبة مكتملة المستندات</mark>، ويجوز تمديد المدة خمسة عشر يوماً أخرى مع إشعار المراقب النظامي بذلك...</p>
     <div class="hr" style="background:rgba(255,255,255,.14)"></div>
-    <div style="display:flex;flex-direction:column;gap:10px;font-size:14px;color:rgba(255,255,255,.8)"><span>${t("price1")}</span><span>${t("price2")}</span><span>${t("price3")}</span></div>
-    <a class="btn btn-gold" href="#ask" style="align-self:flex-start;margin-top:8px">${t("requestPilot")}</a>
+    <div class="row" style="justify-content:space-between;flex-wrap:wrap"><b>${isAr()?"تسوية مطالبات الأفراد خلال 15 يوماً":"Settle individual claims within 15 days"}</b><span class="vbadge ok">${t("vOk")}</span></div>
+    <div class="row" style="gap:18px;font-size:13px;color:rgba(255,255,255,.7);flex-wrap:wrap"><span>${t("owner")}: ${isAr()?"إدارة المطالبات":"Claims"}</span><span>${t("deadline")}: ${isAr()?"خلال 15 يوماً":"15 days"}</span><span>${t("risk")}: ${t("High")}</span><span class="ben">${t("ben")}</span></div>
   </div>
 </section>
-<section class="sec" id="team" style="background:var(--paper);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:40px">
-  <div style="max-width:720px;display:flex;flex-direction:column;gap:14px"><span class="eyebrow">${t("teamEyebrow")}</span><h2>${t("teamTitle")}</h2></div>
-  <div class="g4">
-    ${member("R",t("m1R"),t("m1N"),t("m1B"))}
-    ${member("Z",t("m2R"),t("m2N"),t("m2B"))}
-    ${member("Y",t("m3R"),t("m3N"),t("m3B"))}
-    ${member("F",t("m4R"),t("m4N"),t("m4B"))}
-  </div>
+<section class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+  <div><div class="n">${m.total||35}</div><div class="l">${t("s1")}</div></div>
+  <div><div class="n">${n}</div><div class="l">${t("s2")}</div></div>
+  <div><div class="n">0</div><div class="l">${t("s3")}</div></div>
+  <div><div class="n">0</div><div class="l">${t("s4")}</div></div>
 </section>
-<section class="ask" id="ask">
-  <div style="display:flex;flex-direction:column;gap:18px"><span class="eyebrow" style="color:var(--gold-2)">${t("askEyebrow")}</span><h2 style="font-size:clamp(30px,3vw,40px)">${t("askTitle")}</h2><p style="font-size:17px;line-height:1.65;color:rgba(255,255,255,.76)">${t("askBody")}</p>
-    <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;font-size:14px;color:rgba(255,255,255,.7)"><span>[CONTACT EMAIL]</span><span>[PHONE]</span><span>${t("city")}</span></div></div>
-  <form id="pilotForm">
-    <h3 style="font-size:20px">${t("formTitle")}</h3>
-    <label class="field"><span class="label">${t("entityName")}</span><input class="input" name="entity" required placeholder="${t("entityPh")}"></label>
-    <label class="field"><span class="label">${t("workEmail")}</span><input class="input" name="email" type="email" required placeholder="name@company.sa"></label>
-    <label class="field"><span class="label">${t("stage")}</span><select class="input" name="stage">${t("stages").map(s=>`<option>${s}</option>`).join("")}</select></label>
-    <button class="btn btn-navy" type="submit" style="height:48px;margin-top:6px">${t("send")}</button>
-    <p class="sub" style="line-height:1.5">${t("formNote")}</p>
-  </form>
+<section class="sec" style="display:flex;flex-direction:column;gap:40px">
+  <div style="max-width:760px;display:flex;flex-direction:column;gap:14px"><span class="eyebrow">${t("probEyebrow")}</span><h2>${t("probTitle")}</h2><p class="intro" style="line-height:1.9">${t("probBody")}</p></div>
+  <div class="g3">${step("01",t("how1"),t("how1B"),"doc")}${step("02",t("how2"),t("how2B"),"shield")}${step("03",t("how3"),t("how3B"),"user")}</div>
 </section>
-<footer class="site-foot">${logo(true,15)}<span>${t("footer1")}</span><span>${t("footer2")}</span></footer>
+<section class="sec" style="background:var(--paper);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:32px">
+  <div style="display:flex;flex-direction:column;gap:14px"><span class="eyebrow">${t("whoEyebrow")}</span></div>
+  <div class="g3">${who(t("who1"),t("who1B"),"grid","#/dashboard")}${who(t("who2"),t("who2B"),"bank","#/regulator")}${who(t("who3"),t("who3B"),"chat","#/rights")}</div>
+</section>
+<footer class="site-foot">${logo(true,15)}<span>${t("footer")}</span><span>${t("heroNote")}</span></footer>
 </div>`;
 }
 
-/* ============================================================
-   Login
-   ============================================================ */
-function Login(){
-  const m = metrics();
-  return `<div class="auth">
-  ${BETA.replace('class="beta"','class="beta fixed"')}
-  ${LANG_BTN(false).replace('class="lang ','class="lang fixed ')}
-  <div class="side-panel">
-    <a href="#/">${logo(true,24)}</a>
-    <div style="display:flex;flex-direction:column;gap:28px;max-width:520px">
-      <span class="eyebrow" style="color:var(--gold-2)">${t("loginEyebrow")}</span>
-      <h1 style="font-size:40px;letter-spacing:-.01em;line-height:1.2">${t("heroTitle")}</h1>
-      <p style="font-size:16px;line-height:1.7;color:rgba(255,255,255,.72)">${t("loginLead")}</p>
-      <div style="border:1px solid rgba(255,255,255,.16);padding:20px 22px;display:flex;flex-direction:column;gap:12px">
-        <span class="label" style="color:rgba(255,255,255,.55)">${t("todayReg")}</span>
-        <div class="g3" style="gap:16px">
-          <div><div style="font-size:28px;font-weight:600">${m.upcoming.length}</div><span style="font-size:12px;color:rgba(255,255,255,.62)">${t("dl30")}</span></div>
-          <div><div style="font-size:28px;font-weight:600;color:var(--gold-2)">${m.pendingReview}</div><span style="font-size:12px;color:rgba(255,255,255,.62)">${t("awaitingRev")}</span></div>
-          <div><div style="font-size:28px;font-weight:600">${m.readiness}%</div><span style="font-size:12px;color:rgba(255,255,255,.62)">${t("licReadiness")}</span></div>
-        </div>
-      </div>
-    </div>
-    <p style="font-size:12px;color:rgba(255,255,255,.45)">${t("disclaimer")}</p>
-  </div>
-  <div class="form-panel">
-    <form id="loginForm">
-      <div><h2 style="font-size:24px">${t("loginTitle")}</h2><p style="color:var(--muted);margin-top:6px">${t("loginSub")}</p></div>
-      <label class="field"><span class="label">${t("workEmail")}</span><input class="input" name="email" type="email" placeholder="name@company.sa" autocomplete="username" value="rand@nuqta.sa" dir="ltr"></label>
-      <label class="field"><span class="label">${t("password")}</span><input class="input" name="password" type="password" placeholder="••••••••" autocomplete="current-password" value="demo-demo" dir="ltr"></label>
-      <button class="btn btn-navy" type="submit" style="height:48px">${t("signIn")}</button>
-      <div class="row" style="justify-content:space-between"><a href="#/login" data-toast="${t("forgotToast")}" style="font-size:13px">${t("forgot")}</a><a href="#/" data-go="ask" style="font-size:13px">${t("requestAccess")}</a></div>
-      <div class="hr"></div>
-      <p style="font-size:12px;color:var(--muted);line-height:1.6">${t("loginNote")}</p>
-    </form>
-  </div>
-</div>`;
-}
-
-/* ============================================================
-   App shell
-   ============================================================ */
-const NAV = [["dashboard","grid"],["register","list"],["readiness","check"],["updates","refresh"],["evidence","vault"],["audit","trail"],["settings","settings"]];
+/* ---------- shell ---------- */
+const NAV = [["dashboard","grid"],["register","list"],["extract","bolt"],["regulator","bank"],["rights","chat"],["evidence","vault"],["audit","trail"]];
 function Shell(content){
-  const m = metrics();
-  const cnt = { register:S.ob.length, updates:m.pendingReview||"", evidence:EVIDENCE.length };
+  const h = S.health, on = h && h.chat_ready;
+  const cnt = { register:S.ob.length, evidence:evidenceRows().length };
   return `<div class="shell">
   <aside class="side" id="side">
-    <div class="side-brand">${logo(true,18)}<span style="font-size:13px;color:var(--gold-2)">حوكمة</span></div>
-    <button class="org" data-toast="${t("entityToast")}"><div class="avatar" style="background:var(--gold);color:var(--navy)">N</div><div style="flex:1"><b>${ent("name")}</b><span>${ent("permit")}</span></div>${ico("down",14)}</button>
+    <div class="side-brand"><a href="#/">${logo(true,18)}</a><span style="font-size:13px;color:var(--gold-2)">حوكمتك</span></div>
+    <div class="org"><div class="avatar" style="background:var(--gold);color:var(--navy)">م</div><div style="flex:1"><b>${L(ENTITY)?.name||ENTITY.ar.name}</b><span>${isAr()?ENTITY.ar.sub:ENTITY.en.sub}</span></div></div>
     <nav class="nav">${NAV.map(([r,i])=>`<a href="#/${r}" class="${S.route===r?"on":""}">${ico(i)}<span>${t("nav")[r]}</span>${cnt[r]?`<span class="cnt">${cnt[r]}</span>`:""}</a>`).join("")}</nav>
-    <div class="side-user"><div class="avatar" style="background:#fff;color:var(--navy)">${USER.init}</div><div style="flex:1"><b>${usr("name")}</b><span>${usr("role")}</span></div><a href="#/logout" title="${t("signOut")}" style="color:rgba(255,255,255,.6)">${ico("out",16)}</a></div>
+    <div class="side-user"><div class="avatar" style="background:#fff;color:var(--navy)">${USER.init}</div><div style="flex:1"><b>${isAr()?USER.ar.name:USER.en.name}</b><span>${isAr()?USER.ar.role:USER.en.role}</span></div></div>
   </aside>
   <header class="topbar">
-    <button class="iconbtn menu-btn" id="menuBtn" aria-label="${t("menu")}">${ico("menu",16)}</button>
-    <div class="crumb"><b>${ent("name")}</b> · ${ent("permit")} · ${t("applyingFor")} ${ent("applying")}</div>
-    <label class="search">${ico("search",16)}<input id="globalSearch" placeholder="${t("searchPh")}"></label>
+    <button class="iconbtn menu-btn" id="menuBtn">${ico("menu",16)}</button>
+    <div class="crumb"><b>${isAr()?ENTITY.ar.name:ENTITY.en.name}</b> · ${isAr()?"الجهة الرقابية: هيئة التأمين":"Regulator: Insurance Authority"}</div>
+    <span class="ms-auto"></span>
+    <span class="badge ${on?"live":"off"}" title="${esc(h?(h.chat_model+" / "+h.embed_model):"")}"><span class="dotlive"></span>${on?(isAr()?"النموذج المحلي متصل":"Local model online"):(isAr()?"وضع الكاش":"Cache mode")}</span>
+    <span class="badge">${t("offlineNote")}</span>
     ${LANG_BTN(false)}
-    ${BETA}
-    <button class="iconbtn" id="alertsBtn" aria-label="${t("alerts")}">${ico("bell",16)}${m.pendingReview?`<span class="dot">${m.pendingReview}</span>`:""}</button>
     <span class="avatar">${USER.init}</span>
   </header>
   <main class="main" id="view">${content}</main>
 </div>`;
 }
 
-/* ---------- Dashboard ---------- */
+/* ---------- dashboard ---------- */
 function Dashboard(){
-  const m = metrics();
-  const heatVal = (cat, r) => S.ob.filter(o=>o.cat===cat && o.risk===r).length;
-  const cell = (v, lvl) => { const soft={High:"#D9847A",Medium:"#E5B67E",Low:"#CBCFD4"}[lvl], strong={High:"#B4392D",Medium:"#C98A34",Low:"#A9AFB6"}[lvl]; const hot=v>=5; return `<div class="c" style="background:${hot?strong:soft};color:${hot?"#fff":"var(--ink)"}">${v}</div>`; };
+  const m = metrics(), h = S.health, on = h && h.chat_ready;
+  const cats = Object.keys(CATS).map(k=>[k, S.ob.filter(o=>o.cat===k)]).filter(([,a])=>a.length);
+  const maxN = Math.max(...cats.map(([,a])=>a.length));
+  const benGaps = S.ob.filter(o=>o.beneficiary && (o.status==="gap")).sort((a,b)=>({High:0,Medium:1,Low:2}[a.risk]-{High:0,Medium:1,Low:2}[b.risk]));
   return `
-<div class="phead"><div><h1>${t("dashTitle")}</h1><p>${t("dashSub")}</p></div><p style="color:var(--muted);font-size:13px">${t("dashNote")}</p></div>
-${m.pendingReview?`<div class="banner" style="display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--navy);color:#fff;padding:22px 28px">
+<div class="phead"><div><h1>${t("dashTitle")}</h1><p>${t("dashSub")}</p></div></div>
+<div class="banner" style="display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--navy);color:#fff;padding:22px 28px">
   <span style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.2)">${ico("doc",20)}</span>
-  <div style="display:flex;flex-direction:column;gap:4px"><span class="eyebrow" style="color:var(--gold-2)">${t("circEyebrow")}</span><b style="font-size:16px">${t("circTitle")}</b><span style="font-size:13px;color:rgba(255,255,255,.72)">${t("circBody", S.ex.filter(e=>e.kind==="new"&&!e.decision).length, S.ex.filter(e=>e.kind==="changed"&&!e.decision).length)}</span></div>
-  <a class="btn btn-gold" href="#/updates">${t("reviewExtraction")} ${ico("arrow",16)}</a></div>`:""}
+  <div style="display:flex;flex-direction:column;gap:4px"><span class="eyebrow" style="color:var(--gold-2)">${t("bannerEyebrow")}</span><b style="font-size:16px">${t("bannerTitle")}</b><span style="font-size:13px;color:rgba(255,255,255,.72)">${t("bannerBody")}</span></div>
+  <a class="btn btn-gold" href="#/extract">${ico("bolt",16)} ${t("ctaLive")}</a></div>
 <div class="g4">
-  <a class="kpi click" href="#/readiness" style="color:inherit"><span class="label">${t("kpiReadiness")}</span><span class="n">${m.readiness}<small>%</small></span><div class="bar"><i style="width:${m.readiness}%"></i></div><span class="sub">${t("kpiWeeks", Math.max(1,Math.round((100-m.readiness)/6)))}</span></a>
-  <a class="kpi click" href="#/register" style="color:inherit"><span class="label">${t("kpiObligations")}</span><span class="n">${m.total}</span><div class="legend"><span><i style="background:var(--green)"></i>${m.compliant} ${t("compliant")}</span><span><i style="background:var(--muted-2)"></i>${m.progress} ${t("inProgress")}</span><span><i style="background:var(--red)"></i>${m.gap} ${t("gaps")}</span></div></a>
-  <div class="kpi"><span class="label">${t("kpiDeadlines")}</span><span class="n">${m.upcoming.length}</span><span class="sub">${m.upcoming.filter(o=>o.risk==="High").length} ${t("highRisk")} · ${m.upcoming.filter(o=>o.risk==="Medium").length} ${t("medRisk")}</span></div>
-  <a class="kpi click gold" href="#/updates" style="color:inherit"><span class="label">${t("kpiUpdates")}</span><span class="n">${m.pendingReview}</span><span style="font-weight:600;font-size:13px;color:#8A6418">${t("openReview")}</span></a>
+  <div class="kpi"><span class="label">${t("kCompliance")}</span><span class="n">${m.pct}<small>%</small></span><div class="bar"><i style="width:${m.pct}%"></i></div></div>
+  <a class="kpi click" href="#/register" style="color:inherit"><span class="label">${t("kObl")}</span><span class="n">${m.total}</span><div class="legend"><span><i style="background:var(--green)"></i>${m.compliant} ${t("compliant")}</span><span><i style="background:var(--muted-2)"></i>${m.progress+m.pending} ${t("progress")}</span><span><i style="background:var(--red)"></i>${m.gap} ${t("gap")}</span></div></a>
+  <a class="kpi click gold" href="#/register" data-benfilter style="color:inherit"><span class="label">${t("kBen")}</span><span class="n">${m.ben}</span><span style="font-weight:600;font-size:13px;color:#8A6418">${t("kBenSub", m.benGap)}</span></a>
+  <div class="kpi"><span class="label">${t("kDue")}</span><span class="n">${m.upcoming.length}</span><span class="sub">${m.upcoming.slice(0,2).map(o=>esc(obTitle(o))).join(" · ")}</span></div>
 </div>
 <div class="grid-dash">
   <div style="display:flex;flex-direction:column;gap:20px">
-    <div class="card" style="display:flex;flex-direction:column;gap:14px"><span class="label">${t("byRegulator")}</span>
-      <div style="display:flex;height:10px;gap:2px"><i style="flex:${m.byReg.CMA};background:var(--navy)"></i><i style="flex:${m.byReg.SAMA};background:var(--green)"></i></div>
-      <div style="display:flex;gap:20px;font-size:13px;color:var(--ink-2);flex-wrap:wrap"><span><i class="legend-i" style="display:inline-block;width:8px;height:8px;background:var(--navy);margin-inline-end:8px"></i>CMA <b>${m.byReg.CMA}</b></span><span><i style="display:inline-block;width:8px;height:8px;background:var(--green);margin-inline-end:8px"></i>SAMA <b>${m.byReg.SAMA}</b></span><span style="color:var(--muted-2)">${t("iaNotScope")}</span></div></div>
-    <div class="card" style="display:flex;flex-direction:column;gap:12px"><span class="label">${t("heatmap")}</span>
-      <div class="heat"><span></span><span class="label" style="text-align:center">${t("high")}</span><span class="label" style="text-align:center">${t("med")}</span><span class="label" style="text-align:center">${t("low")}</span></div>
-      ${CATS.map(c=>`<div class="heat" data-cat="${c}" style="cursor:pointer"><span style="font-size:13px;color:var(--ink-2)">${ct(c)}</span>${cell(heatVal(c,"High"),"High")}${cell(heatVal(c,"Medium"),"Medium")}${cell(heatVal(c,"Low"),"Low")}</div>`).join("")}
-      <span class="sub">${t("heatNote")}</span></div>
+    <div class="card" style="display:flex;flex-direction:column;gap:12px"><span class="label">${t("byCat")}</span>
+      ${cats.map(([k,a])=>{ const ok=a.filter(o=>o.status==="compliant").length, g=a.filter(o=>o.status==="gap").length; return `<div data-cat="${k}" style="cursor:pointer;display:grid;grid-template-columns:150px minmax(0,1fr) 40px;gap:12px;align-items:center;font-size:13px"><span>${L(CATS[k])}</span><div style="display:flex;height:10px;gap:2px;width:${Math.round(a.length/maxN*100)}%"><i style="flex:${ok};background:var(--green)"></i><i style="flex:${a.length-ok-g};background:var(--muted-2)"></i><i style="flex:${g};background:var(--red)"></i></div><b class="mono">${a.length}</b></div>`; }).join("")}
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px"><span class="label">${t("llmCard")}</span>
+      <div class="row"><span class="badge ${on?"live":"off"}"><span class="dotlive"></span>${on?t("llmOn"):t("llmOff")}</span></div>
+      <p class="sub" style="line-height:1.8">${h?`${esc(h.chat_model)} ${h.chat_ready?"✓":"✗"} · ${esc(h.embed_model)} ${h.embed_ready?"✓":"✗"} · Ollama 127.0.0.1:11434 · ${h.corpus_articles} ${isAr()?"مقطع مفهرس":"chunks indexed"}`:"..."}</p>
+    </div>
   </div>
-  <div class="card" style="padding:20px 24px 8px">
-    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px"><span class="label">${t("upcoming")}</span><a href="#/register" style="font-weight:600;font-size:13px;color:var(--green)">${t("openRegister")}</a></div>
-    ${m.upcoming.slice(0,7).map(o=>`<div class="dl" data-open="${o.id}"><span class="avatar light">${o.owner}</span><div><div class="ob">${ot(o)}</div><div class="sub mono">${o.id} · ${on(o.owner)}</div></div><span class="days" style="font-size:13px;color:${daysLeft(o.due)<=3?"var(--red)":"var(--ink-2)"}">${t("daysLeft", daysLeft(o.due))}</span>${riskPill(o.risk)}</div>`).join("") || `<div class="empty">${t("noDeadlines")}</div>`}
+  <div class="card" style="display:flex;flex-direction:column;gap:4px"><span class="label">${t("benGaps")}</span>
+    ${benGaps.map(o=>`<div class="dl" data-open="${o.id}" style="grid-template-columns:70px minmax(0,1fr) 84px"><span class="mono" style="color:var(--muted)">${o.id}</span><div><div class="ob">${esc(obTitle(o))}</div><div class="sub">${regTag(o.reg_id)} ${esc(o.article)} · ${esc(owner(o.owner))}</div></div>${riskPill(o.risk)}</div>`).join("")}
   </div>
 </div>`;
 }
 
-/* ---------- Register ---------- */
+/* ---------- register ---------- */
 function filtered(){
-  const f = S.filters, q = f.q.toLowerCase();
-  let r = S.ob.filter(o => (!q || o.title.toLowerCase().includes(q) || ot(o).toLowerCase().includes(q) || o.id.toLowerCase().includes(q) || o.src.toLowerCase().includes(q) || on(o.owner).toLowerCase().includes(q) || ct(o.cat).toLowerCase().includes(q))
-    && (!f.reg || o.reg===f.reg) && (!f.stage || o.stage===f.stage || (f.stage!=="both" && o.stage==="both")) && (!f.status || o.status===f.status)
-    && (!f.risk || o.risk===f.risk) && (!f.owner || o.owner===f.owner) && (!f.cat || o.cat===f.cat));
-  const rank = { High:0, Medium:1, Low:2 };
-  const dueKey = o => o.due==="Continuous" ? 9e12 : new Date(o.due).getTime();
-  r.sort((a,b)=>{ let x,y; switch(f.sort){ case "risk": x=rank[a.risk]; y=rank[b.risk]; break; case "due": x=dueKey(a); y=dueKey(b); break; case "status": x=a.status; y=b.status; break; case "title": x=ot(a); y=ot(b); break; default: x=a[f.sort]; y=b[f.sort]; } return (x>y?1:x<y?-1:0)*f.dir; });
-  return r;
+  const f = S.filters, q = f.q.trim().toLowerCase();
+  return S.ob.filter(o => (!f.cat||o.cat===f.cat) && (!f.status||o.status===f.status) && (!f.risk||o.risk===f.risk) && (!f.reg||o.reg_id===f.reg) && (!f.ben||o.beneficiary)
+    && (!q || [o.id,o.title_ar,o.title_en,o.quote,o.article,L(REGS[o.reg_id])].join(" ").toLowerCase().includes(q)));
 }
 function Register(){
   const f = S.filters, rows = filtered();
-  const sel = (k, label, opts) => `<select class="input select" data-f="${k}"><option value="">${label}: ${t("all")}</option>${opts.map(([v,l])=>`<option value="${v}" ${f[k]===v?"selected":""}>${l}</option>`).join("")}</select>`;
-  const th = (k,l) => `<th data-sort="${k}">${l}${f.sort===k?(f.dir>0?" ↑":" ↓"):""}</th>`;
-  const m = metrics();
+  const sel = (k, label, opts) => `<select class="input select" data-f="${k}"><option value="">${label}: ${t("all")}</option>${opts.map(([v,l])=>`<option value="${v}" ${f[k]===v?"selected":""}>${esc(l)}</option>`).join("")}</select>`;
   return `
-<div class="phead"><div><h1>${t("regTitle")}</h1><p>${t("regSub", m.total, m.gap, m.pendingReview)}</p></div>
-  <div class="row"><button class="btn btn-ghost btn-sm" data-toast="${t("exportToast")}">${ico("upload",14)} ${t("exportPack")}</button><button class="btn btn-navy btn-sm" id="addOb">${t("addObligation")}</button></div></div>
-<div class="row" style="gap:10px;flex-wrap:wrap">
-  <label class="search" style="margin:0;width:240px;height:36px">${ico("search",14)}<input data-f="q" value="${esc(f.q)}" placeholder="${t("search")}"></label>
-  ${sel("reg",t("regulator"),[["CMA","CMA"],["SAMA","SAMA"]])}${sel("stage",t("stage"),Object.keys(STAGE).map(k=>[k,stageL(k)]))}
-  ${sel("status",t("status"),Object.keys(STATUS).map(k=>[k,statusL(k)]))}${sel("risk",t("risk"),["High","Medium","Low"].map(r=>[r,riskL(r)]))}
-  ${sel("owner",t("owner"),Object.keys(OWNERS).map(k=>[k,on(k)]))}${sel("cat",t("category"),CATS.map(c=>[c,ct(c)]))}
-  <button class="btn btn-ghost btn-sm" id="clearF">${t("clear")}</button>
-  <span class="sub ms-auto">${t("showing", rows.length, m.total)}</span>
+<div class="phead"><div><h1>${t("regTitle")}</h1><p>${t("regSub")}</p></div><a class="btn btn-gold btn-sm" href="#/extract">${ico("bolt",14)} ${t("ctaLive")}</a></div>
+<div class="row" style="flex-wrap:wrap;gap:8px">
+  <input class="input" data-f="q" value="${esc(f.q)}" placeholder="${t("search")}" style="height:36px;max-width:340px">
+  ${sel("cat",t("cat"),Object.entries(CATS).map(([k,v])=>[k,L(v)]))}
+  ${sel("reg",t("reg"),Object.entries(REGS).map(([k,v])=>[k,L(v)]))}
+  ${sel("status",t("status"),["compliant","progress","pending","gap"].map(s=>[s,t(s)]))}
+  ${sel("risk",t("risk"),["High","Medium","Low"].map(s=>[s,t(s)]))}
+  ${f.ben?`<button class="chip" data-clearben>${t("ben")} ✕</button>`:""}
+  <span class="sub ms-auto">${rows.length} / ${S.ob.length}</span>
 </div>
-<div class="table-wrap"><table class="table">
-  <colgroup><col style="width:76px"><col style="width:30%"><col style="width:190px"><col style="width:130px"><col style="width:130px"><col style="width:150px"><col style="width:110px"><col style="width:120px"><col style="width:84px"></colgroup>
-  <thead><tr>${th("id",t("thId"))}${th("title",t("thObligation"))}<th style="cursor:default">${t("thSource")}</th>${th("cat",t("thCategory"))}${th("stage",t("thStage"))}${th("owner",t("thOwner"))}${th("due",t("thDeadline"))}${th("status",t("thStatus"))}${th("risk",t("thRisk"))}</tr></thead>
-  <tbody>${rows.map(o=>`<tr data-open="${o.id}">
-    <td class="mono" style="color:var(--muted)">${o.id}</td>
-    <td><span class="ob">${esc(ot(o))}</span></td>
-    <td><span class="row" style="gap:8px;align-items:flex-start">${regTag(o.reg)}<span class="sub" style="line-height:1.4;padding-top:2px">${esc(srcT(o.src))}</span></span></td>
-    <td style="color:var(--ink-2)">${ct(o.cat)}</td><td style="color:var(--ink-2)">${stageL(o.stage)}</td>
-    <td>${ownerCell(o.owner)}</td><td class="mono" style="color:var(--ink-2)">${fmtDate(o.due)}</td><td>${statusPill(o.status)}</td><td>${riskPill(o.risk)}</td></tr>`).join("") || `<tr><td colspan="9"><div class="empty" style="border:none">${t("noMatch")}</div></td></tr>`}</tbody>
-</table></div>`;
+<div class="table-wrap"><table class="table"><thead><tr><th>${t("colId")}</th><th>${t("colOb")}</th><th>${t("colSrc")}</th><th>${t("colOwner")}</th><th>${t("colDue")}</th><th>${t("colRisk")}</th><th>${t("colStatus")}</th></tr></thead>
+<tbody>${rows.map(o=>`<tr data-open="${o.id}"><td class="mono" style="color:var(--muted)">${o.id}${o.added?`<br><span class="pill pill-new" style="height:18px;font-size:10px;margin-top:4px">AI</span>`:""}</td>
+<td style="max-width:420px"><div class="ob">${esc(obTitle(o))}</div><div class="sub" style="margin-top:4px;line-height:1.7">«${esc(o.quote.length>110?o.quote.slice(0,110)+"…":o.quote)}»</div><div style="margin-top:6px">${benTag(o)}</div></td>
+<td>${regTag(o.reg_id)}<div class="sub" style="margin-top:4px">${esc(o.article)}</div></td><td>${ownerCell(o.owner)}</td>
+<td>${fmtDue(o.due)}${(()=>{const d=daysLeft(o.due); return d!==null?`<div class="sub" style="color:${d<0?"var(--red)":"var(--muted)"}">${d<0?t("overdue"):d+" "+t("days")}</div>`:""; })()}</td><td>${riskPill(o.risk)}</td><td>${statusPill(o.status)}</td></tr>`).join("") || `<tr><td colspan="7"><div class="empty">—</div></td></tr>`}</tbody></table></div>`;
 }
 
-/* ---------- Readiness ---------- */
-const SECTIONS = [["Fit and proper",["OB-001","OB-002"]],["Organisational structure and governance",["OB-003","OB-009","OB-015","OB-019","OB-021","OB-024","OB-033","OB-034"]],["Capital adequacy",["OB-010","OB-020","OB-031"]],["Client money and assets",["OB-004"]],["AML/CTF programme",["OB-005","OB-006","OB-029"]],["Systems, data and outsourcing",["OB-011","OB-013","OB-014","OB-022"]]];
-const sectName = (name,i) => isAr() ? AR.sections[i] : name;
-function Readiness(){
-  const app = S.readinessMode==="app";
-  const scope = S.ob.filter(o => app ? o.stage!=="ongoing" : o.stage!=="app");
-  const done = scope.filter(o=>o.status==="compliant").length, pct = Math.round((done + scope.filter(o=>o.status==="progress").length*0.5)/scope.length*100);
-  const blocking = scope.filter(o=>o.status==="gap").sort((a,b)=>({High:0,Medium:1,Low:2}[a.risk]-{High:0,Medium:1,Low:2}[b.risk]));
-  const evidenceOnly = blocking.filter(o=>o.procedure.toLowerCase().includes("on file")||o.procedure.toLowerCase().includes("letter")).length;
-  const ob = id => S.ob.find(o=>o.id===id);
-  return `
-<div class="phead"><div><h1>${app?t("readyTitle"):t("ongoingTitle")}</h1><p>${t("readySub")}</p></div>
-  <div class="seg"><button data-mode="app" class="${app?"on":""}">${stageL("app")}</button><button data-mode="ongoing" class="${!app?"on":""}">${stageL("ongoing")}</button></div></div>
-<div class="g2" style="grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)">
-  <div class="card" style="display:flex;flex-direction:column;gap:16px">
-    <span class="label">${app?t("readyToSubmit"):t("coverage")}</span>
-    <span style="font-size:56px;font-weight:600;letter-spacing:-.02em;line-height:1">${pct}<span style="font-size:22px;color:var(--gold);margin-inline-start:2px">%</span></span>
-    <div class="bar" style="height:8px"><i style="width:${pct}%"></i></div>
-    <p style="color:var(--ink-2);font-size:14px;line-height:1.6">${app?t("readyText", Math.max(1,Math.round((100-pct)/6)), blocking.length, evidenceOnly):t("ongoingText", blocking.length, scope.filter(o=>daysLeft(o.due)!==null&&daysLeft(o.due)<=30&&o.status!=="compliant").length)}</p>
-    <div class="hr"></div>
-    <div class="g3" style="gap:12px"><div><span class="label">${t("required")}</span><div style="font-size:24px;font-weight:600">${scope.length}</div></div><div><span class="label">${t("evidenced")}</span><div style="font-size:24px;font-weight:600;color:var(--green)">${done}</div></div><div><span class="label">${t("blocking")}</span><div style="font-size:24px;font-weight:600;color:var(--red)">${blocking.length}</div></div></div>
-    <span class="sub">${t("readyNote")}</span>
-  </div>
-  <div class="card" style="padding:8px 24px 4px"><div style="padding:14px 0 4px"><span class="label">${t("topGaps", Math.min(5,blocking.length), app?t("blockingSub"):t("withoutEv"))}</span></div>
-    ${blocking.slice(0,5).map((o,i)=>`<div class="gap" data-open="${o.id}"><span class="mono" style="color:var(--red);font-weight:600">0${i+1}</span><div><div class="ob" style="font-size:14px">${esc(ot(o))}</div><div class="sub mono">${o.id} · ${on(o.owner)} · ${fmtDate(o.due)}</div></div><span style="color:var(--muted-2)">${ico("right",16)}</span></div>`).join("") || `<div class="empty" style="margin:12px 0">${t("noGaps")}</div>`}
-  </div>
-</div>
-${app?`<div style="display:flex;flex-direction:column;gap:8px">${SECTIONS.map(([name,ids],i)=>{ const items=ids.map(ob).filter(Boolean); const d=items.filter(o=>o.status==="compliant").length; const open=S.openSect===i;
-  return `<div><div class="sect" data-sect="${i}"><span style="color:var(--muted-2);transform:rotate(${open?90:0}deg) ${isAr()?"scaleX(-1)":""};transition:.15s;display:flex">${ico("right",16)}</span><b>${sectName(name,i)}</b><div class="bar"><i style="width:${d/items.length*100}%"></i></div><span class="mono" style="text-align:end;color:var(--ink-2)">${t("ofN", d, items.length)}</span></div>
-  ${open?`<div class="sect-body">${items.map(o=>`<div class="item" data-open="${o.id}" style="cursor:pointer"><div><div class="ob" style="font-size:13px">${esc(ot(o))}</div><div class="sub mono">${o.id} · ${on(o.owner)}</div></div><span class="mono sub">${fmtDate(o.due)}</span>${statusPill(o.status)}</div>`).join("")}</div>`:""}</div>`; }).join("")}</div>`:""}`;
+/* ---------- article text with highlight ---------- */
+function highlight(text, spans, selIdx){
+  const sp = (spans||[]).map((s,i)=>s&&s.span?{a:s.span[0],b:s.span[1],i}:null).filter(Boolean).sort((x,y)=>x.a-y.a);
+  let out="", pos=0;
+  for(const s of sp){ if(s.a<pos) continue; out += esc(text.slice(pos,s.a)) + `<mark class="${s.i===selIdx?"sel":""}" data-mi="${s.i}">${esc(text.slice(s.a,s.b))}</mark>`; pos=s.b; }
+  return out + esc(text.slice(pos));
 }
+async function getCorpus(){ if(S.corpus) return S.corpus; try{ const r=await fetch("/api/corpus"); S.corpus=(await r.json()).articles; }catch(e){ S.corpus=[]; } return S.corpus; }
+function findSpan(text, quote){ const i = text.indexOf(quote); return i>=0 ? [i, i+quote.length] : null; }
 
-/* ---------- Regulatory updates / extraction review ---------- */
-function Updates(){
-  const list = S.ex.filter(e => S.exTab==="na" ? false : e.kind===S.exTab);
-  const cnt = k => S.ex.filter(e=>e.kind===k).length, pend = k => S.ex.filter(e=>e.kind===k&&!e.decision).length;
-  const card = e => `<div class="excard ${e.decision?"done":""}" data-ex="${e.id}">
-    <div class="row" style="gap:10px;flex-wrap:wrap"><span class="mono" style="color:var(--muted)">${e.id}</span>${regTag("CMA")}<span class="sub">${srcT("Circular 2026/CMIR-A · cl.")} ${e.clause}</span>
-      <span class="ms-auto">${e.decision==="approved"?`<span class="pill pill-ok">${t("approvedIn")}</span>`:e.decision==="rejected"?`<span class="pill pill-low">${t("rejected")}</span>`:`<span class="pill pill-pending">${t("pendingSign")}</span>`}</span></div>
-    <b style="font-size:16px;line-height:1.35">${esc(exT(e,"title"))}</b>
-    <p class="quote">${exT(e,"quote")}</p>
-    <div class="g4" style="gap:12px"><div><span class="label">${t("category")}</span><div style="margin-top:4px">${ct(e.cat)}</div></div><div><span class="label">${t("proposedOwner")}</span><div style="margin-top:4px">${on(e.owner)}</div></div><div><span class="label">${t("deadline")}</span><div class="mono" style="margin-top:4px">${fmtDate(e.due)}</div></div><div><span class="label">${t("risk")}</span><div style="margin-top:4px">${riskPill(e.risk)}</div></div></div>
-    <div><span class="eyebrow">${t("whyApplies")}</span><p style="margin-top:6px;color:var(--ink-2);line-height:1.6">${exT(e,"why")}</p></div>
-    ${e.decision?"":`<div class="row" style="gap:8px"><button class="btn btn-green btn-sm" data-act="approve">${t("approve")}</button><button class="btn btn-ghost btn-sm" data-act="edit">${t("edit")}</button><button class="btn btn-ghost btn-sm" data-act="reject" style="color:var(--red)">${t("reject")}</button></div>`}
-  </div>`;
-  return `
-<div class="phead"><div><a href="#/dashboard" style="font-size:13px;font-weight:600">${t("backDash")}</a><h1 style="margin-top:6px">${t("exTitle")}</h1><p>${t("exSub", cnt("new"), cnt("changed"), NOT_APPLICABLE)}</p></div>
-  <span class="pill pill-ok" style="height:32px;padding:0 14px;letter-spacing:.06em">${t("exPill", S.ex.filter(e=>e.decision==="approved").length)}</span></div>
-<div class="tabs"><button class="tab ${S.exTab==="new"?"on":""}" data-tab="new">${t("tabNew")} (${pend("new")})</button><button class="tab ${S.exTab==="changed"?"on":""}" data-tab="changed">${t("tabChanged")} (${pend("changed")})</button><button class="tab ${S.exTab==="na"?"on":""}" data-tab="na">${t("tabNa")} (${NOT_APPLICABLE})</button></div>
-${S.exTab==="na" ? `<div class="empty">${t("naText", NOT_APPLICABLE)}</div>` : `<div class="g2" style="align-items:start">${list.map(card).join("")}</div>`}`;
-}
-
-/* ---------- Evidence vault ---------- */
-function Evidence(){
-  const uploaded = S.ob.flatMap(o => o._uploads ? o._uploads.map(u=>[u.id,u.name,u.meta,o.id,u.at,USER.init,"Awaiting review"]) : []);
-  const rows = [...uploaded, ...EVIDENCE];
-  return `
-<div class="phead"><div><h1>${t("evTitle")}</h1><p>${t("evSub", rows.length, rows.filter(r=>r[6]==="Verified").length, rows.filter(r=>r[6]!=="Verified").length)}</p></div>
-  <button class="btn btn-navy btn-sm" id="uploadBtn">${ico("upload",14)} ${t("uploadEv")}</button></div>
-<div class="table-wrap"><table class="table" style="min-width:820px">
-  <thead><tr><th style="cursor:default">${t("thId")}</th><th style="width:40%;cursor:default">${t("thDocument")}</th><th style="cursor:default">${t("thFormat")}</th><th style="cursor:default">${t("thObligation")}</th><th style="cursor:default">${t("thUploaded")}</th><th style="cursor:default">${t("thBy")}</th><th style="cursor:default">${t("thStatus")}</th></tr></thead>
-  <tbody>${rows.map(r=>{ const o=S.ob.find(x=>x.id===r[3]); return `<tr data-open="${r[3]}"><td class="mono" style="color:var(--muted)">${r[0]}</td><td><span class="ob">${esc(evName(r[0],r[1]))}</span></td><td class="sub mono">${r[2]}</td><td><span class="mono" style="font-size:12px">${r[3]}</span><div class="sub">${o?esc(ot(o)):""}</div></td><td class="mono" style="color:var(--ink-2)">${r[4]}</td><td>${ownerCell(r[5]).replace(on(r[5]),onFirst(r[5]))}</td><td>${r[6]==="Verified"?`<span class="pill pill-ok">${t("verified")}</span>`:`<span class="pill pill-med">${t("awaitingReview")}</span>`}</td></tr>`; }).join("")}</tbody>
-</table></div>`;
-}
-
-/* ---------- Audit trail ---------- */
-function Audit(){
-  return `
-<div class="phead"><div><h1>${t("auditTitle")}</h1><p>${t("auditSub")}</p></div>
-  <button class="btn btn-ghost btn-sm" data-toast="${t("exportLogToast")}">${ico("upload",14)} ${t("exportLog")}</button></div>
-<div class="card" style="padding:8px 24px">
-  <div class="log" style="border-bottom:1px solid var(--line)"><span class="label">${t("when")}</span><span class="label">${t("who")}</span><span class="label">${t("what")}</span></div>
-  ${S.audit.map(a=>{ const act = isAr()&&a.ar ? a.ar[0] : a.action, det = isAr()&&a.ar ? a.ar[1] : a.detail; return `<div class="log"><span class="mono" style="color:var(--muted)">${a.at}</span><span>${a.who==="System"?`<span class="tag-reg" style="background:var(--gold)">${t("system")}</span>`:`<span class="row" style="gap:8px"><span class="avatar light" style="width:24px;height:24px;font-size:10px">${a.who}</span>${a.who}</span>`}</span><span><b style="font-weight:600">${esc(act)}</b><div style="color:var(--ink-2)">${esc(det)}</div></span></div>`; }).join("")}
-</div>`;
-}
-
-/* ---------- Settings ---------- */
-function Settings(){
-  const regRow = (k,name,body,locked) => `<label class="chk" style="align-items:center"><input type="checkbox" data-reg="${k}" ${S.regulators[k]?"checked":""} ${locked?"disabled":""}><div style="flex:1"><b style="font-weight:600">${name}</b><small>${body}</small></div>${S.regulators[k]?`<span class="pill pill-ok">${t("inScope")}</span>`:`<span class="pill pill-low">${t("notInScope")}</span>`}</label>`;
-  return `
-<div class="phead"><div><h1>${t("setTitle")}</h1><p>${t("setSub")}</p></div></div>
-<div class="g2">
-  <div class="card" style="display:flex;flex-direction:column;gap:14px"><h3 style="font-size:16px">${t("entity")}</h3>
-    <label class="field"><span class="label">${t("legalName")}</span><input class="input" value="${ent("name")}"></label>
-    <label class="field"><span class="label">${t("cr")}</span><input class="input mono" value="${ENTITY.cr}"></label>
-    <div class="g2"><label class="field"><span class="label">${t("currentStatus")}</span><input class="input" value="${ent("permit")}"></label><label class="field"><span class="label">${t("applyingForL")}</span><input class="input" value="${ent("applying")}"></label></div>
-    <label class="field"><span class="label">${t("cityL")}</span><input class="input" value="${ent("city")}"></label>
-    <button class="btn btn-navy btn-sm" style="align-self:flex-start" data-toast="${t("savedToast")}">${t("save")}</button></div>
-  <div style="display:flex;flex-direction:column;gap:20px">
-    <div class="card" style="display:flex;flex-direction:column;gap:4px"><h3 style="font-size:16px;margin-bottom:8px">${t("regsInScope")}</h3>
-      ${regRow("CMA",t("cmaName"),t("cmaBody"),true)}
-      ${regRow("SAMA",t("samaName"),t("samaBody"),false)}
-      ${regRow("IA",t("iaName"),t("iaBody"),false)}</div>
-    <div class="card" style="display:flex;flex-direction:column;gap:4px"><h3 style="font-size:16px;margin-bottom:8px">${t("owners")}</h3>
-      ${Object.keys(OWNERS).map(k=>`<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line-2)"><span class="avatar light">${k}</span><div style="flex:1"><b style="font-weight:600">${on(k)}</b><div class="sub">${t("nObligations", S.ob.filter(o=>o.owner===k).length)}</div></div><span class="sub">${k==="RA"?t("admin"):t("ownerRole")}</span></div>`).join("")}
-      <button class="btn btn-ghost btn-sm" style="align-self:flex-start;margin-top:10px" data-toast="${t("inviteToast")}">${t("invite")}</button></div>
-  </div>
-</div>`;
-}
-
-/* ============================================================
-   Obligation detail pane
-   ============================================================ */
-function openOb(id){
+/* ---------- obligation pane ---------- */
+async function openOb(id){
   const o = S.ob.find(x=>x.id===id); if(!o) return;
-  const ev = [...EVIDENCE.filter(e=>e[3]===id).map(e=>({name:evName(e[0],e[1]),meta:e[2],at:e[4],st:e[6]})), ...(o._uploads||[]).map(u=>({name:u.name,meta:u.meta,at:u.at,st:"Awaiting review"}))];
-  const d = daysLeft(o.due);
-  $("#pane").innerHTML = `
-  <div class="row" style="justify-content:space-between"><span class="row" style="gap:10px;flex-wrap:wrap"><span class="mono" style="color:var(--muted)">${o.id}</span>${regTag(o.reg)}<span class="sub">${esc(srcT(o.src))}</span></span><button class="iconbtn" id="paneClose" aria-label="${t("close")}">${ico("x",16)}</button></div>
-  <h2 style="font-size:20px;line-height:1.35">${esc(ot(o))}</h2>
-  <div class="row" style="gap:8px;flex-wrap:wrap">${statusPill(o.status)}${riskPill(o.risk)}<span class="pill pill-low">${stageL(o.stage)}</span><span class="pill pill-low">${ct(o.cat)}</span></div>
+  const corpus = await getCorpus();
+  const art = corpus.find(c=>c.id===o.chunk_id) || corpus.find(c=>c.reg_id===o.reg_id && c.text.includes(o.quote));
+  const artText = o.article_text || (art ? art.text : "");
+  const span = findSpan(artText, o.quote);
+  const pane = $("#pane");
+  pane.innerHTML = `<div class="row" style="justify-content:space-between"><span class="mono" style="color:var(--muted)">${o.id}</span><button class="iconbtn" id="pClose">${ico("x",16)}</button></div>
+  <h2 style="font-size:20px;line-height:1.5">${esc(obTitle(o))}</h2>
+  <div class="row" style="flex-wrap:wrap;gap:8px">${regTag(o.reg_id)}<span class="sub">${esc(L(REGS[o.reg_id]))} · ${esc(o.article)}</span>${benTag(o)}</div>
+  <div><span class="label">${t("quote")}</span><div class="quote" style="margin-top:8px;font-style:normal">«${esc(o.quote)}»</div><div style="margin-top:8px"><span class="vbadge ok">${t("vOk")}</span></div></div>
+  ${artText?`<details class="srcd" open><summary>${t("openSrc")}: ${esc(o.article)}</summary><div class="src" style="margin-top:8px;max-height:280px;overflow:auto">${highlight(artText, span?[{span}]:[], 0)}</div></details>`:""}
+  ${o.source_url?`<a href="${esc(o.source_url)}" target="_blank" rel="noopener" class="sub" style="word-break:break-all">${t("sourceUrl")}: ${esc(o.source_url)}</a>`:""}
   <div class="g2" style="gap:12px">
-    <label class="field"><span class="label">${t("owner")}</span><select class="input" id="pOwner">${Object.keys(OWNERS).map(k=>`<option value="${k}" ${o.owner===k?"selected":""}>${on(k)}</option>`).join("")}</select></label>
-    <label class="field"><span class="label">${t("deadline")}</span><input class="input mono" id="pDue" value="${o.due}" dir="ltr"><span class="sub">${d===null?t("continuousOb"):d<0?t("overdue",-d):t("daysLeft",d)}</span></label>
-    <label class="field"><span class="label">${t("status")}</span><select class="input" id="pStatus">${Object.keys(STATUS).filter(k=>k!=="pending").map(k=>`<option value="${k}" ${o.status===k?"selected":""}>${statusL(k)}</option>`).join("")}</select></label>
-    <label class="field"><span class="label">${t("risk")}</span><select class="input" id="pRisk">${["High","Medium","Low"].map(r=>`<option value="${r}" ${o.risk===r?"selected":""}>${riskL(r)}</option>`).join("")}</select></label>
+    <label class="field"><span class="label">${t("owner")}</span><select class="input" id="pOwner">${Object.keys(OWNERS).map(k=>`<option value="${k}" ${o.owner===k?"selected":""}>${esc(owner(k))} · ${esc(dept(k))}</option>`).join("")}</select></label>
+    <label class="field"><span class="label">${t("colDue")}</span><input class="input" id="pDue" value="${esc(o.due)}" dir="ltr"></label>
+    <label class="field"><span class="label">${t("status")}</span><select class="input" id="pStatus">${["compliant","progress","pending","gap"].map(s=>`<option value="${s}" ${o.status===s?"selected":""}>${t(s)}</option>`).join("")}</select></label>
+    <label class="field"><span class="label">${t("risk")}</span><select class="input" id="pRisk">${["High","Medium","Low"].map(s=>`<option value="${s}" ${o.risk===s?"selected":""}>${t(s)}</option>`).join("")}</select></label>
   </div>
-  <div><span class="label">${t("procedure")}</span><p style="margin-top:6px;color:var(--ink-2);line-height:1.6">${esc(op(o))}</p></div>
-  <div><div class="row" style="justify-content:space-between"><span class="label">${t("evidence")} (${ev.length})</span><button class="btn btn-ghost btn-sm" id="pUpload">${ico("upload",14)} ${t("attach")}</button></div>
-    ${ev.length?ev.map(e=>`<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line-2)"><span style="color:var(--muted)">${ico("doc",18)}</span><div style="flex:1"><div class="ob" style="font-size:13px">${esc(e.name)}</div><div class="sub mono">${e.meta} · ${e.at}</div></div>${e.st==="Verified"?`<span class="pill pill-ok">${t("verified")}</span>`:`<span class="pill pill-med">${t("awaitingReview")}</span>`}</div>`).join(""):`<div class="empty" style="margin-top:10px">${t("noEvidence")}</div>`}
-  </div>
-  <div class="row" style="gap:8px;margin-top:auto"><button class="btn btn-navy" id="pSave">${t("saveChanges")}</button><button class="btn btn-ghost" id="paneClose2">${t("cancel")}</button></div>`;
-  $("#pane").classList.add("on"); $("#mask").classList.add("on");
-  const close = () => { $("#pane").classList.remove("on"); $("#mask").classList.remove("on"); };
-  $("#paneClose").onclick = close; $("#paneClose2").onclick = close;
-  $("#pUpload").onclick = () => { const inp=document.createElement("input"); inp.type="file"; inp.onchange=()=>{ const f=inp.files[0]; if(!f) return; o._uploads=o._uploads||[]; S.evSeq=(S.evSeq||200)+1; o._uploads.push({id:"EV-"+S.evSeq,name:f.name,meta:(f.type.split("/")[1]||"file").toUpperCase()+" · "+(f.size/1024).toFixed(0)+" KB",at:"10 Sep 2026"}); log("logEvidence", `${f.name} → ${o.id}`); toast(t("evAttached")); openOb(id); render(); }; inp.click(); };
-  $("#pSave").onclick = () => {
-    const changes=[]; const nO=$("#pOwner").value, nD=$("#pDue").value.trim()||o.due, nS=$("#pStatus").value, nR=$("#pRisk").value;
-    if(nD!=="Continuous" && isNaN(new Date(nD+"T00:00:00"))) return toast(t("vDue"));
-    if(nO!==o.owner) changes.push(`${t("owner")} ${OWNERS[o.owner]} → ${OWNERS[nO]}`);
-    if(nD!==o.due) changes.push(`${t("deadline")} ${o.due} → ${nD}`);
-    if(nS!==o.status){ if(nS==="compliant"&&!ev.length){ toast(t("attachFirst")); return; } changes.push(`${t("status")} ${STATUS[o.status]} → ${STATUS[nS]}`); }
-    if(nR!==o.risk) changes.push(`${t("risk")} ${o.risk} → ${nR}`);
-    if(!changes.length){ close(); return; }
-    Object.assign(o,{owner:nO,due:nD,status:nS,risk:nR}); log("logUpdated", `${o.id}: ${changes.join("; ")}`); toast(t("saved")); close(); render();
-  };
+  <div><span class="label">${t("evTitle")}</span><div style="margin-top:8px;display:flex;flex-direction:column;gap:6px">${o.evidence?`<div class="row" style="font-size:13px">${ico("doc",16)} ${esc(o.evidence)} <span class="pill pill-ok" style="height:20px">${t("evOk")}</span></div>`:""}${(o.uploads||[]).map(u=>`<div class="row" style="font-size:13px">${ico("doc",16)} ${esc(u.name)} <span class="pill pill-pending" style="height:20px">${t("evWait")}</span></div>`).join("")}</div>
+  <button class="btn btn-ghost btn-sm" id="pUpload" style="margin-top:10px">${ico("upload",14)} ${t("uploadEv")}</button></div>
+  <div class="row"><button class="btn btn-navy" id="pSave">${t("save")}</button><button class="btn btn-ghost" id="pClose2">${t("close")}</button></div>`;
+  pane.classList.add("on"); $("#mask").classList.add("on");
+  const close = () => { pane.classList.remove("on"); $("#mask").classList.remove("on"); };
+  $("#pClose").onclick = close; $("#pClose2").onclick = close;
+  const m = pane.querySelector("mark"); if(m) setTimeout(()=>m.scrollIntoView({block:"center"}),50);
+  $("#pUpload").onclick = () => { const inp=document.createElement("input"); inp.type="file"; inp.onchange=()=>{ const f=inp.files[0]; if(!f) return; o.uploads=[...(o.uploads||[]), {name:f.name, at:stamp()}]; o._edited=true; if(o.status==="gap") o.status="pending"; log("logUpload", `${o.id}: ${f.name}`); persist(); toast(t("uploadEv")+" ✓"); openOb(o.id); render(); }; inp.click(); };
+  $("#pSave").onclick = () => { const ch=[]; [["owner","#pOwner"],["due","#pDue"],["status","#pStatus"],["risk","#pRisk"]].forEach(([k,s])=>{ const v=$(s).value.trim(); if(v && v!==o[k]){ ch.push(`${k}: ${o[k]} → ${v}`); o[k]=v; } }); if(ch.length){ o._edited=true; log("logEdit", `${o.id} · ${ch.join(", ")}`); persist(); } close(); render(); toast(t("save")+" ✓"); };
 }
 
-function openAlerts(){
-  const m = metrics();
-  $("#pane").innerHTML = `<div class="row" style="justify-content:space-between"><h2 style="font-size:20px">${t("alertsTitle")}</h2><button class="iconbtn" id="paneClose" aria-label="${t("close")}">${ico("x",16)}</button></div>
-  ${m.pendingReview?`<a href="#/updates" class="card" style="display:flex;gap:14px;align-items:flex-start;color:inherit;border-color:var(--gold-line);background:var(--gold-soft)"><span style="color:var(--gold)">${ico("doc",20)}</span><div><b>${t("awaitSign", m.pendingReview)}</b><div class="sub">${t("circReceived")}</div></div></a>`:""}
-  ${m.upcoming.slice(0,6).map(o=>`<div class="card" data-open="${o.id}" style="display:flex;gap:14px;align-items:flex-start;cursor:pointer"><span style="color:${daysLeft(o.due)<=3?"var(--red)":"var(--amber)"}">${ico("shield",20)}</span><div><b>${esc(ot(o))}</b><div class="sub">${o.id} · ${on(o.owner)} · ${t("daysLeft", daysLeft(o.due))}</div></div></div>`).join("")}`;
-  $("#pane").classList.add("on"); $("#mask").classList.add("on");
-  $("#paneClose").onclick = () => { $("#pane").classList.remove("on"); $("#mask").classList.remove("on"); };
-}
-
-function addObligation(){
-  $("#pane").innerHTML = `<div class="row" style="justify-content:space-between"><h2 style="font-size:20px">${t("addTitle")}</h2><button class="iconbtn" id="paneClose" aria-label="${t("close")}">${ico("x",16)}</button></div>
-  <p class="sub">${t("addNote")}</p>
-  <label class="field"><span class="label">${t("obligation")}</span><textarea class="input" id="nTitle" placeholder="${t("obPh")}"></textarea></label>
-  <div class="g2" style="gap:12px">
-    <label class="field"><span class="label">${t("regulator")}</span><select class="input" id="nReg"><option>CMA</option><option>SAMA</option></select></label>
-    <label class="field"><span class="label">${t("sourceClause")}</span><input class="input" id="nSrc" placeholder="${t("srcPh")}"></label>
-    <label class="field"><span class="label">${t("category")}</span><select class="input" id="nCat">${CATS.map(c=>`<option value="${c}">${ct(c)}</option>`).join("")}</select></label>
-    <label class="field"><span class="label">${t("stage")}</span><select class="input" id="nStage">${Object.keys(STAGE).map(k=>`<option value="${k}">${stageL(k)}</option>`).join("")}</select></label>
-    <label class="field"><span class="label">${t("owner")}</span><select class="input" id="nOwner">${Object.keys(OWNERS).map(k=>`<option value="${k}">${on(k)}</option>`).join("")}</select></label>
-    <label class="field"><span class="label">${t("deadline")}</span><input class="input mono" id="nDue" placeholder="${t("duePh")}" dir="ltr"></label>
-    <label class="field"><span class="label">${t("risk")}</span><select class="input" id="nRisk">${["High","Medium","Low"].map(r=>`<option value="${r}">${riskL(r)}</option>`).join("")}</select></label>
+/* ---------- live extraction ---------- */
+function Extract(){
+  const ex = S.ex, samp = S.samples;
+  const modeBadge = m => m==="live"?`<span class="badge live"><span class="dotlive"></span>${t("modeLive")}</span>`:m==="cache"?`<span class="badge cache">${t("modeCache")}</span>`:m==="precomputed"?`<span class="badge cache">${t("modePre")}</span>`:"";
+  const obs = ex ? ex.results.filter(Boolean).flatMap(r=>r.obligations) : [];
+  const nV = obs.filter(o=>o.verified).length, nR = obs.length-nV;
+  return `
+<div class="phead"><div><h1>${t("exTitle")}</h1><p>${t("exSub")}</p></div>${ex?modeBadge(ex.mode):""}</div>
+<div class="g2" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start">
+  <div class="card" style="display:flex;flex-direction:column;gap:12px"><span class="label">${t("chooseSample")}</span>
+    <div class="g2" style="gap:10px">${samp.map(s=>`<button class="samp ${S.exSel===s.id?"on":""}" data-samp="${s.id}"><b style="line-height:1.6">${esc(isAr()?s.title:s.title_en)}</b><span class="sub">${s.articles} ${t("articles")} · ${s.text.length.toLocaleString()} ${isAr()?"حرف":"chars"}</span></button>`).join("")}</div>
+    <span class="label" style="margin-top:6px">${t("orPaste")}</span>
+    <textarea class="input" id="exText" placeholder="${t("pastePh")}" style="min-height:90px">${esc(S.exText)}</textarea>
+    <div class="row" style="flex-wrap:wrap"><button class="btn btn-gold" id="exRun" ${S.busy?"disabled":""}>${S.busy?`<span class="spin"></span> ${t("running")}`:`${ico("bolt",16)} ${t("run")}`}</button>
+      <button class="btn btn-ghost btn-sm" id="exUpload">${ico("upload",14)} ${t("upload")}</button>
+      ${ex && ex.mode!=="live" && S.health && S.health.chat_ready?`<button class="btn btn-ghost btn-sm" id="exForce">${t("rerun")}</button>`:""}</div>
   </div>
-  <div class="row" style="gap:8px;margin-top:auto"><button class="btn btn-navy" id="nSave">${t("addToRegister")}</button><button class="btn btn-ghost" id="paneClose2">${t("cancel")}</button></div>`;
-  $("#pane").classList.add("on"); $("#mask").classList.add("on");
-  const close = () => { $("#pane").classList.remove("on"); $("#mask").classList.remove("on"); };
-  $("#paneClose").onclick = close; $("#paneClose2").onclick = close;
-  $("#nSave").onclick = () => {
-    const title=$("#nTitle").value.trim(), src=$("#nSrc").value.trim(); let due=$("#nDue").value.trim();
-    if(due===t("continuous")) due="Continuous";
-    if(title.length<10) return toast(t("vTitle"));
-    if(!src) return toast(t("vSrc"));
-    if(due!=="Continuous" && (!/^\d{4}-\d{2}-\d{2}$/.test(due) || isNaN(new Date(due+"T00:00:00")))) return toast(t("vDue"));
-    const used = new Set([...S.ob.map(o=>o.id), ...S.ex.map(e=>e.id)]);
-    let n = Math.max(...[...used].map(x=>+x.slice(3)))+1; while(used.has("OB-"+String(n).padStart(3,"0"))) n++;
-    const id = "OB-"+String(n).padStart(3,"0");
-    S.ob.push({id,title,edited:true,reg:$("#nReg").value,src,cat:$("#nCat").value,stage:$("#nStage").value,owner:$("#nOwner").value,due,status:"gap",risk:$("#nRisk").value,evidence:[],procedure:T.en.manualProc});
-    log("logAdded", `${id}: ${title}`); toast(t("addedGap", id)); close(); render();
-  };
+  <div class="card" style="display:flex;flex-direction:column;gap:10px">
+    <span class="label">${isAr()?"النتيجة":"Result"}</span>
+    ${ex?`<div class="g4" style="gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))">
+      <div class="mini"><span class="label">${t("articles")}</span><span class="n">${ex.results.filter(Boolean).length}/${ex.articles.length}</span></div>
+      <div class="mini"><span class="label">${t("proposed")}</span><span class="n">${obs.length}</span></div>
+      <div class="mini" style="background:var(--green-soft)"><span class="label">${t("verified")}</span><span class="n" style="color:var(--green)">${nV}</span></div>
+      <div class="mini" style="background:var(--red-soft)"><span class="label">${t("rejected")}</span><span class="n" style="color:var(--red)">${nR}</span></div></div>
+      <div class="bar"><i style="width:${Math.round(ex.results.filter(Boolean).length/Math.max(1,ex.articles.length)*100)}%;background:var(--gold)"></i></div>
+      <span class="sub">${ex.stats?t("doneStats", ex.stats.articles, ex.stats.obligations, ex.stats.verified, ex.stats.rejected, ex.stats.seconds)+(ex.mode!=="live"&&ex.stats.at?` · ${isAr()?"تشغيل حي سابق في":"original live run at"} ${ex.stats.at}`:""):`${(ex.elapsed||0).toFixed(0)} ${t("seconds")}…`} ${ex.model?`· ${esc(ex.model)}`:""}</span>
+      ${ex.error?`<div class="sample-banner" style="background:var(--red-soft);color:var(--red)">${esc(ex.error)}</div>`:""}`
+    :`<p class="sub" style="line-height:1.8">${isAr()?"اختر نصاً ثم اضغط «شغّل القراءة». تظهر النتائج مادة بمادة أثناء القراءة.":"Pick a text and press Run. Results stream in article by article."}</p>`}
+    <div style="border-top:1px solid var(--line-2);padding-top:10px;display:flex;flex-direction:column;gap:8px"><b style="font-size:14px">${t("guardTitle")}</b><span class="sub" style="line-height:1.7">${t("guardBody")}</span>
+      <div class="qtool"><textarea class="input" id="gQuote" style="min-height:64px;font-size:13px">${esc(S.guardQ ?? "يجب ألا تتجاوز مدة تسوية مطالبات الأفراد المغطاة عشرة أيام من تاريخ استلام المطالبة")}</textarea><button class="btn btn-navy btn-sm" id="gCheck">${t("check")}</button></div>
+      <div id="gOut">${S.guardOut||""}</div></div>
+  </div>
+</div>
+${ex?ex.articles.map((a,i)=>{ const r=ex.results[i]; return `<div class="artcard ${r?"":"pending"}">
+  <div style="display:flex;flex-direction:column;gap:8px"><div class="row" style="justify-content:space-between"><b>${esc(a.heading)}</b>${r?`<span class="sub mono">${(r.ms/1000).toFixed(1)}${t("seconds")}</span>`:`<span class="spin"></span>`}</div>
+    <div class="src" style="max-height:340px;overflow:auto">${highlight(a.text, r?r.obligations.filter(o=>o.verified):[], -1)}</div></div>
+  <div style="display:flex;flex-direction:column;gap:10px">${!r?`<span class="sub">${t("running")}</span>`:(r.obligations.length?r.obligations.map((o,j)=>obCard(o,i,j)).join(""):`<div class="empty" style="padding:18px">${isAr()?"لا التزامات قابلة للتنفيذ في هذه المادة":"No actionable obligations in this article"}${r.error?` · ${esc(r.error)}`:""}</div>`)}</div>
+</div>`; }).join(""):""}`;
+}
+function obCard(o, i, j){
+  const key = `${i}:${j}`, dec = S.ex.decisions[key];
+  const ownerK = DEPT2OWNER[o.owner] || "NA";
+  return `<div class="obx ${o.verified?"":"rej"} ${dec==="ok"?"acc":""}">
+    <div class="row" style="justify-content:space-between;align-items:flex-start"><b style="line-height:1.6">${esc(o.title)}</b>${riskPill({high:"High",medium:"Medium",low:"Low"}[o.risk]||"Medium")}</div>
+    <div class="q">«${esc(o.quote)}»</div>
+    <div class="row" style="flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink-2)"><span>${t("owner")}: <b>${esc(o.owner)}</b></span><span>${t("deadline")}: <b>${esc(o.deadline||"—")}</b></span><span>${t("appliesTo")}: ${esc(o.applies_to)}</span>${o.beneficiary_impact?`<span class="ben">${ico("shield",12)} ${t("ben")}</span>`:""}</div>
+    ${!o.verified && o.diff ? diffHtml(o.diff) : ""}
+    <div class="row" style="justify-content:space-between;flex-wrap:wrap"><span class="vbadge ${o.verified?"ok":"no"}">${o.verified?t("vOk"):t("vNo")}</span>
+    ${dec?`<span class="sub">${dec==="ok"?t("approved"):t("dismissed")}</span>`:(o.verified?`<span class="row" style="gap:6px"><button class="btn btn-green btn-sm" data-dec="ok" data-key="${key}">${t("approve")}</button><button class="btn btn-ghost btn-sm" data-dec="no" data-key="${key}">${t("reject")}</button></span>`:`<button class="btn btn-ghost btn-sm" data-dec="no" data-key="${key}">${t("reject")}</button>`)}</div>
+  </div>`;
+}
+function diffHtml(d){
+  const part = (lab, arr, col) => arr && arr.length ? `<div style="font-size:12px;line-height:1.8"><b style="color:${col}">${lab}:</b> ${arr.map(w=>`<span class="kbd" style="color:${col}">${esc(w)}</span>`).join(" ")}</div>` : "";
+  return `<div style="display:flex;flex-direction:column;gap:2px;padding:8px 10px;background:#fff;border:1px solid var(--red-soft)">${part(t("dMissing"), d.missing, "var(--red)")}${part(t("dAdded"), d.added, "#8A6418")}</div>`;
+}
+async function runExtract(force=false){
+  if(S.busy) return;
+  const pasted = ($("#exText")?.value||"").trim(); S.exText = pasted;
+  const body = pasted ? {text:pasted, title:isAr()?"نص ملصق":"Pasted text", force} : {sample_id:S.exSel, force};
+  S.busy = true; S.ex = {mode:null, articles:[], results:[], decisions:{}, stats:null, t0:Date.now(), elapsed:0, error:null}; render();
+  const tick = setInterval(()=>{ if(S.ex && !S.ex.stats){ S.ex.elapsed=(Date.now()-S.ex.t0)/1000; const el=$("#view .card span.sub"); } }, 1000);
+  try{
+    const res = await fetch("/api/extract",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    if(!res.ok){ const j=await res.json().catch(()=>({})); throw new Error(j.error||res.status); }
+    const rd = res.body.getReader(), dec = new TextDecoder(); let buf="";
+    while(true){ const {done,value}=await rd.read(); if(done) break; buf += dec.decode(value,{stream:true}); let k;
+      while((k=buf.indexOf("\n"))>=0){ const line=buf.slice(0,k).trim(); buf=buf.slice(k+1); if(!line) continue; const ev=JSON.parse(line);
+        if(ev.type==="start"){ S.ex.mode=ev.mode; S.ex.articles=ev.articles; S.ex.results=new Array(ev.articles.length).fill(null); S.ex.model=ev.model; S.ex.title=ev.title; }
+        else if(ev.type==="article"){ S.ex.results[ev.index]=ev; S.ex.elapsed=(Date.now()-S.ex.t0)/1000; }
+        else if(ev.type==="done"){ S.ex.stats=ev.stats; }
+        else if(ev.type==="error"){ S.ex.error=ev.message; }
+        render(); } }
+    if(S.ex.stats) log("logExtract", `${S.ex.title||""} · ${S.ex.mode} · ${S.ex.stats.verified}/${S.ex.stats.obligations} ✓`);
+  }catch(e){ S.ex.error = String(e.message||e); }
+  clearInterval(tick); S.busy=false; render();
+}
+function decideEx(key, d){
+  const [i,j] = key.split(":").map(Number), r = S.ex.results[i], o = r.obligations[j], a = S.ex.articles[i];
+  S.ex.decisions[key] = d;
+  if(d==="ok"){
+    const n = 100 + S.ob.filter(x=>x.added).length + 1;
+    const sampleReg = (S.samples.find(s=>s.id===S.exSel)||{}).source;
+    const regId = S.exText ? "pasted" : (sampleReg || "ia_implementing_regulations");
+    const due = (()=>{ const m=(o.deadline||"").match(/(\d+)/); if(!m) return "Continuous"; const d=new Date(TODAY); d.setDate(d.getDate()+Math.min(+m[1],60)); return d.toISOString().slice(0,10); })();
+    const ob = { id:"OB-"+n, title_ar:o.title, title_en:o.title, cat: /شكو/.test(o.title+o.quote)?"complaints":/مطالب/.test(o.title+o.quote)?"claims":/إلغاء|الغاء|اشتراك|تجديد/.test(o.title+o.quote)?"policy":/وثيقة|الوثيقة/.test(o.title+o.quote)?"disclosure":"governance",
+      owner: DEPT2OWNER[o.owner]||"NA", due, status:"gap", risk:{high:"High",medium:"Medium",low:"Low"}[o.risk]||"Medium", beneficiary:!!o.beneficiary_impact, evidence:null,
+      reg_id: REGS[regId]?regId:"ia_implementing_regulations", reg_title:"", article:a.heading, chunk_id:null, article_text:a.text, quote:o.quote, source_url:"", verified:true, added:true, _edited:true };
+    S.ob.push(ob); log("logApprove", `${ob.id} · ${o.title}`); toast(`${ob.id} · ${t("approved")}`);
+  } else { log("logReject", o.title); }
+  persist(); render();
 }
 
-/* ============================================================
-   Router and events
-   ============================================================ */
-const ROUTES = { dashboard:Dashboard, register:Register, readiness:Readiness, updates:Updates, evidence:Evidence, audit:Audit, settings:Settings };
-function parse(){ const h=location.hash.replace(/^#\/?/,""); const [r,a]=h.split("/"); return {r:r||"", a}; }
+/* ---------- regulator view ---------- */
+const RV = [
+  {id:"m", ar:"مظلة للتأمين التعاوني", en:"Mithalla Cooperative Insurance", ex:true, own:true, ev:3, of:5, od:2},
+  {id:"b", ar:"شركة التأمين (ب)", en:"Insurer B", ex:true, own:true, ev:5, of:5, od:0},
+  {id:"c", ar:"شركة التأمين (ج)", en:"Insurer C", ex:true, own:true, ev:4, of:5, od:1},
+  {id:"d", ar:"شركة التأمين (د)", en:"Insurer D", ex:true, own:false, ev:0, of:5, od:7},
+  {id:"e", ar:"شركة التأمين (هـ)", en:"Insurer E", ex:false, own:false, ev:0, of:5, od:4},
+  {id:"f", ar:"شركة التأمين (و)", en:"Insurer F", ex:true, own:true, ev:1, of:5, od:3},
+];
+function Regulator(){
+  const score = r => Math.round(((r.ex?1:0)+(r.own?1:0)+(r.ev/r.of)*2 - Math.min(r.od,5)*0.2)/4*100);
+  const rows = RV.map(r=>({...r, s:Math.max(0,score(r))})).sort((a,b)=>a.s-b.s);
+  const yes = v => v?`<span class="cellok">✓</span>`:`<span class="cellno">✗</span>`;
+  const done = RV.filter(r=>r.ex).length, owned = RV.filter(r=>r.own).length, evs = RV.reduce((a,r)=>a+r.ev,0), od = RV.reduce((a,r)=>a+r.od,0);
+  return `
+<div class="phead"><div><h1>${t("rvTitle")}</h1><p>${t("rvSub")}</p></div><span class="badge cache">${t("fictional")}</span></div>
+<div class="sample-banner">${ico("shield",16)} ${t("rvBanner")}</div>
+<div class="card" style="display:flex;flex-direction:column;gap:6px"><span class="label">${t("rvCirc")}</span><b style="font-size:16px">${L(REGS.ia_motor_compulsory_unified_policy)} · ${isAr()?"المادة السابعة: إجراءات تسوية المطالبات":"Article 7: claims settlement procedures"}</b>
+  <span class="sub">${isAr()?"5 التزامات: إشعار الاستلام خلال 3 أيام عمل، التسوية خلال 15 يوم عمل، إبلاغ القرار خلال 5 أيام عمل، أسباب الرفض، التسوية عبر الآيبان":"5 obligations: acknowledge in 3 working days, settle in 15, decision in 5, reasons for rejection, IBAN settlement"}</span></div>
+<div class="g4">
+  <div class="kpi"><span class="label">${t("rvExtracted")}</span><span class="n">${done}<small>/${RV.length}</small></span></div>
+  <div class="kpi"><span class="label">${t("rvOwner")}</span><span class="n">${owned}<small>/${RV.length}</small></span></div>
+  <div class="kpi"><span class="label">${t("rvEvidence")}</span><span class="n">${evs}<small>/${RV.length*5}</small></span></div>
+  <div class="kpi gold"><span class="label">${t("rvOverdue")}</span><span class="n">${od}</span><span class="sub">${isAr()?"مطالبات أفراد تجاوزت 15 يوم عمل (عينة)":"individual claims past 15 working days (sample)"}</span></div>
+</div>
+<div class="table-wrap" style="overflow:visible"><table class="table matrix" style="min-width:760px"><thead><tr><th>${t("rvInsurer")}</th><th>${t("rvExtracted")}</th><th>${t("rvOwner")}</th><th>${t("rvEvidence")}</th><th>${t("rvOverdue")}</th><th>${t("rvScore")}</th></tr></thead>
+<tbody>${rows.map(r=>`<tr style="cursor:default"><td><b>${isAr()?r.ar:r.en}</b>${r.s<50?`<br><span class="pill pill-high" style="height:20px;margin-top:4px">${t("rvFlag")}</span>`:""}</td><td>${yes(r.ex)}</td><td>${yes(r.own)}</td><td><span class="${r.ev===r.of?"cellok":r.ev?"cellmid":"cellno"}">${r.ev}/${r.of}</span></td><td><span class="${r.od?"cellno":"cellok"}">${r.od}</span></td>
+<td style="min-width:140px"><div class="row" style="gap:8px"><div class="bar" style="flex:1"><i style="width:${r.s}%;background:${r.s<50?"var(--red)":r.s<80?"var(--amber)":"var(--green)"}"></i></div><b class="mono">${r.s}%</b></div></td></tr>`).join("")}</tbody></table></div>
+<p class="sub" style="line-height:1.8">${isAr()?"الفكرة: كل شركة تستخدم حوكمتك تشارك الهيئة حالة تطبيق التعميم (لا بيانات العملاء)، فتعرف الهيئة من تأخر قبل أن تصلها الشكاوى.":"Idea: each insurer on Hawkma shares implementation status of a circular with the IA (not customer data), so the regulator sees who is late before complaints arrive."}</p>`;
+}
+
+/* ---------- know your rights ---------- */
+const SUGG_AR = ["مطالبتي متأخرة، وش حقوقي؟","قدمت شكوى للشركة وما ردوا، كم المدة النظامية للرد؟","الشركة ألغت وثيقتي، هل يحق لها بدون إشعار؟","رفضوا مطالبة المركبة، هل لازم يعطوني السبب؟"];
+const SUGG_EN = ["My claim is late, what are my rights?","I complained and got no reply, what is the deadline?","Can the insurer cancel my policy without notice?","My motor claim was rejected, must they give a reason?"];
+function Rights(){
+  const sugg = isAr()?SUGG_AR:SUGG_EN;
+  return `
+<div class="phead"><div><h1>${t("rtTitle")}</h1><p>${t("rtSub")}</p></div><span class="badge">${ico("shield",14)} ${isAr()?"ليست استشارة قانونية":"Not legal advice"}</span></div>
+<div class="row" style="flex-wrap:wrap;gap:8px">${sugg.map(q=>`<button class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>
+<div class="chat" id="chat">${S.chat.map(m=>m.role==="me"?`<div class="bub me">${esc(m.text)}</div>`:botBubble(m)).join("")}</div>
+<form id="askForm" class="row" style="gap:8px;position:sticky;bottom:0;background:var(--cream);padding:8px 0"><input class="input" id="askIn" placeholder="${t("rtPh")}" autocomplete="off"><button class="btn btn-gold" ${S.busy?"disabled":""}>${S.busy?`<span class="spin"></span>`:t("ask")}</button></form>`;
+}
+function botBubble(m){
+  if(m.pending) return `<div class="bub bot"><span class="spin"></span> ${t("thinking")}</div>`;
+  if(m.error) return `<div class="bub bot" style="color:var(--red)">${esc(m.error)}</div>`;
+  const d = m.data;
+  const nc = d.number_check;
+  const ncHtml = nc ? (nc.ok ? `<span class="vbadge ok">${t("numOk")}${nc.retried?` · ${t("numFixed")}`:""}</span>` : `<span class="vbadge no">${t("numBad")}: ${nc.unsupported.join("، ")}</span>`) : "";
+  return `<div class="bub bot" style="display:flex;flex-direction:column;gap:10px"><div>${esc(d.answer)}</div>${ncHtml?`<div>${ncHtml}</div>`:""}
+  ${d.sources&&d.sources.length?`<div style="display:flex;flex-direction:column;gap:6px"><span class="label">${t("sources")}</span>${d.sources.slice(0,d.weak?3:5).map((s,i)=>`<details class="srcd"><summary><b class="mono">[${i+1}]</b> ${esc(s.reg_title)} · ${esc(s.heading)} <span class="sub mono">(${s.score})</span></summary><div style="margin-top:6px;white-space:pre-wrap;line-height:1.8">${esc(s.text)}</div></details>`).join("")}</div>`:""}
+  <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><span class="sub">⚠︎ ${esc(d.disclaimer)}</span><span class="sub mono">${d.mode==="rag"?t("rtModeRag"):t("rtModeKw")} · ${(d.ms/1000).toFixed(1)}${t("seconds")}</span></div></div>`;
+}
+async function ask(q){
+  q=(q||"").trim(); if(!q||S.busy) return;
+  S.chat.push({role:"me", text:q}); const m={role:"bot", pending:true}; S.chat.push(m); S.busy=true; render();
+  try{ const r=await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q})}); const d=await r.json(); if(d.error) throw new Error(d.error); m.data=d; log("logAsk", q); }
+  catch(e){ m.error=String(e.message||e); }
+  m.pending=false; S.busy=false; render(); const c=$("#view"); if(c) c.scrollTop=c.scrollHeight;
+}
+
+/* ---------- evidence + audit ---------- */
+function evidenceRows(){ const out=[]; S.ob.forEach(o=>{ if(o.evidence) out.push({name:o.evidence, ob:o, at:"2026-11-"+String(10+(+o.id.slice(3))%18).padStart(2,"0"), ok:true}); (o.uploads||[]).forEach(u=>out.push({name:u.name, ob:o, at:u.at.slice(0,10), ok:false})); }); return out; }
+function Evidence(){
+  const rows = evidenceRows();
+  return `<div class="phead"><div><h1>${t("evTitle")}</h1><p>${t("evSub")}</p></div><span class="badge cache">${t("fictional")}</span></div>
+<div class="table-wrap"><table class="table" style="min-width:760px"><thead><tr><th>${t("evName")}</th><th>${t("evOb")}</th><th>${t("colOwner")}</th><th>${t("evAt")}</th><th>${t("evState")}</th></tr></thead>
+<tbody>${rows.map(r=>`<tr data-open="${r.ob.id}"><td><span class="row" style="gap:8px">${ico("doc",16)} ${esc(r.name)}</span></td><td><span class="mono" style="color:var(--muted)">${r.ob.id}</span> ${esc(obTitle(r.ob))}</td><td>${ownerCell(r.ob.owner)}</td><td class="mono">${r.at}</td><td>${r.ok?`<span class="pill pill-ok">${t("evOk")}</span>`:`<span class="pill pill-pending">${t("evWait")}</span>`}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function Audit(){
+  return `<div class="phead"><div><h1>${t("auTitle")}</h1><p>${t("auSub")}</p></div></div>
+<div class="card" style="padding:8px 24px">${S.audit.length?S.audit.map(a=>`<div class="log"><span class="mono" style="color:var(--muted)">${a.at}</span><span><span class="avatar light" style="width:24px;height:24px;font-size:10px;display:inline-flex">${a.who}</span></span><span><b>${t(a.k)}</b> · ${esc(a.detail)}</span></div>`).join(""):`<div class="empty">—</div>`}</div>`;
+}
+
+/* ---------- router ---------- */
+const ROUTES = { dashboard:Dashboard, register:Register, extract:Extract, regulator:Regulator, rights:Rights, evidence:Evidence, audit:Audit };
 function render(){
-  BETA = betaHtml();
-  const {r} = parse();
-  const root = $("#root");
-  if(r==="logout"){ S.user=null; location.hash="#/"; return; }
-  if(r==="login"){ root.innerHTML = Login(); document.title=t("titleSignIn"); bindLogin(); bindLang(); return; }
-  if(!r || !ROUTES[r]){ root.innerHTML = Landing(); document.title=t("titleSite"); bindLanding(); bindLang(); return; }
-  if(!S.user){ location.hash="#/login"; return; }
-  S.route = r;
-  root.innerHTML = Shell(ROUTES[r]());
-  const ph = root.querySelector(".phead > div:first-child h1");
-  if (ph) ph.insertAdjacentHTML("beforebegin", BETA.replace('class="beta"', 'class="beta phead-beta" style="display:none;margin-bottom:8px"'));
-  document.title = t("nav")[r]+" · Hawkma";
-  bindApp(); bindLang();
+  document.documentElement.lang = LANG; document.documentElement.dir = isAr()?"rtl":"ltr";
+  const r = location.hash.replace(/^#\/?/,"").split("/")[0]; S.route = r;
+  const keepScroll = $("#view") ? $("#view").scrollTop : 0;
+  const focusId = document.activeElement && document.activeElement.id; const selStart = document.activeElement && document.activeElement.selectionStart;
+  $("#root").innerHTML = ROUTES[r] ? Shell(ROUTES[r]()) : Landing();
+  if($("#view")) $("#view").scrollTop = keepScroll;
+  if(focusId && $("#"+focusId)){ const el=$("#"+focusId); el.focus(); try{ el.setSelectionRange(selStart,selStart); }catch(e){} }
+  bind();
 }
-function bindLang(){ $$("[data-lang]").forEach(b => b.onclick = () => setLang(b.dataset.lang)); }
-function bindLanding(){
-  const f = $("#pilotForm"); if(f) f.onsubmit = e => { e.preventDefault(); const d=new FormData(f); log("logPilot", `${d.get("entity")} (${d.get("email")}) · ${d.get("stage")}`); toast(t("pilotThanks", d.get("entity"))); f.reset(); };
-  $$("[data-toast]").forEach(el=>el.onclick=ev=>{ev.preventDefault();toast(el.dataset.toast)});
-}
-function bindLogin(){
-  $("#loginForm").onsubmit = e => { e.preventDefault(); const em=$("#loginForm [name=email]").value.trim(); if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return toast(t("invalidEmail")); S.user={email:em}; location.hash="#/dashboard"; toast(t("welcome", onFirst("RA"))); };
-  $$("[data-toast]").forEach(el=>el.onclick=ev=>{ev.preventDefault();toast(el.dataset.toast)});
-  $$("[data-go]").forEach(el=>el.onclick=ev=>{ ev.preventDefault(); location.hash="#/"; setTimeout(()=>{ const a=document.getElementById(el.dataset.go); if(a) a.scrollIntoView({behavior:"smooth"}); }, 60); });
-}
-function bindApp(){
-  const v = $("#view");
-  $("#menuBtn").onclick = () => { $("#side").classList.toggle("on"); $("#mask").classList.toggle("on", $("#side").classList.contains("on")); };
-  $$("#side .nav a").forEach(a => a.addEventListener("click", () => $("#mask").classList.remove("on")));
-  $("#alertsBtn").onclick = openAlerts;
-  $("#globalSearch").onkeydown = e => { if(e.key==="Enter"){ S.filters.q=e.target.value.trim(); if(location.hash!=="#/register") location.hash="#/register"; else render(); } };
-  $$("[data-toast]").forEach(el=>el.onclick=ev=>{ev.preventDefault();toast(el.dataset.toast)});
-  v.addEventListener("click", e => {
-    const open = e.target.closest("[data-open]"); if(open){ openOb(open.dataset.open); return; }
-    const heat = e.target.closest("[data-cat]"); if(heat){ S.filters={...S.filters,cat:heat.dataset.cat,q:""}; if(location.hash!=="#/register") location.hash="#/register"; else render(); return; }
-    const sect = e.target.closest("[data-sect]"); if(sect){ S.openSect = S.openSect===+sect.dataset.sect?null:+sect.dataset.sect; render(); return; }
-    const mode = e.target.closest("[data-mode]"); if(mode){ S.readinessMode=mode.dataset.mode; S.openSect=null; render(); return; }
-    const tab = e.target.closest("[data-tab]"); if(tab){ S.exTab=tab.dataset.tab; render(); return; }
-    const th = e.target.closest("th[data-sort]"); if(th){ const k=th.dataset.sort; S.filters.dir = S.filters.sort===k ? -S.filters.dir : 1; S.filters.sort=k; render(); return; }
-    const act = e.target.closest("[data-act]"); if(act){ decide(act.closest("[data-ex]").dataset.ex, act.dataset.act); return; }
-    if(e.target.closest("#clearF")){ S.filters={q:"",reg:"",stage:"",status:"",risk:"",owner:"",cat:"",sort:"due",dir:1}; render(); return; }
-    if(e.target.closest("#addOb")){ addObligation(); return; }
-    if(e.target.closest("#uploadBtn")){ toast(t("uploadToast")); return; }
-  });
-  v.addEventListener("change", e => {
-    const f = e.target.dataset.f; if(f){ S.filters[f]=e.target.value; render(); const inp=$('[data-f="q"]'); if(f==="q"&&inp){inp.focus(); inp.setSelectionRange(inp.value.length,inp.value.length);} return; }
-    const reg = e.target.dataset.reg; if(reg){ S.regulators[reg]=e.target.checked; log("logScope", `${reg} ${e.target.checked?"added to":"removed from"} scope`); toast(e.target.checked?t("scopeAdded",reg):t("scopeRemoved",reg)); render(); }
-  });
-  v.addEventListener("input", e => { if(e.target.dataset.f==="q"){ S.filters.q=e.target.value; clearTimeout(v._t); v._t=setTimeout(()=>{ render(); const inp=$('[data-f="q"]'); if(inp){inp.focus(); inp.setSelectionRange(inp.value.length,inp.value.length);} },220); } });
-}
-function decide(id, act){
-  const e = S.ex.find(x=>x.id===id); if(!e) return;
-  if(act==="edit"){
-    const cur = exT(e,"title");
-    const v = prompt(t("editPrompt"), cur); if(v===null) return; if(v.trim().length<10) return toast(t("keepSentence")); e.title=v.trim(); e.edited=true; render(); return;
-  }
-  if(act==="reject"){ e.decision="rejected"; log("logRejected", `${e.id} (cl. ${e.clause})`); toast(t("rejectedToast", e.id)); render(); return; }
-  e.decision="approved";
-  const existing = S.ob.find(o=>o.id===e.id);
-  if(existing){ Object.assign(existing,{title:e.title,edited:!!e.edited,src:`${existing.src} · Circular 2026/CMIR-A cl. ${e.clause}`,due:e.due,risk:e.risk}); if(!e.edited && AR.ex[e.id]) AR.ob[e.id]=[AR.ex[e.id].title, AR.ob[e.id]?AR.ob[e.id][1]:""]; log("logChanged", `${e.id} ← Circular 2026/CMIR-A cl. ${e.clause}`); }
-  else { S.ob.push({id:e.id,title:e.title,edited:!!e.edited,reg:"CMA",src:`Circular 2026/CMIR-A · cl. ${e.clause}`,cat:e.cat,stage:e.stage,owner:e.owner,due:e.due,status:"gap",risk:e.risk,evidence:[],procedure:"Newly extracted. Define the procedure and attach evidence."}); log("logApproved", `${e.id} ← Circular 2026/CMIR-A cl. ${e.clause}${e.edited?" (edited)":""}`); }
-  toast(existing?t("updatedToast",e.id):t("addedToast",e.id)); render();
+function bind(){
+  $$("[data-lang]").forEach(b=>b.onclick=()=>{ LANG = isAr()?"en":"ar"; try{ localStorage.setItem("hawkma.ins.lang", LANG); }catch(e){} render(); });
+  const mb=$("#menuBtn"); if(mb) mb.onclick=()=>{ $("#side").classList.toggle("on"); $("#mask").classList.add("on"); };
+  const v=$("#view"); if(!v) return;
+  v.onclick = e => {
+    const op=e.target.closest("[data-open]"); if(op){ openOb(op.dataset.open); return; }
+    const c=e.target.closest("[data-cat]"); if(c){ S.filters={q:"",cat:c.dataset.cat,status:"",risk:"",reg:""}; location.hash="#/register"; return; }
+    const bf=e.target.closest("[data-benfilter]"); if(bf){ S.filters={q:"",cat:"",status:"",risk:"",reg:"",ben:true}; return; }
+    if(e.target.closest("[data-clearben]")){ S.filters.ben=false; render(); return; }
+    const sp=e.target.closest("[data-samp]"); if(sp){ S.exSel=sp.dataset.samp; S.exText=""; render(); return; }
+    const d=e.target.closest("[data-dec]"); if(d){ decideEx(d.dataset.key, d.dataset.dec); return; }
+    const q=e.target.closest("[data-q]"); if(q){ ask(q.dataset.q); return; }
+    const mk=e.target.closest("mark[data-mi]"); if(mk){ return; }
+  };
+  $$("[data-f]").forEach(el=>{ const k=el.dataset.f; if(el.tagName==="SELECT") el.onchange=()=>{ S.filters[k]=el.value; render(); }; else el.oninput=()=>{ S.filters[k]=el.value; clearTimeout(el._t); el._t=setTimeout(render,180); }; });
+  const run=$("#exRun"); if(run) run.onclick=()=>runExtract(false);
+  const fr=$("#exForce"); if(fr) fr.onclick=()=>runExtract(true);
+  const tx=$("#exText"); if(tx) tx.oninput=()=>{ S.exText=tx.value; };
+  const up=$("#exUpload"); if(up) up.onclick=()=>{ const inp=document.createElement("input"); inp.type="file"; inp.accept=".txt,text/plain"; inp.onchange=async()=>{ const f=inp.files[0]; if(!f) return; S.exText=await f.text(); render(); }; inp.click(); };
+  const gc=$("#gCheck"); if(gc) gc.onclick=async()=>{ const q=$("#gQuote").value; S.guardQ=q; const art = (S.samples.find(s=>s.id===S.exSel)||S.samples[0]||{text:""}).text;
+    const r=await fetch("/api/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({quote:q,text:S.exText||art})}); const d=await r.json();
+    S.guardOut = d.verified?`<span class="vbadge ok">${t("vOk")}</span>`:`<span class="vbadge no">${t("vNo")}</span>${d.diff?diffHtml(d.diff):""}`; $("#gOut").innerHTML=S.guardOut; };
+  const af=$("#askForm"); if(af){ af.onsubmit=e=>{ e.preventDefault(); const q=$("#askIn").value; $("#askIn").value=""; ask(q); }; }
 }
 $("#mask").onclick = () => { $("#pane").classList.remove("on"); $("#mask").classList.remove("on"); const s=$("#side"); if(s) s.classList.remove("on"); };
-$("#pane").addEventListener("click", e => { const o=e.target.closest("[data-open]"); if(o){ openOb(o.dataset.open); } });
-addEventListener("keydown", e => { if(e.key==="Escape"){ $("#pane").classList.remove("on"); $("#mask").classList.remove("on"); const s=$("#side"); if(s) s.classList.remove("on"); } });
-addEventListener("hashchange", () => { const {r}=parse(); if(!r||r==="login"||ROUTES[r]||r==="logout"){ $("#pane").classList.remove("on"); $("#mask").classList.remove("on"); render(); window.scrollTo(0,0); } });
-render();
+window.addEventListener("hashchange", ()=>{ $("#pane").classList.remove("on"); $("#mask").classList.remove("on"); render(); const v=$("#view"); if(v) v.scrollTop=0; });
+
+/* ---------- boot ---------- */
+(async function boot(){
+  try{ const r=await fetch("/data/register_seed.json"); const d=await r.json(); S.ob=d.obligations; }catch(e){ S.ob=[]; }
+  const edits = LS.get("hawkma.ins.edits",{}); S.ob.forEach(o=>{ if(edits[o.id]) Object.assign(o, edits[o.id], {_edited:true}); });
+  S.ob.push(...LS.get("hawkma.ins.added",[]));
+  S.audit = LS.get("hawkma.ins.audit", [
+    {at:"2026-12-03 16:40", who:"NA", k:"logEdit", detail:"OB-016 · status: progress → gap"},
+    {at:"2026-12-02 11:05", who:"KH", k:"logUpload", detail:"OB-010: تقرير منصة المطالبات - نوفمبر.pdf"},
+    {at:"2026-12-01 09:30", who:"NA", k:"logApprove", detail:"OB-011 · مركبات: تسوية مطالبات الأفراد خلال 15 يوم عمل"},
+  ]);
+  render();
+  try{ const [h,s] = await Promise.all([fetch("/api/health").then(r=>r.json()), fetch("/api/samples").then(r=>r.json())]); S.health=h; S.samples=s.samples||[]; }catch(e){ S.health=null; }
+  render();
+  setInterval(async()=>{ try{ S.health = await fetch("/api/health").then(r=>r.json()); }catch(e){ S.health=null; } }, 20000);
+})();
 </script>
 </body>
 </html>
