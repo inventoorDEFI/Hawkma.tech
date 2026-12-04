@@ -151,7 +151,7 @@
         <span style="display:flex; flex-wrap:wrap; gap:6px"><sc-for list="{{ chat.chips }}" as="c"><button data-chat-chip="1" onClick="{{ c.ask }}" style="font-size:12px; color:#0B1B2E; background:#FFFFFF; border:1px solid #B8862B; padding:6px 10px; cursor:pointer; text-align:start">{{ c.label }}</button></sc-for></span>
       </div>
       <div style="display:flex; gap:8px; padding:12px 16px; border-top:1px solid #E2E6E9; background:#FFFFFF">
-        <input data-chat-input="1" value="{{ chat.q }}" onChange="{{ chat.setQ }}" onKeyDown="{{ chat.key }}" placeholder="{{ chat.hint }}" style="flex:1; height:40px; border:1px solid #D6DCE1; padding:0 12px; font-size:13px; color:#0B1B2E; min-width:0">
+        <input data-chat-input="1" type="text" autocomplete="off" value="{{ chat.q }}" onChange="{{ chat.setQ }}" onKeyDown="{{ chat.key }}" placeholder="{{ chat.hint }}" style="flex:1; height:40px; border:1px solid #D6DCE1; padding:0 12px; font-size:13px; color:#0B1B2E; min-width:0">
         <button data-chat-send="1" onClick="{{ chat.send }}" style="height:40px; font-size:13px; font-weight:600; color:#0B1B2E; background:#D8AC4E; border:0; padding:0 16px; cursor:pointer">{{ chat.sendLbl }}</button>
       </div>
     </div>
@@ -1597,7 +1597,7 @@ class Component extends DCLogic {
   }
   componentDidMount() {
     if (!this.state.ready) this.poll = setInterval(() => { if (window.HAWKMA_DATA) { clearInterval(this.poll); this.setState(this.initial()); } }, 100);
-    this.onKey = (e) => { if ((e.key === 'r' || e.key === 'R') && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) this.reset(); };
+    this.onKey = (e) => { if ((e.key === 'r' || e.key === 'R') && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && !(this.state.chat && this.state.chat.open)) this.reset(); };
     window.addEventListener('keydown', this.onKey);
   }
   componentWillUnmount() { clearInterval(this.poll); window.removeEventListener('keydown', this.onKey); this.clearTimers(); }
@@ -1704,10 +1704,11 @@ class Component extends DCLogic {
     if (st.role) patch.role = st.role; if (st.obStep) patch.obStep = st.obStep;
     if (st.role && st.role !== this.state.role) this.log('Guided demo: opened as ' + this.profile(st.role).role, 'Session', 'System', st.role);
     this.setState(patch); try { window.scrollTo(0, 0); document.querySelectorAll('main,[data-scroll]').forEach(e => { e.scrollTop = 0; }); } catch (e) {} }
+  chatFocus() { setTimeout(() => { try { const i = document.querySelector('[data-chat-input]'); if (i) i.focus(); } catch (e) {} }, 80); }
   chatAsk(text, ctx) { const D = window.HAWKMA_DATA; const q = String(text == null ? this.state.chat.q : text).trim(); if (!q || !D.ask) return;
     const a = D.ask(q, ctx || { obligations: this.state.obligations });
     this.setState(s => ({ chat: Object.assign({}, s.chat, { q: '', log: s.chat.log.concat([{ u: q }, { a }]) }) }));
-    setTimeout(() => { try { const el = document.querySelector('[data-chat-log]'); if (el) el.scrollTop = el.scrollHeight; } catch (e) {} }, 60); }
+    setTimeout(() => { try { const el = document.querySelector('[data-chat-log]'); if (el) el.scrollTop = el.scrollHeight; } catch (e) {} }, 60); this.chatFocus(); }
   doUpload(T, file, link, upMode, slot) {
     const ar = this.state.lang === 'ar'; const t = (en, a) => ar ? a : en; const who = this.profile().user;
     const ext = '.' + (file.name.split('.').pop() || '').toLowerCase(); const add = (res) => {
@@ -2187,7 +2188,7 @@ class Component extends DCLogic {
     const chipSet = role === 'reinsurer' ? 'reinsurer' : licensed ? 'licensed' : 'applying';
     const chat = { showBtn: !!D.ask && screen !== 'signin' && !CH.open && ti == null, on: !!D.ask && screen !== 'signin' && CH.open,
       title: pk(AS_.title), tag: pk(AS_.tag), btnLbl: pk(AS_.btn), note: pk(AS_.note), hint: pk(AS_.hint), hello: pk(AS_.hello), sendLbl: pk(AS_.send), closeLbl: pk(AS_.close), clearLbl: pk(AS_.clear), tryLbl: pk(AS_.tryLbl),
-      open: () => chatSet({ open: true }), close: () => chatSet({ open: false }), clear: () => chatSet({ log: [], q: '' }), hasLog: CH.log.length > 0,
+      open: () => { chatSet({ open: true }); this.chatFocus(); }, close: () => chatSet({ open: false }), clear: () => { chatSet({ log: [], q: '' }); this.chatFocus(); }, hasLog: CH.log.length > 0,
       q: CH.q, setQ: (e) => chatSet({ q: e.target.value }), key: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.chatAsk(e.target.value, chatCtx); } }, send: () => this.chatAsk(null, chatCtx),
       chips: ((AS_.chips || {})[chipSet] || []).map(c => ({ label: pk(c), ask: () => this.chatAsk(pk(c), chatCtx) })),
       log: CH.log.map(m => m.u != null ? { isUser: true, isBot: false, text: m.u, items: [] } : { isUser: false, isBot: true, text: pk(m.a), src: ar ? m.a.srcAr : m.a.srcEn, hasSrc: !!(ar ? m.a.srcAr : m.a.srcEn),
