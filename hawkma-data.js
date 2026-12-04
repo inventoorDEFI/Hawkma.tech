@@ -509,22 +509,22 @@
   const days = (a, b) => Math.round((t(b) - t(a)) / 86400000);
   // ctx: { obligations, audit, payments, submissions, today }
   const evaluate = (ctx) => {
-    const obs = ctx.obligations; const today = ctx.today || D.today;
+    const sg = ctx.signals || signals; const obs = ctx.obligations; const today = ctx.today || D.today;
     const has = (id) => obs.find(o => o.id === id);
     const gaps = obs.filter(o => o.status === 'Gap');
     const out = {};
     const set = (k, status, signal, detail) => { out[k] = { status, signal, detail: detail || [] }; };
-    { const n = days(signals.lastPolicySold, today); set('a', n >= 150 ? 'At risk' : n >= 90 ? 'Watch' : 'Clear', n + (n === 1 ? ' day' : ' days') + ' since the last policy sold (' + signals.lastPolicySold + ')', ['The six-month clock runs from the licence issue date. Sandbox activity is tracked now so the record starts clean.']); }
+    { const n = days(sg.lastPolicySold, today); set('a', n >= 150 ? 'At risk' : n >= 90 ? 'Watch' : 'Clear', n + (n === 1 ? ' day' : ' days') + ' since the last policy sold (' + sg.lastPolicySold + ')', [ctx.signals ? 'Six months without business activity is a ground for withdrawal. Policy sales are read from the core system feed (mock).' : 'The six-month clock runs from the licence issue date. Sandbox activity is tracked now so the record starts clean.']); }
     { const hi = gaps.filter(o => o.risk === 'High'); set('b', hi.length ? 'At risk' : gaps.length ? 'Watch' : 'Clear', gaps.length + ' open gaps in the register, ' + hi.length + ' high risk', hi.slice(0, 4).map(o => o.id + ' · ' + o.title)); }
     { const un = ctx.submissions.filter(s => !s.reviewer); set('c', un.length ? 'Watch' : 'Clear', (ctx.submissions.length - un.length) + ' of ' + ctx.submissions.length + ' submissions have a second reviewer', un.map(s => s.name + ' · due ' + s.due + ' · no reviewer yet')); }
     { const g = gaps.filter(o => o.category === 'Client Rights' || o.category === 'Market Conduct'); const hi = g.filter(o => o.risk === 'High'); set('d', hi.length ? 'At risk' : g.length ? 'Watch' : 'Clear', g.length + ' open Client Rights and Market Conduct gaps', g.slice(0, 4).map(o => o.id + ' · ' + o.title)); }
-    set('e', signals.cashRunwayMonths < signals.runwayFloor ? 'At risk' : 'Clear', signals.cashRunwayMonths + ' months of cash runway (internal floor ' + signals.runwayFloor + ')');
-    set('f', signals.openConductCases ? 'At risk' : 'Clear', signals.openConductCases + ' open conduct investigations');
-    set('g', signals.capitalMinimum == null ? 'Needs input' : 'Clear', 'Paid-up capital ' + signals.paidUpCapital + '; prescribed minimum not yet entered', ['Enter the minimum the Authority sets for the Insurtech Company licence. Hawkmatech does not assume a figure.']);
-    { const m = signals.monthlyPolicies; const last = m[m.length - 1][1], prev = m[m.length - 2][1]; const drop = (prev - last) / prev; set('h', drop > 0.25 ? 'Watch' : 'Clear', last + ' policies in ' + m[m.length - 1][0] + ' (' + (last >= prev ? '+' : '') + Math.round((last - prev) / prev * 100) + '% on the month)', ['Viability is the Authority\'s judgment; this tracks the trend only.']); }
+    set('e', sg.cashRunwayMonths < sg.runwayFloor ? 'At risk' : 'Clear', sg.cashRunwayMonths + ' months of cash runway (internal floor ' + sg.runwayFloor + ')');
+    set('f', sg.openConductCases ? 'At risk' : 'Clear', sg.openConductCases + ' open conduct investigations');
+    set('g', sg.capitalMinimum == null ? 'Needs input' : 'Clear', 'Paid-up capital ' + sg.paidUpCapital + '; prescribed minimum not yet entered', [ctx.signals ? 'Enter the prescribed minimum for this licence. Hawkmatech does not assume a figure.' : 'Enter the minimum the Authority sets for the Insurtech Company licence. Hawkmatech does not assume a figure.']);
+    { const m = sg.monthlyPolicies; const last = m[m.length - 1][1], prev = m[m.length - 2][1]; const drop = (prev - last) / prev; set('h', drop > 0.25 ? 'Watch' : 'Clear', last + ' policies in ' + m[m.length - 1][0] + ' (' + (last >= prev ? '+' : '') + Math.round((last - prev) / prev * 100) + '% on the month)', ['Viability is the Authority\'s judgment; this tracks the trend only.']); }
     { const open = ctx.payments.filter(p => !p.paid); const late = open.filter(p => t(p.due) < t(today)); set('i', late.length ? 'At risk' : open.length ? 'Watch' : 'Clear', late.length ? late.length + ' payment overdue to a client' + (late.length > 1 ? 's' : '') : open.length + ' payment due, none overdue', open.map(p => p.what + ' · ' + p.amount + ' · due ' + p.due + (t(p.due) < t(today) ? ' · ' + days(p.due, today) + ' days late' : ''))); }
-    { const ex = ctx.audit.find(a => /Exported inspection pack/.test(a.what)); set('j', ex ? 'Clear' : 'Watch', 'Liaison: ' + signals.inspectionLiaison + '; inspection pack ' + (ex ? 'last exported ' + ex.when : 'never exported'), ex ? [] : ['Export the inspection pack from the obligation register once to rehearse.']); }
-    set('k', signals.judgments.some(j => !j.executed) ? 'At risk' : 'Clear', signals.judgments.length + ' final judgments on record');
+    { const ex = ctx.audit.find(a => /Exported inspection pack/.test(a.what)); set('j', ex ? 'Clear' : 'Watch', 'Liaison: ' + sg.inspectionLiaison + '; inspection pack ' + (ex ? 'last exported ' + ex.when : 'never exported'), ex ? [] : ['Export the inspection pack from the obligation register once to rehearse.']); }
+    set('k', sg.judgments.some(j => !j.executed) ? 'At risk' : 'Clear', sg.judgments.length + ' final judgments on record');
     grounds.forEach(g => { out[g.k].linked = g.obs.map(id => ({ id, inRegister: !!has(id), status: has(id) ? has(id).status : null })); });
     return out;
   };
@@ -539,7 +539,7 @@
   D.profiles = [
     { key: 'insurer', role: 'Insurer', tag: 'Insurer profile', roleAr: 'شركة تأمين', org: 'Nuqta Insurtech', orgAr: 'نقطة للتقنية التأمينية', orgNote: 'Insurance Authority sandbox participant · applying for an Insurtech Company licence',
       mark: 'N', user: 'Rand Al-Kharashi', userRole: 'Head of Compliance', initials: 'RA', email: 'rand@nuqtainsurtech.sa', home: 'dashboard',
-      nav: [['dashboard', 'Dashboard'], ['register', 'Obligation Register'], ['market', 'Licensed Market'], ['art76', 'Article 76 Watch'], ['readiness', 'Licensing Readiness'], ['updates', 'Regulatory Updates'], ['vault', 'Evidence Vault'], ['audit', 'Audit Trail'], ['settings', 'Settings']],
+      nav: [['dashboard', 'Dashboard'], ['register', 'Obligation Register'], ['market', 'Licensed Market'], ['art76', 'Article 76 Watch'], ['readiness', 'Licensing Readiness'], ['updates', 'Regulatory Updates'], ['vault', 'Evidence Vault'], ['audit', 'Audit Trail'], ['pricing', 'Pricing'], ['settings', 'Settings']],
       blurb: 'Obligation register, Article 76 watch, licensing readiness and evidence.' },
     { key: 'reinsurer', role: 'Reinsurer', tag: 'Reinsurer profile', roleAr: 'شركة إعادة تأمين', org: 'Thabat Re', orgAr: 'ثبات لإعادة التأمين', orgNote: 'Fictional reinsurer for the demo · counterparty checks against the IA register',
       mark: 'T', user: 'Compliance officer', userRole: 'Thabat Re (fictional)', initials: 'CO', email: 'compliance@thabat-re.demo', home: 'counterparty',
@@ -1149,7 +1149,9 @@
     'Expiry cell not legible in the PDF text': 'خانة الانتهاء غير مقروءة في نص ملف PDF',
     'Hijri date in a Gregorian column': 'تاريخ هجري في عمود ميلادي',
     'no date': 'لا يوجد تاريخ',
-    'SAR 10,000,000 (mock)': '10,000,000 ريال (بيانات تجريبية)',
+    'SAR 10,000,000 (mock)': '10,000,000 ريال (بيانات تجريبية)', 'SAR 400,000,000 (mock)': '400,000,000 ريال (بيانات تجريبية)',
+    'Six months without business activity is a ground for withdrawal. Policy sales are read from the core system feed (mock).': 'عدم ممارسة النشاط ستة أشهر سبب لسحب الترخيص. تُقرأ مبيعات الوثائق من النظام الأساسي (بيانات تجريبية).',
+    'Enter the prescribed minimum for this licence. Hawkmatech does not assume a figure.': 'أدخل الحد الأدنى المقرر لهذا الترخيص. لا تفترض حوكمة أي رقم.',
     'not in register yet': 'ليس في السجل بعد',
     'Event-driven': 'عند وقوع الحدث', 'Continuous': 'مستمر', 'On initial licence': 'عند الترخيص الأولي', 'On licence grant': 'عند منح الترخيص',
     'Before any change': 'قبل أي تغيير', 'Before each campaign': 'قبل كل حملة', 'On request': 'عند الطلب',
@@ -1251,4 +1253,151 @@
     cache.set(s, out); return out;
   };
   D.trText = t;
+})();
+
+// ---- Licensed-insurer mode, fraud indicator checks, PDPL, pricing (added 4 Dec 2026). All company data is MOCK.
+(function () {
+  const D = window.HAWKMA_DATA;
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const p = (s) => { const [d, m, y] = s.split(' '); return Date.UTC(+y, MON.indexOf(m), +d); };
+  const f = (t) => { const x = new Date(t); return String(x.getUTCDate()).padStart(2, '0') + ' ' + MON[x.getUTCMonth()] + ' ' + x.getUTCFullYear(); };
+  const T0 = p(D.today); const add = (n) => f(T0 + n * 86400000);
+
+  // Sources. onIA: true only where the document was found on ia.gov.sa.
+  D.sources = {
+    rules: { title: 'Insurtech Rules', titleAr: 'قواعد التقنية المالية التأمينية', onIA: true, url: 'https://www.ia.gov.sa/Regulations/' + encodeURI('قواعد التقنية المالية التأمينية') + '.pdf' },
+    impl: { title: 'Implementing Regulations of the Cooperative Insurance Companies Control Law', titleAr: 'اللائحة التنفيذية لنظام مراقبة شركات التأمين التعاوني', onIA: true, url: 'https://www.ia.gov.sa/Regulations/' + encodeURI('اللائحة التنفيذية لنظام مراقبة شركات التأمين التعاوني') + '.pdf' },
+    law: { title: 'Cooperative Insurance Companies Control Law', titleAr: 'نظام مراقبة شركات التأمين التعاوني', onIA: true, url: 'https://www.ia.gov.sa/Regulations/' + encodeURI('نظام مراقبة شركات التأمين التعاوني') + '.pdf' },
+    register: { title: 'Licensed Companies register (19 November 2026)', titleAr: 'سجل الشركات المرخصة', onIA: true, url: 'https://www.ia.gov.sa/Licenses/Licensed%20Companies%2019November.pdf' },
+    pdpl: { title: 'Personal Data Protection Law', titleAr: 'نظام حماية البيانات الشخصية', onIA: false, origin: 'SDAIA (sdaia.gov.sa)', originAr: 'سدايا (sdaia.gov.sa)', url: 'https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf' },
+    antifraud: { title: 'Anti Fraud Regulation (SAMA, 18 December 2008)', titleAr: 'لائحة مكافحة الاحتيال في شركات التأمين وشركات المهن الحرة (2008)', onIA: true, url: 'https://www.ia.gov.sa/Regulations/' + encodeURI('لائحة مكافحة الاحتيال في شركات التأمين وشركات المهن الحرة في المملكة العربية السعودية') + '.pdf' },
+    istitlaa: { title: 'Istitlaa public consultation platform', titleAr: 'منصة استطلاع', onIA: false, origin: 'Istitlaa (istitlaa.scbc.gov.sa)', originAr: 'منصة استطلاع (istitlaa.scbc.gov.sa)', url: 'https://istitlaa.scbc.gov.sa/' },
+  };
+
+  D.licensed = {
+    org: 'Rawabi Health Cooperative Insurance (fictional)', orgAr: 'روابي للتأمين الصحي التعاوني (وهمية)', mark: 'R',
+    orgNote: 'Fictional licensed health insurer · all company figures are mock',
+    user: 'Rand Al-Kharashi', userRole: 'Chief Compliance Officer', initials: 'RA', home: 'supervision',
+    nav: [['supervision', 'Supervision Overview'], ['returns', 'Returns Calendar'], ['art76', 'Article 76 Watch'], ['consult', 'Consultations'], ['pdpl', 'Data Protection (PDPL)'], ['fraud', 'Fraud Indicator Checks'], ['vault', 'Evidence Vault'], ['audit', 'Audit Trail'], ['market', 'Licensed Market'], ['pricing', 'Pricing'], ['settings', 'Settings']],
+  };
+  // Sources for the update feed
+  D.updates.forEach(u => { u.srcKey = u.id === 'U1' ? 'impl' : u.id === 'U2' ? 'rules' : 'istitlaa'; });
+  // Licensed-mode services. status: Live = grounded in a loaded source; Mock = screen runs on mock data; Planned = not built or not grounded.
+  D.services = [
+    { go: 'art76', title: 'Article 76 Watch', titleAr: 'رصد المادة 76', desc: 'Eleven licence-withdrawal grounds, evaluated against mock company signals.', descAr: 'أحد عشر سبباً لسحب الترخيص، تُقيَّم مقابل مؤشرات تجريبية للشركة.', status: 'Live', src: 'impl' },
+    { go: 'fraud', title: 'Fraud indicator checks', titleAr: 'فحص مؤشرات الاحتيال', desc: 'Ten policyholder indicators from Table III, run on 12 mock claims.', descAr: 'عشرة مؤشرات من الجدول الثالث، تُطبَّق على 12 مطالبة تجريبية.', status: 'Live', src: 'antifraud' },
+    { go: 'pdpl', title: 'Data protection (PDPL)', titleAr: 'حماية البيانات الشخصية', desc: 'Seven controller obligations from the Personal Data Protection Law.', descAr: 'سبعة التزامات على جهة التحكم من نظام حماية البيانات الشخصية.', status: 'Live', src: 'pdpl' },
+    { go: 'consult', title: 'Consultations tracker', titleAr: 'متابعة الاستطلاعات', desc: 'Open consultation drafts, tracked and never treated as binding.', descAr: 'مسودات الاستطلاع المفتوحة، تُتابَع ولا تُعامل كالتزام.', status: 'Live', src: 'istitlaa' },
+    { go: 'returns', title: 'Supervisory returns calendar', titleAr: 'تقويم التقارير الرقابية', desc: 'Returns, owners and due dates. Dates are mock; no reporting rule is loaded yet.', descAr: 'التقارير والمسؤولون والمواعيد. التواريخ تجريبية؛ لم تُحمَّل تعليمات التقارير بعد.', status: 'Mock', src: null },
+    { go: 'vault', title: 'Evidence vault and audit trail', titleAr: 'خزنة الأدلة وسجل التدقيق', desc: 'Upload evidence against an obligation; every action is logged.', descAr: 'رفع الأدلة مقابل الالتزام؛ وكل إجراء مسجّل.', status: 'Live', src: null },
+    { go: null, title: 'Solvency and capital monitoring', titleAr: 'رصد الملاءة ورأس المال', desc: 'Needs the solvency rules loaded as a source.', descAr: 'يتطلب تحميل قواعد الملاءة كمصدر.', status: 'Planned', src: null },
+    { go: null, title: 'Corporate governance obligations', titleAr: 'التزامات حوكمة الشركات', desc: 'The governance regulation is on ia.gov.sa but not yet loaded into the library.', descAr: 'لائحة الحوكمة منشورة في ia.gov.sa لكنها لم تُحمَّل في المكتبة بعد.', status: 'Planned', src: null },
+    { go: null, title: 'Unified contract claims timelines', titleAr: 'مواعيد المطالبات في العقد الموحد', desc: 'Waits for the final version of the consultation draft.', descAr: 'بانتظار النسخة النهائية من مسودة الاستطلاع.', status: 'Planned', src: null },
+  ];
+  Object.assign(D.tr, {
+    'Supervision Overview': 'نظرة رقابية عامة', 'Returns Calendar': 'تقويم التقارير الرقابية', 'Consultations': 'الاستطلاعات العامة', 'Data Protection (PDPL)': 'حماية البيانات الشخصية', 'Fraud Indicator Checks': 'فحص مؤشرات الاحتيال', 'Pricing': 'الأسعار المقترحة',
+    'Rawabi Health Cooperative Insurance (fictional)': 'روابي للتأمين الصحي التعاوني (وهمية)', 'Fictional licensed health insurer · all company figures are mock': 'شركة تأمين صحي مرخّصة وهمية · جميع أرقام الشركة تجريبية', 'Chief Compliance Officer': 'رئيس الالتزام',
+    'Submitted': 'مُقدَّم', 'In preparation': 'قيد الإعداد', 'Ready for sign-off': 'جاهز للاعتماد', 'Not started': 'لم يبدأ', 'Live': 'متاح', 'Mock': 'بيانات تجريبية', 'Planned': 'مخطط',
+    'Data subject rights': 'حقوق صاحب البيانات', 'Privacy policy before collection': 'سياسة الخصوصية قبل الجمع', 'Destroy data no longer needed': 'إتلاف البيانات غير اللازمة', 'Security measures': 'التدابير الأمنية', 'Breach notification': 'الإبلاغ عن التسرب', 'Transfer outside the Kingdom': 'النقل خارج المملكة', 'Records of processing activities': 'سجلات أنشطة المعالجة',
+    'Inpatient': 'تنويم', 'Outpatient': 'عيادات خارجية', 'Dental': 'أسنان', 'Maternity': 'أمومة', 'Optical': 'بصريات', 'Flagged for review': 'محالة للمراجعة', 'No indicator fired': 'لم يُطلق أي مؤشر', 'Reviewed, no further action': 'تمت المراجعة، لا إجراء إضافي', 'Referred to fraud unit': 'أحيلت إلى وحدة مكافحة الاحتيال',
+    'Quarterly financial statements, Q3 2026': 'القوائم المالية الربعية، الربع الثالث 2026', 'Monthly claims and premiums statistics, November 2026': 'إحصاءات المطالبات والأقساط الشهرية، نوفمبر 2026', 'Complaints statistics, November 2026': 'إحصاءات الشكاوى، نوفمبر 2026', 'Fraud cases summary, Q4 2026': 'ملخص حالات الاحتيال، الربع الرابع 2026', 'Solvency position report, Q4 2026': 'تقرير مركز الملاءة، الربع الرابع 2026', 'Annual audited financial statements, 2026': 'القوائم المالية السنوية المدققة، 2026', 'Appointed actuary report, 2026': 'تقرير الخبير الاكتواري المعيّن، 2026', 'Annual': 'سنوي',
+    'Claim reimbursement to member M-33190 (outpatient)': 'تعويض مطالبة للعضو M-33190 (عيادات خارجية)', 'Provider settlement, Provider H-07 (mock), batch 11': 'تسوية مقدم الخدمة H-07 (تجريبي)، الدفعة 11', 'Claim reimbursement to member M-12095 (optical)': 'تعويض مطالبة للعضو M-12095 (بصريات)',
+  });
+
+  // Supervisory returns calendar. Return names and dates are MOCK; no reporting rule is loaded yet.
+  D.returnsCal = [
+    { ref: 'RTN-2026-041', name: 'Quarterly financial statements, Q3 2026', freq: 'Quarterly', due: add(-6), owner: 'Sara', status: 'Submitted', submitted: add(-8) },
+    { ref: 'RTN-2026-044', name: 'Monthly claims and premiums statistics, November 2026', freq: 'Monthly', due: add(6), owner: 'Noura', status: 'In preparation' },
+    { ref: 'RTN-2026-045', name: 'Complaints statistics, November 2026', freq: 'Monthly', due: add(9), owner: 'Omar', status: 'Ready for sign-off' },
+    { ref: 'RTN-2026-047', name: 'Fraud cases summary, Q4 2026', freq: 'Quarterly', due: add(27), owner: 'Rand', status: 'Not started' },
+    { ref: 'RTN-2026-048', name: 'Solvency position report, Q4 2026', freq: 'Quarterly', due: add(41), owner: 'Sara', status: 'Not started' },
+    { ref: 'RTN-2027-002', name: 'Annual audited financial statements, 2026', freq: 'Annual', due: add(88), owner: 'Sara', status: 'Not started' },
+    { ref: 'RTN-2027-003', name: 'Appointed actuary report, 2026', freq: 'Annual', due: add(102), owner: 'Faisal', status: 'Not started' },
+  ];
+
+  // PDPL obligations: verbatim text of the Law (SDAIA English translation, April 2023).
+  const PD = (id, art, title, excerpt, owner, status, evidence) => ({ id, art, title, excerpt, owner, status, evidence });
+  D.pdpl = [
+    PD('PD-01', 'Art. 4', 'Data subject rights', 'Data Subject shall have the following rights pursuant to this Law and as set out in the Regulations: 1-The right to be informed about the legal basis and the purpose of the Collection of their Personal Data. 2-The right to access their Personal Data held by the Controller ...', 'Omar', 'In progress', 1),
+    PD('PD-02', 'Art. 12', 'Privacy policy before collection', 'The Controller shall use a privacy policy and make it available to Data Subjects for their information prior to collecting their Personal Data. The policy shall specify the purpose of Collection, Personal Data to be collected, the means used for Collection, Processing, storage and Destruction, and information about the Data Subject rights and how to exercise such rights.', 'Rand', 'Compliant', 2),
+    PD('PD-03', 'Art. 18(1)', 'Destroy data no longer needed', '1-The Controller shall, without undue delay, Destroy the Personal Data when no longer necessary for the purpose for which they were collected. However, the Controller may retain data after the purpose of the Collection ceases to exist; provided that it does not contain anything that may lead to specifically identifying Data Subject pursuant to the controls stipulated in the Regulations.', 'Noura', 'Gap', 0),
+    PD('PD-04', 'Art. 19', 'Security measures', 'The Controller shall implement all the necessary organizational, administrative and technical measures to protect Personal Data, including during the Transfer of Personal Data, in accordance with the provisions and controls set out in the Regulations.', 'Faisal', 'Compliant', 3),
+    PD('PD-05', 'Art. 20', 'Breach notification', '1- The Controller shall notify the Competent Authority upon knowing of any breach, damage, or illegal access to personal data, in accordance with the Regulations. 2- The Controller shall notify the Data Subject of any breach, damage or illegal access to their Personal Data that would cause damage to their data or cause prejudice to their rights and interests, in accordance with the Regulations.', 'Rand', 'In progress', 1),
+    PD('PD-06', 'Art. 29', 'Transfer outside the Kingdom', '1-Subject to the provisions of Paragraph (2) of this Article, a Controller may Transfer Personal Data outside the Kingdom or disclose it to a party outside the Kingdom, in order to achieve any of the following purposes: ...', 'Faisal', 'Gap', 0),
+    PD('PD-07', 'Art. 31', 'Records of processing activities', 'Without prejudice to Article (18) herein, the Controller shall maintain records, for such a period as required under the Regulations, of the Personal Data Processing activities, based on the nature of the activity carried out by the Controller. Such records are to be available whenever requested by the Competent Authority.', 'Omar', 'In progress', 1),
+  ];
+
+  // Fraud indicators: verbatim from SAMA Anti Fraud Regulation (2008), Table III: Typical Policyholder Fraud Indicators.
+  const T3 = 'Table III: Typical Policyholder Fraud Indicators';
+  const FI = (id, text, group, rule, ruleAr) => ({ id, text, table: T3, group, rule, ruleAr });
+  D.fraudThreshold = 15000;
+  D.fraudIndicators = [
+    FI('F1', 'Claim is filed in one of the following cases: - Shortly after coverage becomes effective.', "Claims' Characteristics > Timing of Claim", 'Claim within 30 days of cover start', 'مطالبة خلال 30 يوماً من بدء التغطية'),
+    FI('F2', 'Claim is filed in one of the following cases: - Just before cover ceases.', "Claims' Characteristics > Timing of Claim", 'Claim within 15 days of cover end', 'مطالبة خلال 15 يوماً قبل انتهاء التغطية'),
+    FI('F3', 'Claimant modifies address, bank or telephone details shortly before a claim is made', "Claimant's Behavior > General Conduct", 'Bank, address or phone changed in the 14 days before the claim', 'تغيير الحساب أو العنوان أو الهاتف خلال 14 يوماً قبل المطالبة'),
+    FI('F4', 'Claimant requests that payment is made to a third party', "Claimant's Behavior > Payment", 'Payee is neither the member nor the treating provider', 'المستفيد من الدفع ليس العضو ولا مقدم الخدمة'),
+    FI('F5', 'Loss claimed is just below the threshold that causes additional checks by the insurer', "Claims' Characteristics > Size of Claim", 'Amount within 5% below the SAR 15,000 review threshold (mock threshold)', 'المبلغ ضمن 5% دون حد المراجعة 15,000 ريال (حد تجريبي)'),
+    FI('F6', 'Policyholder possesses several policies with the same insured object and coverage', "Claimant's Behavior > Coverage", 'Member holds more than one active policy with the same coverage', 'للعضو أكثر من وثيقة سارية بالتغطية نفسها'),
+    FI('F7', 'Claimant visiting more than two medical providers for the same case', 'Healthcare > Conduct of Claimant', 'More than two providers billed for the same case', 'أكثر من مقدمي خدمة اثنين للحالة نفسها'),
+    FI('F8', 'Claimant insists on quick settlement of a claim', 'Speed of Settlement', 'Escalation logged asking for faster payment', 'تسجيل تصعيد يطلب تسريع الدفع'),
+    FI('F9', 'High claims are submitted frequently', "Claims' Characteristics > Submission of Claim", 'Three or more claims above SAR 10,000 in 12 months', 'ثلاث مطالبات أو أكثر تتجاوز 10,000 ريال خلال 12 شهراً'),
+    FI('F10', 'Claimant uses a post office box or hotel as an address, moves repeatedly, gives false addresses, or has a non-matching telephone number and address', "Claimant's Characteristics > Background Information", 'Address on file is a PO box or hotel', 'العنوان المسجل صندوق بريد أو فندق'),
+  ];
+  // MOCK claims. Member IDs and providers are invented.
+  const C = (id, member, type, provider, amount, coverStart, coverEnd, claimDate, changedDaysBefore, payee, sameCover, providers, quick, highClaims12m, address) =>
+    ({ id, member, type, provider, amount, coverStart, coverEnd, claimDate, changedDaysBefore, payee, sameCover, providers, quick, highClaims12m, address });
+  D.claims = [
+    C('CLM-26-10412', 'M-20417', 'Inpatient', 'Provider H-07 (mock)', 14600, '01 Nov 2026', '31 Oct 2027', '18 Nov 2026', 6, 'Third party', 1, 1, true, 0, 'Home'),
+    C('CLM-26-10418', 'M-33190', 'Outpatient', 'Provider C-21 (mock)', 640, '01 Jan 2026', '31 Dec 2026', '19 Nov 2026', null, 'Provider', 1, 1, false, 0, 'Home'),
+    C('CLM-26-10421', 'M-18822', 'Dental', 'Provider D-04 (mock)', 2350, '15 Mar 2026', '14 Mar 2027', '20 Nov 2026', null, 'Provider', 1, 1, false, 0, 'Home'),
+    C('CLM-26-10425', 'M-40551', 'Inpatient', 'Provider H-02 (mock)', 38900, '01 Jun 2026', '31 May 2027', '21 Nov 2026', null, 'Provider', 2, 1, false, 3, 'Home'),
+    C('CLM-26-10427', 'M-27304', 'Outpatient', 'Provider C-09 (mock)', 980, '01 Jan 2026', '31 Dec 2026', '22 Nov 2026', null, 'Provider', 1, 3, false, 0, 'Home'),
+    C('CLM-26-10430', 'M-51276', 'Maternity', 'Provider H-07 (mock)', 9100, '01 Feb 2026', '31 Jan 2027', '23 Nov 2026', null, 'Provider', 1, 1, false, 0, 'Home'),
+    C('CLM-26-10433', 'M-36618', 'Outpatient', 'Provider C-14 (mock)', 14820, '01 Apr 2026', '31 Dec 2026', '24 Nov 2026', 3, 'Member', 1, 1, false, 1, 'PO box'),
+    C('CLM-26-10436', 'M-12095', 'Optical', 'Provider O-03 (mock)', 750, '01 Jan 2026', '31 Dec 2026', '25 Nov 2026', null, 'Member', 1, 1, false, 0, 'Home'),
+    C('CLM-26-10440', 'M-47730', 'Inpatient', 'Provider H-11 (mock)', 22400, '20 Oct 2026', '19 Oct 2027', '26 Nov 2026', null, 'Provider', 1, 1, false, 0, 'Home'),
+    C('CLM-26-10444', 'M-29981', 'Outpatient', 'Provider C-02 (mock)', 1320, '01 Jan 2026', '31 Dec 2026', '27 Nov 2026', null, 'Provider', 1, 1, false, 0, 'Home'),
+    C('CLM-26-10447', 'M-55302', 'Inpatient', 'Provider H-05 (mock)', 17250, '10 Dec 2025', '09 Dec 2026', '28 Nov 2026', null, 'Provider', 2, 1, true, 0, 'Hotel'),
+    C('CLM-26-10451', 'M-30467', 'Dental', 'Provider D-11 (mock)', 410, '01 Jan 2026', '31 Dec 2026', '29 Nov 2026', null, 'Provider', 1, 1, false, 0, 'Home'),
+  ];
+  const DAYS = (a, b) => Math.round((p(b) - p(a)) / 86400000);
+  D.checkClaim = (c) => {
+    const th = D.fraudThreshold; const out = [];
+    if (DAYS(c.coverStart, c.claimDate) <= 30) out.push('F1');
+    if (DAYS(c.claimDate, c.coverEnd) <= 15) out.push('F2');
+    if (c.changedDaysBefore != null && c.changedDaysBefore <= 14) out.push('F3');
+    if (c.payee === 'Third party') out.push('F4');
+    if (c.amount < th && c.amount >= th * 0.95) out.push('F5');
+    if (c.sameCover > 1) out.push('F6');
+    if (c.providers > 2) out.push('F7');
+    if (c.quick) out.push('F8');
+    if (c.highClaims12m >= 3) out.push('F9');
+    if (c.address === 'PO box' || c.address === 'Hotel') out.push('F10');
+    return out;
+  };
+
+  // Licensed-mode Article 76 signals (MOCK)
+  D.art76.licensed = {
+    signals: { lastPolicySold: add(-1), cashRunwayMonths: 30, runwayFloor: 12, openConductCases: 1, paidUpCapital: 'SAR 400,000,000 (mock)', capitalMinimum: null,
+      monthlyPolicies: [['Sep 2026', 3120], ['Oct 2026', 3270], ['Nov 2026', 3190]], inspectionLiaison: 'Rand Al-Kharashi', judgments: [] },
+    submissions: [
+      { id: 'S1', name: 'Quarterly financial statements, Q3 2026', to: 'Insurance Authority', due: add(-6), preparer: 'Sara', reviewer: 'Rand' },
+      { id: 'S2', name: 'Monthly claims and premiums statistics, November 2026', to: 'Insurance Authority', due: add(6), preparer: 'Noura', reviewer: null },
+    ],
+    payments: [
+      { id: 'P1', what: 'Claim reimbursement to member M-33190 (outpatient)', amount: 'SAR 640', due: add(-3), paid: null },
+      { id: 'P2', what: 'Provider settlement, Provider H-07 (mock), batch 11', amount: 'SAR 182,400', due: add(4), paid: null },
+      { id: 'P3', what: 'Claim reimbursement to member M-12095 (optical)', amount: 'SAR 750', due: add(-9), paid: add(-10) },
+    ],
+  };
+
+  // Proposed pricing (per output, not per seat)
+  D.pricing = [
+    { item: 'Library access', itemAr: 'الوصول إلى مكتبة الالتزامات', price: 'SAR 8,000 to 30,000', priceAr: '8,000 إلى 30,000 ريال', unit: 'per entity per year', unitAr: 'لكل جهة سنوياً' },
+    { item: 'Completed filing, prepared and evidenced for sign-off', itemAr: 'إقرار مكتمل، مُعدّ وموثّق بالأدلة وجاهز للاعتماد', price: 'SAR 2,000 to 5,000', priceAr: '2,000 إلى 5,000 ريال', unit: 'per filing', unitAr: 'لكل إقرار' },
+    { item: 'Licence application, prepared for sign-off', itemAr: 'طلب ترخيص مُعدّ وجاهز للاعتماد', price: 'SAR 20,000 to 40,000', priceAr: '20,000 إلى 40,000 ريال', unit: 'per application', unitAr: 'لكل طلب' },
+    { item: 'Counterparty check', itemAr: 'التحقق من الطرف المقابل', price: 'Price to be set', priceAr: 'السعر يُحدد لاحقاً', unit: 'per contract', unitAr: 'لكل عقد' },
+    { item: 'Implementation', itemAr: 'التنفيذ والتهيئة', price: 'SAR 10,000 to 50,000', priceAr: '10,000 إلى 50,000 ريال', unit: 'first year only', unitAr: 'السنة الأولى فقط' },
+  ];
+  D.usage = { filings: 14, rate: 3500, year: '2026' }; // MOCK: 14 filings at a mock SAR 3,500 within the proposed range
 })();
