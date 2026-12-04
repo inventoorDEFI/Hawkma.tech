@@ -10,7 +10,7 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="./vendor/fonts/fonts.css">
-<script src="./hawkma-data.js?v=demo1"></script>
+<script src="./hawkma-data.js?v=ar1"></script>
 <style>
   body { margin:0; background:#E9EBED; font-family:'IBM Plex Sans',sans-serif; color:#0B1B2E; }
   a { color:#7A5A12; text-decoration:none; } a:hover { color:#B8862B; }
@@ -56,7 +56,7 @@
           <svg viewBox="0 0 64 64" width="40" height="40" style="flex-shrink:0"><use href="#mk-duo"></use></svg>
           <div style="display:flex; flex-direction:column; gap:2px">
             <span style="font-family:'Outfit',sans-serif; font-size:30px; font-weight:500; letter-spacing:-0.04em; line-height:1">Hawkmatech</span>
-            <span style="font-family:'IBM Plex Sans Arabic',sans-serif; font-size:16px; font-weight:500; color:#D8AC4E; line-height:1.4">حوكمة</span>
+            <span style="font-family:'IBM Plex Sans Arabic',sans-serif; font-size:16px; font-weight:500; color:#D8AC4E; line-height:1.4">حوكمتك</span>
           </div>
         </a>
         <div style="display:flex; flex-direction:column; gap:22px; max-width:440px">
@@ -161,7 +161,7 @@
   <sc-if value="{{ isOnboard }}" hint-placeholder-val="{{ false }}">
     <div data-screen-label="Company Setup" style="min-height:100vh; background:#F6F4EF; display:flex; flex-direction:column">
       <div style="background:#0B1B2E; color:#FFFFFF; padding:14px 32px; display:flex; align-items:center; justify-content:space-between; gap:20px">
-        <span style="display:flex; align-items:baseline; gap:10px"><span style="font-family:'Outfit',sans-serif; font-size:20px; font-weight:500">Hawkmatech</span><span style="font-family:'IBM Plex Sans Arabic',sans-serif; font-size:15px; color:#D8AC4E">حوكمة</span></span>
+        <span style="display:flex; align-items:baseline; gap:10px"><span style="font-family:'Outfit',sans-serif; font-size:20px; font-weight:500">Hawkmatech</span><span style="font-family:'IBM Plex Sans Arabic',sans-serif; font-size:15px; color:#D8AC4E">حوكمتك</span></span>
         <button onClick="{{ ob.toggleLang }}" style="height:32px; font-size:12px; font-weight:600; color:#0B1B2E; background:#FFFFFF; border:0; padding:0 12px">{{ ob.langLbl }}</button>
       </div>
       <div style="max-width:1080px; width:100%; margin:0 auto; padding:28px 32px 48px; display:flex; flex-direction:column; gap:22px">
@@ -239,7 +239,7 @@
       <div style="display:flex; align-items:center; gap:10px; padding:0 22px 22px">
         <svg viewBox="0 0 64 64" width="26" height="26" style="color:#FFFFFF; flex-shrink:0"><use href="#mk-duo"></use></svg>
         <span style="font-family:'Outfit',sans-serif; font-size:20px; font-weight:500; letter-spacing:-0.04em; color:#FFFFFF">Hawkmatech</span>
-        <span style="font-family:'IBM Plex Sans Arabic',sans-serif; font-size:13px; font-weight:500; color:#D8AC4E; margin-inline-start:auto">حوكمة</span>
+        <span style="font-family:'IBM Plex Sans Arabic',sans-serif; font-size:13px; font-weight:500; color:#D8AC4E; margin-inline-start:auto">حوكمتك</span>
       </div>
       <div style="position:relative; margin:0 14px 22px">
         <button onClick="{{ toggleProfileMenu }}" style="width:100%; padding:12px 14px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); display:flex; align-items:center; gap:10px; text-align:start; color:#FFFFFF" style-hover="background:rgba(255,255,255,0.1)">
@@ -1738,8 +1738,8 @@ class Component extends DCLogic {
     P.rows.forEach((r, i) => { const n = i + 2;
       const B = (en, a) => bad.push({ n, en: 'row ' + n + ': ' + en, ar: 'الصف ' + n + ': ' + a });
       T.cols.forEach(c => { if (!r[c]) B(c + ' is blank', 'العمود ' + c + ' فارغ'); });
-      (T.numeric || (T.id === 'claims' ? ['amount_sar'] : [])).forEach(c => { if (r[c] && !num(r[c])) B(c + ' is not a number', 'العمود ' + c + ' ليس رقماً'); });
-      (T.dates || (T.id === 'claims' ? ['cover_start', 'cover_end', 'claim_date'] : [])).forEach(c => { if (r[c] && !this.normDate(r[c])) B(c + ' is not a date (use YYYY-MM-DD)', 'العمود ' + c + ' ليس تاريخاً (استخدم YYYY-MM-DD)'); });
+      (T.numeric || (T.id === 'claims' ? ['amount_sar'] : [])).forEach(c => { if (r[c] && !num(r[c])) B(c + ' is not a number', 'العمود ' + c + ' ليس رقمًا'); });
+      (T.dates || (T.id === 'claims' ? ['cover_start', 'cover_end', 'claim_date'] : [])).forEach(c => { if (r[c] && !this.normDate(r[c])) B(c + ' is not a date (use YYYY-MM-DD)', 'العمود ' + c + ' ليس تاريخًا (استخدم YYYY-MM-DD)'); });
       if (T.anyOf && T.id !== 'counterparties' && !T.anyOf.some(c => r[c])) B('needs ' + T.anyOf.join(' or '), 'يلزم ' + T.anyOf.join(' أو ')); });
     const badRows = new Set(bad.map(b => b.n)).size; const good = P.rows.length - badRows;
     const probs = bad.length ? ' ' + bad.length + ' problem' + (bad.length > 1 ? 's' : '') + ', first: ' + bad[0].en + '.' : '';
@@ -1756,7 +1756,7 @@ class Component extends DCLogic {
           address: /po ?box/i.test(r.address_type || '') ? 'PO box' : /hotel/i.test(r.address_type || '') ? 'Hotel' : 'Home', uploaded: true }); });
       const fl = claims.filter(c => D.checkClaim(c).length).length;
       return Object.assign(base, { claims, en: base.en + ' ' + claims.length + ' added to Fraud Indicator Checks, ' + fl + ' flagged.' + (dup ? ' ' + dup + ' skipped (claim ID already listed).' : ''),
-        ar: base.ar + ' أُضيف إلى فحص مؤشرات الاحتيال: ' + claims.length + '، المحالة للمراجعة منها: ' + fl + '.' + (dup ? ' تُخطي ' + dup + ' (رقم المطالبة مدرج مسبقاً).' : '') });
+        ar: base.ar + ' أُضيف إلى فحص مؤشرات الاحتيال: ' + claims.length + '، المحالة للمراجعة منها: ' + fl + '.' + (dup ? ' تُخطي ' + dup + ' (رقم المطالبة مدرج مسبقًا).' : '') });
     }
     if (T.id === 'customers') {
       const nm = (v) => String(v || '').trim().toLowerCase().replace(/\s+/g, ' '); const yes = (v) => /^(yes|y|true|1)$/i.test(String(v || '').trim());
@@ -1772,7 +1772,7 @@ class Component extends DCLogic {
         cust.push({ id: r.customer_id, name: r.name, type: ent ? 'Entity' : 'Individual', country: ctry || nat, hits }); });
       const held = cust.filter(c => c.hits.includes('watch')).length; const edd = cust.filter(c => !c.hits.includes('watch') && c.hits.length).length;
       return Object.assign(base, { cust, en: base.en + ' ' + cust.length + ' screened: ' + held + ' held for a possible list match, ' + edd + ' need enhanced or completed due diligence.' + (dup ? ' ' + dup + ' skipped (customer ID already listed).' : ''),
-        ar: base.ar + ' فُحص: ' + cust.length + '، موقوف لاحتمال تطابق مع القائمة: ' + held + '، يحتاج عناية واجبة معززة أو مكتملة: ' + edd + '.' + (dup ? ' تُخطي ' + dup + ' (رقم العميل مدرج مسبقاً).' : '') });
+        ar: base.ar + ' فُحص: ' + cust.length + '، موقوف لاحتمال تطابق مع القائمة: ' + held + '، يحتاج عناية واجبة معززة أو مكتملة: ' + edd + '.' + (dup ? ' تُخطي ' + dup + ' (رقم العميل مدرج مسبقًا).' : '') });
     }
     if (T.id === 'counterparties') {
       const E = D.market.entities; const dig = (v) => String(v || '').replace(/[^0-9/]/g, ''); const nm = (v) => String(v || '').trim().toLowerCase().replace(/\s+/g, ' ');
@@ -1857,7 +1857,7 @@ class Component extends DCLogic {
     const wN = (s) => wAll.filter(g => g.status === s).length;
     const wRows = wAll.filter(g => AS.filter === 'All' || g.status === AS.filter);
     const w = { rows: wRows, shown: wRows.length, filtered: AS.filter !== 'All', clear: () => setA({ filter: 'All' }), atRisk: wN('At risk'), leadEn: A.leadEn, leadAr: A.leadAr,
-      summary: ar ? `11 سبباً مرصوداً · ${wN('At risk')} معرّض للخطر · ${wN('Watch')} تحت المراقبة · ${wN('Clear')} سليم · ${wN('Needs input')} يحتاج مدخلات · تقييم ${today}` : `11 grounds monitored · ${wN('At risk')} at risk · ${wN('Watch')} on watch · ${wN('Clear')} clear · ${wN('Needs input')} need input · evaluated ${today}`,
+      summary: ar ? `11 سببًا مرصودًا · ${wN('At risk')} معرّض للخطر · ${wN('Watch')} تحت المراقبة · ${wN('Clear')} سليم · ${wN('Needs input')} يحتاج مدخلات · تقييم ${today}` : `11 grounds monitored · ${wN('At risk')} at risk · ${wN('Watch')} on watch · ${wN('Clear')} clear · ${wN('Needs input')} need input · evaluated ${today}`,
       counts: ['At risk', 'Watch', 'Clear', 'Needs input'].map(s => ({ n: wN(s), label: s, pick: () => setA({ filter: AS.filter === s ? 'All' : s }),
         style: Object.assign(a76Style(s), { display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '2px', padding: '8px 14px', minWidth: '92px', cursor: 'pointer', letterSpacing: 0, outline: AS.filter === s ? '2px solid #0B1B2E' : 'none' }) })) };
 
@@ -1937,7 +1937,7 @@ class Component extends DCLogic {
         steps: stepLabels.map((label, i) => { const done = i < X.step || X.step === 4; const active = i === X.step && X.step < 4;
           return { label, done, iconStyle: { width: '20px', height: '20px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: done ? '#06694A' : 'transparent', color: '#FFFFFF', border: done ? '1px solid #06694A' : active ? '2px solid #B8862B' : '1px solid #E2E6E9', borderRadius: active ? '50%' : 0, borderTopColor: active ? 'transparent' : undefined, animation: active ? 'hk-spin 0.9s linear infinite' : 'none' }, textStyle: { color: done ? '#0B1B2E' : active ? '#0B1B2E' : '#8FA2B0', fontWeight: active ? 500 : 400 } }; }),
         progress: Math.min(100, X.step * 25),
-        summary: ar ? `6 التزامات جديدة، والتزامان معززان، و${D.notApplicable.length} حكماً لا ينطبق على نوع ترخيصك. راجع كل بند: اعتماد أو تعديل أو رفض.` : `6 new obligations, 2 strengthened obligations, ${D.notApplicable.length} provisions not applicable to your licence type. Review each line; approve, edit or reject.`, naCount: D.notApplicable.length,
+        summary: ar ? `6 التزامات جديدة، والتزامان معززان، و${D.notApplicable.length} حكمًا لا ينطبق على نوع ترخيصك. راجع كل بند: اعتماد أو تعديل أو رفض.` : `6 new obligations, 2 strengthened obligations, ${D.notApplicable.length} provisions not applicable to your licence type. Review each line; approve, edit or reject.`, naCount: D.notApplicable.length,
         isNew: X.tab === 'new', isChanged: X.tab === 'changed', isNA: X.tab === 'na',
         tabNew: () => this.setState(s => ({ extract: Object.assign({}, s.extract, { tab: 'new' }) })), tabChanged: () => this.setState(s => ({ extract: Object.assign({}, s.extract, { tab: 'changed' }) })), tabNA: () => this.setState(s => ({ extract: Object.assign({}, s.extract, { tab: 'na' }) })),
         tabNewStyle: this.tabStyle(X.tab === 'new'), tabChangedStyle: this.tabStyle(X.tab === 'changed'), tabNAStyle: this.tabStyle(X.tab === 'na'),
@@ -1959,7 +1959,7 @@ class Component extends DCLogic {
             approveLabel: st === 'approved' ? 'Approved' : 'Approve', approveStyle: { fontSize: '12px', fontWeight: 600, color: '#FFFFFF', background: st === 'approved' ? '#0A9A6A' : '#06694A', border: 0, padding: '8px 14px' },
             approve: () => this.setCard('chg:' + c.id, 'approved'), reject: () => this.setCard('chg:' + c.id, 'rejected') }; }),
         na: D.notApplicable, naOpen: X.naOpen, naLabel: (X.naOpen ? 'Hide ' : 'Show ') + D.notApplicable.length + ' provisions', toggleNA: () => this.setState(s => ({ extract: Object.assign({}, s.extract, { naOpen: !s.extract.naOpen }) })),
-        footer: ar ? `اعتُمد ${approvedIds.length} من 6 التزامات · رُفض ${rejectedIds.length} · اعتُمد ${chgApproved.length} من تعديلين · لا يُطبَّق أي تعديل قبل اعتماده · كل بند يُسجَّل في سجل التدقيق باسم Rand Al-Kharashi` : `${approvedIds.length} of 6 new approved · ${rejectedIds.length} rejected · ${chgApproved.length} of 2 changes approved · no change is applied until you approve it · every line recorded to the audit trail under Rand Al-Kharashi`,
+        footer: ar ? `اعتُمد ${approvedIds.length} من 6 التزامات · رُفض ${rejectedIds.length} · اعتُمد ${chgApproved.length} من تعديلين · لا يُطبَّق أي تعديل قبل اعتماده · كل بند يُسجَّل في سجل التدقيق باسم رند الخراشي` : `${approvedIds.length} of 6 new approved · ${rejectedIds.length} rejected · ${chgApproved.length} of 2 changes approved · no change is applied until you approve it · every line recorded to the audit trail under Rand Al-Kharashi`,
         approveAll: () => this.commit(allIds.filter(id => !rejectedIds.includes(id)), chgAll.filter(id => cardStates['chg:' + id] !== 'rejected'), true),
         approveSelected: () => { if (!approvedIds.length && !chgApproved.length) { this.toast('Select at least one obligation to approve, or use Approve all.'); return; } const decided = allIds.every(id => cardStates[id] === 'approved' || cardStates[id] === 'rejected') && chgAll.every(id => cardStates['chg:' + id] === 'approved' || cardStates['chg:' + id] === 'rejected'); this.commit(approvedIds, chgApproved, decided); },
       };
@@ -1967,7 +1967,7 @@ class Component extends DCLogic {
 
     // updates table
     const closeDays = (c) => c ? Math.round((Date.parse(c + ' UTC') - Date.parse(D.today + ' UTC')) / 86400000) : null;
-    const closesLabel = (u) => { const n = closeDays(u.closes); if (n == null) return ''; if (n < 0) return ar ? 'أُغلق الاستطلاع ' + u.closes : 'Consultation closed ' + u.closes; if (n === 0) return ar ? 'يُغلق الاستطلاع اليوم ' + u.closes : 'Consultation closes today, ' + u.closes; return ar ? 'يُغلق الاستطلاع ' + u.closes + ' · متبقٍ ' + n + ' يوماً' : 'Consultation closes ' + u.closes + ' · ' + n + (n === 1 ? ' day' : ' days') + ' left'; };
+    const closesLabel = (u) => { const n = closeDays(u.closes); if (n == null) return ''; if (n < 0) return ar ? 'انتهت مهلة المرئيات ' + u.closes : 'Consultation closed ' + u.closes; if (n === 0) return ar ? 'تنتهي مهلة المرئيات اليوم ' + u.closes : 'Consultation closes today, ' + u.closes; return ar ? 'تنتهي مهلة المرئيات ' + u.closes + ' · متبقٍ ' + n + ' يومًا' : 'Consultation closes ' + u.closes + ' · ' + n + (n === 1 ? ' day' : ' days') + ' left'; };
     const updates = S.updates.map(u => ({ ...u, srcL: srcLink(u.srcKey), closesLabel: closesLabel(u), closesStyle: { fontSize: '11px', fontWeight: 600, color: closeDays(u.closes) != null && closeDays(u.closes) <= 7 ? '#B42318' : '#B45309', whiteSpace: 'nowrap' }, regStyle: this.regStyle(u.reg), statusStyle: this.statusStyle(u.status), click: () => { if (u.id === 'U1' && u.status !== 'Reviewed') this.startExtract(); else this.toast(u.note || (u.status === 'Reviewed' ? 'Already reviewed. Obligations are in the register.' : 'Archived document. Obligations already in register.')); } }));
 
     // vault
@@ -2020,7 +2020,7 @@ class Component extends DCLogic {
     const setCP = (patch) => this.setState(s => ({ cp: Object.assign({}, s.cp, patch) }));
     const cpN = (r) => cpAll.filter(e => e.result === r).length;
     const cp = { edition: D.market.source.edition, total: cpAll.length, count: cpRows.length, none: cpRows.length === 0, f: CPS,
-      summary: ar ? `${cpAll.length} طرفاً مقابلاً محتملاً في السجل · ${cpAll.filter(e => e.cpRole === 'Cedant').length} شركة مُسنِدة، ${cpAll.filter(e => e.cpRole === 'Retrocessionaire').length} معيدا إسناد، ${cpAll.filter(e => e.cpRole === 'Reinsurance broker').length} وسيط إعادة تأمين · بتاريخ ${D.today}` : `${cpAll.length} possible counterparties in the register · ${cpAll.filter(e => e.cpRole === 'Cedant').length} cedants, ${cpAll.filter(e => e.cpRole === 'Retrocessionaire').length} retrocessionaires, ${cpAll.filter(e => e.cpRole === 'Reinsurance broker').length} reinsurance brokers · checked against ${D.today}`,
+      summary: ar ? `${cpAll.length} طرفًا مقابلًا محتملًا في السجل · ${cpAll.filter(e => e.cpRole === 'Cedant').length} شركة مُسنِدة، ${cpAll.filter(e => e.cpRole === 'Retrocessionaire').length} معيدا إسناد، ${cpAll.filter(e => e.cpRole === 'Reinsurance broker').length} وسيط إعادة تأمين · بتاريخ ${D.today}` : `${cpAll.length} possible counterparties in the register · ${cpAll.filter(e => e.cpRole === 'Cedant').length} cedants, ${cpAll.filter(e => e.cpRole === 'Retrocessionaire').length} retrocessionaires, ${cpAll.filter(e => e.cpRole === 'Reinsurance broker').length} reinsurance brokers · checked against ${D.today}`,
       tiles: ['Expiry date valid in source register', 'Expiry within 90 days', 'Expiry date not readable', 'Verification required'].map(r => ({ label: r, n: cpN(r), chip: cpStyle(r),
         sub: r === 'Expiry date valid in source register' ? 'Printed expiry is after today' : r === 'Expiry within 90 days' ? 'Expires within 90 days' : r === 'Expiry date not readable' ? 'Expiry not readable' : 'Printed expiry has passed', pick: () => setCP({ result: CPS.result === r ? 'All' : r }),
         style: { display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'flex-start', textAlign: 'start', padding: '14px 16px', background: '#FFFFFF', border: CPS.result === r ? '1px solid #0B1B2E' : '1px solid #E2E6E9', cursor: 'pointer' } })),
@@ -2043,7 +2043,7 @@ class Component extends DCLogic {
       this.log('Exported reconciled register (CSV) · ' + RC.total + ' rows with computed status and anomaly list', 'Register file'); this.toast('Reconciled register exported: ' + RC.total + ' rows, with a computed status column.');
     };
     const rc = { edition: D.market.source.edition, today: D.today, exportCsv,
-      summary: ar ? `${RC.total} جهة مرخصة · ${RC.affected} صفاً به ملاحظة واحدة على الأقل · ${rcClasses.length} أنواع من الملاحظات · لم يُصحَّح شيء في مكانه` : `${RC.total} licensed entities · ${RC.affected} rows with at least one anomaly · ${rcClasses.length} anomaly types · nothing corrected in place`,
+      summary: ar ? `${RC.total} جهة مرخصة · ${RC.affected} صفًا به ملاحظة واحدة على الأقل · ${rcClasses.length} أنواع من الملاحظات · لم يُصحَّح شيء في مكانه` : `${RC.total} licensed entities · ${RC.affected} rows with at least one anomaly · ${rcClasses.length} anomaly types · nothing corrected in place`,
       tiles: [{ label: 'ENTITIES IN THE REGISTER', n: RC.total, sub: RC.rows.filter(e => e.sector !== 'Insurance services provider').length + ' insurance and reinsurance, ' + RC.rows.filter(e => e.sector === 'Insurance services provider').length + ' services providers' },
         { label: 'ROWS WITH AN ANOMALY', n: RC.affected, sub: Math.round(RC.affected / RC.total * 100) + '% of the register' },
         { label: 'PRINTED EXPIRY BEFORE TODAY', n: RC.statusDist.find(d => d.s === 'Expired').n, sub: 'Renewal not shown in the file' },
@@ -2067,7 +2067,7 @@ class Component extends DCLogic {
     const sar = (n) => ar ? n.toLocaleString('en-US') + ' ريال' : 'SAR ' + n.toLocaleString('en-US');
     const hij = (g) => { const h = D.market.gToHijri(Date.parse(g + ' UTC')); return ar ? h.replace('H', 'هـ') : h; };
     const daysTo = (g) => Math.round((Date.parse(g + ' UTC') - Date.parse(D.today + ' UTC')) / 86400000);
-    const daysLbl = (n) => n < 0 ? t(Math.abs(n) + ' days overdue', 'متأخر ' + Math.abs(n) + ' يوماً') : n === 0 ? t('Due today', 'مستحق اليوم') : t(n + ' days left', 'متبقٍ ' + n + ' يوماً');
+    const daysLbl = (n) => n < 0 ? t(Math.abs(n) + ' days overdue', 'متأخر ' + Math.abs(n) + ' يومًا') : n === 0 ? t('Due today', 'مستحق اليوم') : t(n + ' days left', 'متبقٍ ' + n + ' يومًا');
     const retStyle = (st) => st === 'Submitted' ? this.chip('#E6F4EE', '#06694A') : st === 'Ready for sign-off' ? this.chip('#FCF1E3', '#B45309', { border: '1px dashed #B45309' }) : st === 'In preparation' ? this.chip('#EEF1F4', '#12293C') : this.chip('#FFFFFF', '#5A6A78', { border: '1px solid #D6DCE1' });
     const svcStyle = (st) => st === 'Live' ? this.chip('#E6F4EE', '#06694A') : st === 'Mock' ? this.chip('#FCF1E3', '#B45309') : this.chip('#FFFFFF', '#5A6A78', { border: '1px dashed #8FA2B0' });
     const modeBtn = (on) => ({ fontSize: '12px', fontWeight: 600, padding: '0 12px', height: '34px', border: 0, background: on ? '#0B1B2E' : '#FFFFFF', color: on ? '#FFFFFF' : '#5A6A78', cursor: 'pointer', whiteSpace: 'nowrap' });
@@ -2109,7 +2109,7 @@ class Component extends DCLogic {
       has: upMine.length > 0, none: upMine.length === 0, noneLbl: t('No files uploaded in this session yet.', 'لم يُرفع أي ملف في هذه الجلسة بعد.'),
       head: [t('FILE', 'الملف'), t('TYPE', 'النوع'), t('LINKED TO', 'مرتبط بـ'), t('CHECK', 'الفحص'), t('UPLOADED', 'تاريخ الرفع'), t('BY', 'بواسطة')],
       rows: upMine.map(u => ({ name: u.name, size: (u.size / 1024).toFixed(1) + ' KB', type: upTypeName(u.type || 'evidence'), link: u.link || u.ob || '-',
-        check: u.ok === true ? t('Passed', 'اجتاز') : u.ok === 'partial' ? t('Partly accepted', 'مقبول جزئياً') : u.ok === false ? t('Rejected', 'مرفوض') : t('Listed, content not checked', 'مُدرج، المحتوى غير مفحوص'), checkNote: ar ? (u.ar || '') : (u.en || ''),
+        check: u.ok === true ? t('Passed', 'اجتاز') : u.ok === 'partial' ? t('Partly accepted', 'مقبول جزئيًا') : u.ok === false ? t('Rejected', 'مرفوض') : t('Listed, content not checked', 'مُدرج، المحتوى غير مفحوص'), checkNote: ar ? (u.ar || '') : (u.en || ''),
         checkStyle: u.ok === true ? this.chip('#E6F4EE', '#06694A') : u.ok === 'partial' ? this.chip('#FCF1E3', '#B45309') : u.ok === false ? this.chip('#FBEAE8', '#B42318') : this.chip('#EEF1F4', '#5A6A78'), when: u.when, who: u.who })),
       cpHas: upMode === 'reinsurer' && S.upCp.length > 0, cpTitle: t('UPLOADED LIST CHECKED AGAINST THE REGISTER', 'القائمة المرفوعة مقارنة بالسجل'),
       cpHead: [t('NAME IN YOUR LIST', 'الاسم في قائمتك'), t('ID GIVEN', 'الرقم المُدخل'), t('REGISTER MATCH', 'المطابق في السجل'), t('RESULT', 'النتيجة')],
@@ -2126,20 +2126,20 @@ class Component extends DCLogic {
       supSub: t('Services for a licensed insurer. Live means grounded in a loaded source document; Planned means not yet built or not yet grounded.', 'خدمات لشركة تأمين مرخّصة. «متاح» يعني أنها مستندة إلى وثيقة مصدر محمّلة؛ و«مخطط» يعني أنها لم تُبنَ أو لم تُسند بعد.'),
       services: D.services.map(x => ({ title: ar ? x.titleAr : x.title, desc: ar ? x.descAr : x.desc, status: x.status, statusStyle: svcStyle(x.status), srcL: x.src ? srcLink(x.src) : { show: false, href: '' }, hasGo: !!x.go, go: () => { if (x.go) this.go(x.go); }, openLabel: t('Open', 'فتح'),
         cardStyle: { background: '#FFFFFF', border: x.status === 'Planned' ? '1px dashed #B8B0A0' : '1px solid #E2E6E9', padding: '18px 20px', display: 'flex', flexDirection: 'column', gap: '10px' } })),
-      usageTitle: t('USAGE THIS YEAR', 'الاستخدام هذا العام'), usageFilings: D.usage.filings, usageFilingsLbl: t('completed filings, ' + D.usage.year, 'إقراراً مكتملاً، ' + D.usage.year),
-      usageCharge: sar(D.usage.filings * D.usage.rate), usageChargeLbl: t('charge at a mock ' + sar(D.usage.rate) + ' per filing', 'الرسوم بسعر تجريبي ' + sar(D.usage.rate) + ' لكل إقرار'),
+      usageTitle: t('USAGE THIS YEAR', 'الاستخدام هذا العام'), usageFilings: D.usage.filings, usageFilingsLbl: t('completed filings, ' + D.usage.year, 'تقريرًا رقابيًا مكتملًا، ' + D.usage.year),
+      usageCharge: sar(D.usage.filings * D.usage.rate), usageChargeLbl: t('charge at a mock ' + sar(D.usage.rate) + ' per filing', 'الرسوم بسعر تجريبي ' + sar(D.usage.rate) + ' لكل تقرير'),
       usageNote: t('You pay for completed work, not for seats. Figures are mock.', 'تدفع مقابل العمل المنجز، لا مقابل عدد المستخدمين. الأرقام تجريبية.'), goPricing: () => this.go('pricing'), pricingLink: t('See pricing', 'عرض الأسعار'),
       retTitle: t('Supervisory returns calendar', 'تقويم التقارير الرقابية'),
       retSub: t('Return names, owners and dates are mock. No reporting instruction is loaded yet, so no return is linked to a source.', 'أسماء التقارير والمسؤولون والتواريخ تجريبية. لم تُحمَّل تعليمات التقارير بعد، لذلك لا يرتبط أي تقرير بمصدر.'),
       retHead: [t('REFERENCE', 'المرجع'), t('RETURN', 'التقرير'), t('FREQUENCY', 'الدورية'), t('DUE (GREGORIAN · HIJRI)', 'الاستحقاق (ميلادي · هجري)'), t('OWNER', 'المسؤول'), t('STATUS', 'الحالة')],
       returns: D.returnsCal.map(r => { const n = daysTo(r.due); return { ref: r.ref, name: r.name, freq: r.freq, due: r.due, dueH: hij(r.due), days: r.status === 'Submitted' ? t('Submitted', 'قُدّم') : daysLbl(n),
         daysStyle: { fontSize: '11px', fontWeight: 600, color: r.status === 'Submitted' ? '#06694A' : n <= 7 ? '#B42318' : n <= 30 ? '#B45309' : '#5A6A78' }, ownerName: U[r.owner].name, initials: U[r.owner].initials, status: r.status, statusStyle: retStyle(r.status) }; }),
-      conTitle: t('Consultations', 'الاستطلاعات العامة'),
-      conSub: t('Consultation drafts are tracked for change and never mapped as binding until the final text is issued.', 'تُتابَع مسودات الاستطلاع لرصد التغييرات، ولا تُعامل كالتزام حتى صدور النص النهائي.'),
+      conTitle: t('Consultations', 'مشاريع مطروحة لطلب المرئيات'),
+      conSub: t('Consultation drafts are tracked for change and never mapped as binding until the final text is issued.', 'تُتابَع المشاريع المطروحة لطلب المرئيات لرصد التغييرات، ولا تُعامل كالتزام حتى صدور النص النهائي.'),
       consult: S.updates.filter(u => u.closes).map(u => { const n = daysTo(u.closes); return { name: u.name, type: u.type, received: u.received, closes: u.closes, closesH: hij(u.closes), days: daysLbl(n), daysStyle: { fontSize: '12px', fontWeight: 600, color: n <= 7 ? '#B42318' : '#B45309' }, note: u.note, srcL: srcLink(u.srcKey), status: u.status, statusStyle: this.statusStyle(u.status) }; }),
       conClosesLbl: t('CLOSES', 'يُغلق'), conReceivedLbl: t('DETECTED', 'رُصد'),
-      conPlanned: t('Automatic feed of every insurance consultation on Istitlaa', 'تغذية آلية لكل استطلاعات التأمين في منصة استطلاع'), plannedLbl: 'Planned', plannedStyle: svcStyle('Planned'),
-      conPlannedNote: t('Not connected. Consultations are added by hand in this prototype.', 'غير متصل. تُضاف الاستطلاعات يدوياً في هذا النموذج.'),
+      conPlanned: t('Automatic feed of every insurance consultation on Istitlaa', 'تغذية آلية لكل مشاريع التأمين المطروحة في منصة استطلاع'), plannedLbl: 'Planned', plannedStyle: svcStyle('Planned'),
+      conPlannedNote: t('Not connected. Consultations are added by hand in this prototype.', 'غير متصل. تُضاف المشاريع يدويًا في هذا النموذج.'),
       pdTitle: t('Data protection (PDPL)', 'حماية البيانات الشخصية'),
       pdSub: t('Controller obligations under the Personal Data Protection Law, as their own category. Text is the official English translation published by SDAIA; owners, status and evidence are mock.', 'التزامات جهة التحكم بموجب نظام حماية البيانات الشخصية، كفئة مستقلة. النص هو الترجمة الإنجليزية الرسمية المنشورة من سدايا؛ والمسؤولون والحالة والأدلة تجريبية.'),
       pdSrc: srcLink('pdpl'),
@@ -2149,8 +2149,8 @@ class Component extends DCLogic {
       pdHead: [t('ID', 'المعرّف'), t('ARTICLE', 'المادة'), t('OBLIGATION', 'الالتزام'), t('OWNER', 'المسؤول'), t('EVIDENCE', 'الأدلة'), t('STATUS', 'الحالة')],
       frTitle: t('Fraud indicator checks', 'فحص مؤشرات الاحتيال'),
       frSub: ar ? `${D.claims.length} مطالبة تجريبية${S.upClaims.length ? ' + ' + S.upClaims.length + ' مرفوعة' : ''} · ${flaggedN} محالة للمراجعة · ${claimRows.length - flaggedN} دون مؤشرات · حد المراجعة ${sar(D.fraudThreshold)} (تجريبي)` : `${D.claims.length} mock claims${S.upClaims.length ? ' + ' + S.upClaims.length + ' uploaded' : ''} · ${flaggedN} flagged for review · ${claimRows.length - flaggedN} with no indicator · review threshold ${sar(D.fraudThreshold)} (mock)`,
-      frBanner: t('Rule checks from the regulator\'s published indicators. Flags for human review, not a fraud verdict.', 'فحوص قواعد مبنية على المؤشرات التي نشرتها الجهة الرقابية. الإحالات للمراجعة البشرية، وليست حكماً بوجود احتيال.'),
-      frBannerSub: t('Indicator text is verbatim from Table III: Typical Policyholder Fraud Indicators, Anti Fraud Regulation (SAMA, 2008), as published on ia.gov.sa. Issued by SAMA, now supervised by the Insurance Authority. The rule that tests each indicator is Hawkmatech\'s design. Claims, members and providers are invented.', 'نص المؤشرات منقول حرفياً من الجدول الثالث: المؤشرات النموذجية لاحتيال حملة الوثائق، لائحة مكافحة الاحتيال (ساما، 2008)، كما هي منشورة في ia.gov.sa، ونقلناه بالإنجليزية كما ورد. صادرة عن البنك المركزي السعودي (ساما)، والإشراف الآن لهيئة التأمين. القاعدة التي تختبر كل مؤشر من تصميم Hawkmatech. المطالبات والأعضاء ومقدمو الخدمة وهميون.'),
+      frBanner: t('Rule checks from the regulator\'s published indicators. Flags for human review, not a fraud verdict.', 'فحوص قواعد مبنية على المؤشرات التي نشرتها الجهة الرقابية. الإحالات للمراجعة البشرية، وليست حكمًا بوجود احتيال.'),
+      frBannerSub: t('Indicator text is verbatim from Table III: Typical Policyholder Fraud Indicators, Anti Fraud Regulation (SAMA, 2008), as published on ia.gov.sa. Issued by SAMA, now supervised by the Insurance Authority. The rule that tests each indicator is Hawkmatech\'s design. Claims, members and providers are invented.', 'نص المؤشرات منقول حرفيًا من الجدول الثالث: المؤشرات النموذجية لاحتيال حملة الوثائق، لائحة مكافحة الاحتيال (ساما، 2008)، كما هي منشورة في ia.gov.sa، ونقلناه بالإنجليزية كما ورد. صادرة عن البنك المركزي السعودي (ساما)، والإشراف الآن لهيئة التأمين. القاعدة التي تختبر كل مؤشر من تصميم Hawkmatech. المطالبات والأعضاء ومقدمو الخدمة افتراضيون.'),
       frSrc: srcLink('antifraud'), claims: claimRows,
       frHead: [t('CLAIM', 'المطالبة'), t('MEMBER', 'العضو'), t('TYPE', 'النوع'), t('PROVIDER', 'مقدم الخدمة'), t('AMOUNT', 'المبلغ'), t('CLAIM DATE', 'تاريخ المطالبة'), t('INDICATORS FIRED', 'المؤشرات المُطلقة'), t('RESULT', 'النتيجة')],
       ruleLbl: t('Test applied:', 'الاختبار المطبق:'), clearLabel: t('Reviewed, no action', 'روجعت، دون إجراء'), referLabel: t('Refer to fraud unit', 'إحالة لوحدة الاحتيال'),
@@ -2167,8 +2167,8 @@ class Component extends DCLogic {
       connTitle: t('CONNECTIONS', 'الربط مع الأنظمة'), connSub: t('No live integration exists in this prototype.', 'لا يوجد ربط فعلي في هذا النموذج.'),
       connections: [[t('Core insurance system', 'نظام التأمين الأساسي'), t('Policies, members and premiums', 'الوثائق والأعضاء والأقساط')], [t('Claims system', 'نظام المطالبات'), t('Claims feed for the fraud indicator checks', 'تغذية المطالبات لفحص مؤشرات الاحتيال')], [t('Document store', 'مستودع المستندات'), t('Evidence files kept by the company', 'ملفات الأدلة المحفوظة لدى الشركة')]]
         .map(([name, desc]) => ({ name, desc, status: t('Planned, not connected', 'مخطط، غير متصل'), style: this.chip('#FFFFFF', '#5A6A78', { border: '1px dashed #8FA2B0' }) })),
-      setSub: licensed ? t('These fields drive which rules Hawkmatech maps to this fictional licensed insurer. Changing them re-runs the mapping and proposes changes for sign-off.', 'تحدد هذه الحقول القواعد التي تربطها حوكمة بهذه الشركة المرخّصة الوهمية. تغييرها يعيد الربط ويقترح تغييرات للاعتماد.') : I18.k165,
-      setv: licensed ? { name: t('Rawabi Health Cooperative Insurance (fictional)', 'روابي للتأمين الصحي التعاوني (وهمية)'), status: t('Licensed insurer (fictional, mock data)', 'شركة تأمين مرخّصة (وهمية، بيانات تجريبية)'), type: t('Health cooperative insurance', 'تأمين صحي تعاوني') } : { name: I18.k167, status: I18.k170, type: I18.k172 },
+      setSub: licensed ? t('These fields drive which rules Hawkmatech maps to this fictional licensed insurer. Changing them re-runs the mapping and proposes changes for sign-off.', 'تحدد هذه الحقول القواعد التي تربطها حوكمتك بهذه الشركة المرخّصة الافتراضية. تغييرها يعيد الربط ويقترح تغييرات للاعتماد.') : I18.k165,
+      setv: licensed ? { name: t('Rawabi Health Cooperative Insurance (fictional)', 'روابي للتأمين الصحي التعاوني (افتراضية)'), status: t('Licensed insurer (fictional, mock data)', 'شركة تأمين مرخّصة (افتراضية، بيانات تجريبية)'), type: t('Health cooperative insurance', 'تأمين صحي تعاوني') } : { name: I18.k167, status: I18.k170, type: I18.k172 },
     };
     // ===== Guided demo panel =====
     const TR = D.tour; const ti = S.tour; const tst = ti == null ? null : TR[ti];
@@ -2200,7 +2200,7 @@ class Component extends DCLogic {
     const setCo = (patch) => this.setState(s => ({ co: Object.assign({}, s.co, { [obMode]: Object.assign({}, s.co[obMode], patch) }) }));
     const obSlots = D.onboard[obMode].map(sl => { const T = D.uploadTypes.find(x => x.id === sl.type); const u = S.uploads.find(x => x.slot === sl.id);
       const st = !u ? 'empty' : u.ok === true ? 'pass' : u.ok === 'partial' ? 'partial' : u.ok === false ? 'fail' : 'listed';
-      const lbl = { empty: t('Not uploaded', 'لم يُرفع'), pass: t('Passed', 'اجتاز'), partial: t('Partly accepted', 'مقبول جزئياً'), fail: t('Rejected', 'مرفوض'), listed: t('Received, content not checked', 'استُلم، المحتوى غير مفحوص') }[st];
+      const lbl = { empty: t('Not uploaded', 'لم يُرفع'), pass: t('Passed', 'اجتاز'), partial: t('Partly accepted', 'مقبول جزئيًا'), fail: t('Rejected', 'مرفوض'), listed: t('Received, content not checked', 'استُلم، المحتوى غير مفحوص') }[st];
       const sty = { empty: this.chip('#FFFFFF', '#5A6A78', { border: '1px dashed #8FA2B0' }), pass: this.chip('#E6F4EE', '#06694A'), partial: this.chip('#FCF1E3', '#B45309'), fail: this.chip('#FBEAE8', '#B42318'), listed: this.chip('#EEF1F4', '#12293C') }[st];
       const done = st === 'pass' || st === 'partial' || st === 'listed';
       return { id: sl.id, title: ar ? sl.ar : sl.en, why: ar ? sl.whyAr : sl.why, link: sl.link || '', hasLink: !!sl.link, req: sl.req, reqLbl: sl.req ? t('Required', 'مطلوب') : t('Optional', 'اختياري'),
@@ -2239,7 +2239,7 @@ class Component extends DCLogic {
       local: t('Files stay in this browser tab only; nothing is sent anywhere.', 'تبقى الملفات في هذه النافذة فقط ولا تُرسل إلى أي جهة.'),
       back: () => this.setState({ obStep: 1 }), backLbl: t('Back', 'رجوع'),
       enter: () => { this.log('Opened the register from the data checklist (' + obReqDone + ' of ' + obReq.length + ' required items provided)', 'Session', 'System', 'insurer'); this.go(this.profile('insurer').home); },
-      enterLbl: t('Continue to the register', 'متابعة إلى السجل'), skipNote: t('You can continue now and upload the rest later, here or in the Evidence Vault.', 'يمكنك المتابعة الآن ورفع الباقي لاحقاً، هنا أو في خزنة الأدلة.'),
+      enterLbl: t('Continue to the register', 'متابعة إلى السجل'), skipNote: t('You can continue now and upload the rest later, here or in the Evidence Vault.', 'يمكنك المتابعة الآن ورفع الباقي لاحقًا، هنا أو في خزنة الأدلة.'),
       hdTitle: t('HOW YOUR DATA IS HANDLED', 'كيف تُعامل بياناتك'),
       handling: D.onboard.handling.map(g => ({ title: ar ? g.ar : g.en, items: g.items.map(x => ar ? x[1] : x[0]), style: this.chip(g.k === 'live' ? '#E6F4EE' : g.k === 'design' ? '#EEF1F4' : '#FCF1E3', g.k === 'live' ? '#06694A' : g.k === 'design' ? '#12293C' : '#B45309') })),
       chTitle: t('WAYS TO PROVIDE DATA', 'طرق تقديم البيانات'),
@@ -2267,23 +2267,23 @@ class Component extends DCLogic {
       rows: D.aml.map(o => { const open = !!S.amOpen[o.id]; return { id: o.id, art: o.art, title: o.title, excerpt: o.excerpt, area: amAreaLbl(o.area), ownerName: U[o.owner].name, initials: U[o.owner].initials, status: o.status, statusStyle: this.statusStyle(o.status),
         evLabel: o.evidence ? (ar ? o.evidence + ' دليل' : o.evidence + (o.evidence > 1 ? ' items' : ' item')) : t('No evidence', 'لا يوجد دليل'), evStyle: { fontSize: '12px', color: o.evidence ? '#0B1B2E' : '#B42318', fontWeight: o.evidence ? 400 : 600 },
         open, toggle: () => this.setState(s => ({ amOpen: Object.assign({}, s.amOpen, { [o.id]: !open }) })), toggleLabel: open ? t('Hide text', 'إخفاء النص') : t('Show text', 'عرض النص'), srcL: srcLink(o.src) }; }),
-      monTitle: t('MONITORS FOR THE AREAS THE AUTHORITY FINES MOST', 'مؤشرات رصد للمجالات الأكثر تعرضاً للغرامات'),
-      monNote: t('Company signals are mock. Each test is Hawkmatech\'s design, tied to the article shown.', 'مؤشرات الشركة تجريبية. كل اختبار من تصميم حوكمة، ومرتبط بالمادة المذكورة.'),
+      monTitle: t('MONITORS FOR THE AREAS THE AUTHORITY FINES MOST', 'مؤشرات رصد للمجالات الأكثر تعرضًا للغرامات'),
+      monNote: t('Company signals are mock. Each test is Hawkmatech\'s design, tied to the article shown.', 'مؤشرات الشركة تجريبية. كل اختبار من تصميم حوكمتك، ومرتبط بالمادة المذكورة.'),
       mons: D.amlMonitors.map(m => ({ area: amAreaLbl(m.area), status: t(m.status, ({ OK: 'سليم', 'At risk': 'معرّض للمخالفة', Breach: 'مخالفة' })[m.status]), style: amMonStyle(m.status), signal: ar ? m.signalAr : m.signal, test: ar ? m.testAr : m.test, ob: m.ob,
         fined: amPen.filter(x => x.areas.includes(m.area)).length, finedLbl: t('notices name this area', 'إعلانات تذكر هذا المجال') })),
       mockLabel: t('MOCK DATA', 'بيانات تجريبية'), mockChip: this.chip('#FCF1E3', '#B45309', { border: '1px dashed #B45309' }),
       custTitle: t('POLICYHOLDER AND PAYEE SCREENING', 'فحص حملة الوثائق والمستفيدين'),
-      custNote: t('Upload a policyholder and payee list (CSV) in the Evidence Vault. The watchlist and the high-risk country list used here are mock: XA, XB and XC are ISO user-assigned codes, not real countries. A hit is a prompt for review, not a finding.', 'ارفع قائمة حملة الوثائق والمستفيدين (CSV) في خزنة الأدلة. قائمة الرصد وقائمة الدول عالية المخاطر هنا تجريبيتان: الرموز XA وXB وXC رموز مخصصة للمستخدم في معيار ISO وليست دولاً حقيقية. التطابق دعوة للمراجعة وليس نتيجة نهائية.'),
+      custNote: t('Upload a policyholder and payee list (CSV) in the Evidence Vault. The watchlist and the high-risk country list used here are mock: XA, XB and XC are ISO user-assigned codes, not real countries. A hit is a prompt for review, not a finding.', 'ارفع قائمة حملة الوثائق والمستفيدين (CSV) في خزنة الأدلة. قائمة الرصد وقائمة الدول عالية المخاطر هنا تجريبيتان: الرموز XA وXB وXC رموز مخصصة للمستخدم في معيار ISO وليست دولًا حقيقية. التطابق دعوة للمراجعة وليس نتيجة نهائية.'),
       goVault: () => { this.setState({ upType: 'customers' }); this.go('vault'); }, goVaultLbl: t('Upload a list', 'رفع قائمة'),
       custNone: S.upCust.length === 0, custHas: S.upCust.length > 0, custNoneLbl: t('No list uploaded in this session yet.', 'لم تُرفع أي قائمة في هذه الجلسة بعد.'),
       custHead: [t('CUSTOMER', 'العميل'), t('NAME', 'الاسم'), t('TYPE', 'النوع'), t('COUNTRY', 'البلد'), t('RESULT', 'النتيجة')],
       cust: S.upCust.map(c => ({ id: c.id, name: c.name, type: c.type === 'Entity' ? t('Entity', 'منشأة') : t('Individual', 'فرد'), country: c.country || '-',
         results: c.hits.length ? c.hits.map(h => ({ label: custHit[h][0], style: this.chip(custHit[h][2], custHit[h][1]) })) : [{ label: t('Clear', 'سليم'), style: this.chip('#E6F4EE', '#06694A') }] })),
       penTitle: t('AML/CTF PENALTY NOTICES PUBLISHED BY THE INSURANCE AUTHORITY', 'إعلانات غرامات مكافحة غسل الأموال الصادرة عن هيئة التأمين'),
-      penSub: ar ? `${amPen.length} إعلاناً من أكتوبر 2025 إلى أغسطس 2026 · إجمالي الغرامات ${sar(amTotal)} · المصدر: ia.gov.sa` : `${amPen.length} notices, October 2025 to August 2026 · ${sar(amTotal)} in total · Source: ia.gov.sa`,
+      penSub: ar ? `${amPen.length} إعلانًا من أكتوبر 2025 إلى أغسطس 2026 · إجمالي الغرامات ${sar(amTotal)} · المصدر: ia.gov.sa` : `${amPen.length} notices, October 2025 to August 2026 · ${sar(amTotal)} in total · Source: ia.gov.sa`,
       areaTitle: t('AREAS NAMED IN THE NOTICES', 'المجالات المذكورة في الإعلانات'),
       areas: amAreaCount.map(x => ({ label: x.label, n: x.n, bar: { width: Math.round(100 * x.n / amMax) + '%', height: '8px', background: '#B8862B', display: 'block' } })),
-      areaNote: t('Counted from the notice text. The October 2025 notice names no area.', 'محسوبة من نص الإعلانات. إعلان أكتوبر 2025 لا يذكر مجالاً.'),
+      areaNote: t('Counted from the notice text. The October 2025 notice names no area.', 'محسوبة من نص الإعلانات. إعلان أكتوبر 2025 لا يذكر مجالًا.'),
       penHead: [t('PUBLISHED', 'تاريخ النشر'), t('DECISION', 'تاريخ القرار'), t('FIRM', 'الجهة'), t('AMOUNT', 'المبلغ'), t('AREAS NAMED', 'المجالات المذكورة'), t('LEGAL BASIS', 'السند النظامي'), t('NOTICE', 'الإعلان')],
       pens: amPen.map(x => ({ published: x.published, decided: x.decided, firm: amFirm(x.firm), amount: sar(x.amount), url: x.url, link: t('ia.gov.sa news ' + x.n, 'أخبار الهيئة ' + x.n),
         areas: x.areas.length ? x.areas.map(amAreaLbl).join(' · ') : t('Not specified in the notice', 'غير محدد في الإعلان'), extra: x.extra ? (ar ? x.extra.ar : x.extra.en) : '', hasExtra: !!x.extra,
@@ -2293,16 +2293,16 @@ class Component extends DCLogic {
     };
     const WL = S.waitlist;
     const gx = {
-      demoLabel: t('Book a demo', 'احجز عرضاً توضيحياً'), wlTitle: t('PILOT WAITLIST', 'قائمة انتظار التجربة'), wlHint: t('Work email', 'البريد الإلكتروني للعمل'), wlBtn: t('Join', 'انضم'),
+      demoLabel: t('Book a demo', 'احجز عرضًا توضيحيًا'), wlTitle: t('PILOT WAITLIST', 'قائمة انتظار التجربة'), wlHint: t('Work email', 'البريد الإلكتروني للعمل'), wlBtn: t('Join', 'انضم'),
       wlEmail: WL.email, wlSet: (e) => this.setState({ waitlist: { email: e.target.value, done: false } }), wlOpen: !WL.done, wlDone: WL.done,
       wlSubmit: () => { if (!/.+@.+\..+/.test(this.state.waitlist.email)) { this.setState({ waitlist: { email: this.state.waitlist.email, done: false, err: true } }); return; } this.setState({ waitlist: { email: '', done: true } }); },
-      wlErr: !!WL.err, wlErrLbl: t('Enter a valid email address.', 'أدخل بريداً إلكترونياً صحيحاً.'),
-      wlThanks: t('Thanks, we will contact you.', 'شكراً، سنتواصل معك.'), wlNote: t('Nothing is sent or stored in this prototype.', 'لا يُرسل أي شيء ولا يُحفظ في هذا النموذج.'),
+      wlErr: !!WL.err, wlErrLbl: t('Enter a valid email address.', 'أدخل بريدًا إلكترونيًا صحيحًا.'),
+      wlThanks: t('Thanks, we will contact you.', 'شكرًا، سنتواصل معك.'), wlNote: t('Nothing is sent or stored in this prototype.', 'لا يُرسل أي شيء ولا يُحفظ في هذا النموذج.'),
       prTitle: t('Pricing', 'الأسعار'),
       prLine: t('You pay for completed work, not for seats.', 'تدفع مقابل العمل المنجز، لا مقابل عدد المستخدمين.'),
       prSub: t('Priced per output.', 'التسعير لكل مُخرج.'),
       prices: D.pricing.map(p => ({ item: ar ? p.itemAr : p.item, price: ar ? p.priceAr : p.price, unit: ar ? p.unitAr : p.unit })),
-      usageWho: licensed ? t('Rawabi Health (fictional) · mock usage', 'روابي للتأمين الصحي (وهمية) · استخدام تجريبي') : t('Nuqta Insurtech (fictional) · mock usage', 'نقطة للتقنية التأمينية (وهمية) · استخدام تجريبي'),
+      usageWho: licensed ? t('Rawabi Health (fictional) · mock usage', 'روابي للتأمين الصحي (افتراضية) · استخدام تجريبي') : t('Nuqta Insurtech (fictional) · mock usage', 'نقطة للتقنية التأمينية (افتراضية) · استخدام تجريبي'),
       prFoot: t('Opens Calendly in a new tab.', 'يفتح Calendly في نافذة جديدة.'),
     };
     // regulations library: the IA Regulations page, tab by tab
@@ -2319,7 +2319,7 @@ class Component extends DCLogic {
         style: { display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 14px', fontSize: '13px', fontWeight: 600, border: '1px solid ' + (on ? '#0B1B2E' : '#E2E6E9'), background: on ? '#0B1B2E' : '#FFFFFF', color: on ? '#FFFFFF' : '#0B1B2E', textAlign: 'start' },
         nStyle: { fontSize: '11px', fontWeight: 600, padding: '1px 7px', background: on ? 'rgba(255,255,255,0.16)' : '#F1F3F5', color: on ? '#FFFFFF' : '#5A6A78' } }; }),
       q: S.libQ, setQ: (e) => this.setState({ libQ: e.target.value }), qHint: t('Search this tab', 'ابحث في هذا التبويب'),
-      head: [t('DOCUMENT', 'الوثيقة'), t('PUBLISHED', 'تاريخ النشر'), t('IN HAWKMATECH', 'في حوكمة')],
+      head: [t('DOCUMENT', 'الوثيقة'), t('PUBLISHED', 'تاريخ النشر'), t('IN HAWKMATECH', 'في حوكمتك')],
       rows: lbDocs.map(d => { const dt = lbDate(d[3]); const m = d[4]; const can = !!m && navKeys.some(([k]) => k === m); const lbl = m ? (ar && D.tr[lbScreens[m]] || lbScreens[m]) : '';
         return { main: ar && d[1] ? d[1] : d[0], alt: ar ? (d[1] ? d[0] : '') : d[1], hasAlt: ar ? !!d[1] : !!d[1], href: d[2], g: dt.g, h: dt.h,
           mapped: !!m, unmapped: !m, mapLbl: lbl, canGo: can, noGo: !!m && !can, go: () => this.go(m),
@@ -2328,7 +2328,7 @@ class Component extends DCLogic {
       empty: lbDocs.length === 0, emptyLbl: t('No document in this tab matches the search.', 'لا توجد وثيقة في هذا التبويب تطابق البحث.'),
       partial: lbTab.docs.length < lbTab.total,
       partialLbl: t('Showing the latest ' + lbTab.docs.length + ' of ' + lbTab.total + ' documents in this tab. The rest are on the Authority\'s site.', 'تُعرض أحدث ' + lbTab.docs.length + ' وثيقة من أصل ' + lbTab.total + ' في هذا التبويب. البقية في موقع الهيئة.'),
-      note: t('Arabic titles were matched to the English list by Hawkmatech and some circulars have no Arabic title here. Links open the English document. "Loaded" means Hawkmatech already turns that document into obligations or checks.', 'طابقت حوكمة العناوين العربية مع القائمة الإنجليزية، وبعض التعاميم ليس لها عنوان عربي هنا. الروابط تفتح الوثيقة الإنجليزية. «محمَّلة» تعني أن حوكمة تحوّل هذه الوثيقة بالفعل إلى التزامات أو فحوص.'),
+      note: t('Arabic titles were matched to the English list by Hawkmatech and some circulars have no Arabic title here. Links open the English document. "Loaded" means Hawkmatech already turns that document into obligations or checks.', 'طابقت حوكمتك العناوين العربية مع القائمة الإنجليزية، وبعض التعاميم ليس لها عنوان عربي هنا. الروابط تفتح الوثيقة الإنجليزية. «محمَّلة» تعني أن حوكمتك تحوّل هذه الوثيقة بالفعل إلى التزامات أو فحوص.'),
     };
     // central customer repository (demo): one profile per customer, seen through the signed-in firm
     const RP = D.repo; const rpMe = RP.viewer[role] || 'rawabi'; const rpRe = role === 'reinsurer'; const rpQ = (S.repoQ || '').trim().toLowerCase();
@@ -2340,9 +2340,9 @@ class Component extends DCLogic {
     const rpMine = rpPool.filter(c => c.lines[rpMe]);
     const rp = {
       title: t('Central customer repository', 'السجل الموحد للعملاء'), demoChip: this.chip('#0B1B2E', '#FFFFFF'), demoLbl: t('DEMO MODE', 'عرض تجريبي'),
-      sub: t('One profile for each customer, individual or institutional, that every insurer and reinsurer reuses instead of collecting it again. You are signed in as ' + rpFirm(rpMe) + '.', 'ملف واحد لكل عميل، فرداً كان أو منشأة، تعيد كل شركة تأمين وإعادة تأمين استخدامه بدلاً من جمعه من جديد. أنت داخل بصفة ' + rpFirm(rpMe) + '.'),
-      warnTitle: t('This is a demonstration, not a live registry', 'هذا عرض توضيحي وليس سجلاً فعلياً'),
-      warn: t('A shared repository only works if the regulator mandates it or runs it. Hawkmatech has no such mandate, cannot enforce it, and this screen is not connected to any insurer. Every customer, firm and record below is mock. The can and cannot list is illustrative: the real rules would be set by the Insurance Authority.', 'لا ينجح السجل المشترك إلا إذا ألزمت به الجهة الرقابية أو شغّلته. ليس لدى حوكمة هذا التفويض ولا تستطيع فرضه، وهذه الشاشة غير متصلة بأي شركة تأمين. كل عميل وشركة وسجل أدناه تجريبي. قائمة المسموح والممنوع توضيحية، والقواعد الفعلية تضعها هيئة التأمين.'),
+      sub: t('One profile for each customer, individual or institutional, that every insurer and reinsurer reuses instead of collecting it again. You are signed in as ' + rpFirm(rpMe) + '.', 'ملف واحد لكل عميل، فردًا كان أو منشأة، تعيد كل شركة تأمين وإعادة تأمين استخدامه بدلًا من جمعه من جديد. أنت داخل بصفة ' + rpFirm(rpMe) + '.'),
+      warnTitle: t('This is a demonstration, not a live registry', 'هذا عرض توضيحي وليس سجلًا فعليًا'),
+      warn: t('A shared repository only works if the regulator mandates it or runs it. Hawkmatech has no such mandate, cannot enforce it, and this screen is not connected to any insurer. Every customer, firm and record below is mock. The can and cannot list is illustrative: the real rules would be set by the Insurance Authority.', 'لا ينجح السجل المشترك إلا إذا ألزمت به الجهة الرقابية أو شغّلته. ليس لدى حوكمتك هذا التفويض ولا تستطيع فرضه، وهذه الشاشة غير متصلة بأي شركة تأمين. كل عميل وشركة وسجل أدناه تجريبي. قائمة المسموح والممنوع توضيحية، والقواعد الفعلية تضعها هيئة التأمين.'),
       tiles: [[t('PROFILES YOU CAN OPEN', 'ملفات يحق لك فتحها'), String(rpMine.length), t('customers you ' + (rpRe ? 'reinsure' : 'insure'), rpRe ? 'عملاء تعيد تأمينهم' : 'عملاء تؤمّنهم')],
         [t('IN THE REPOSITORY', 'في السجل'), String(rpPool.length), rpRe ? t('institutions only for a reinsurer', 'المنشآت فقط لشركة إعادة التأمين') : t('individuals and institutions', 'أفراد ومنشآت')],
         [t('SHARED WITH OTHER FIRMS', 'مشتركة مع شركات أخرى'), String(rpMine.filter(c => Object.keys(c.lines).length > 1).length), t('of your customers', 'من عملائك')],
@@ -2352,7 +2352,7 @@ class Component extends DCLogic {
       hiddenNote: rpRe ? t(RP.customers.filter(c => c.kind === 'ind').length + ' individual profiles are in the repository and are not shown to a reinsurer (illustrative rule).', 'في السجل ' + RP.customers.filter(c => c.kind === 'ind').length + ' ملفات لأفراد لا تُعرض لشركة إعادة التأمين (قاعدة توضيحية).') : '', hasHidden: rpRe,
       rows: rpList.map(c => { const mine = !!c.lines[rpMe]; const open = mine && !!S.repoOpen[c.id]; const others = Object.keys(c.lines).filter(k => k !== rpMe).length; const req = !!S.repoReq[c.id];
         const idv = lbDate(c.idv); const kyc = lbDate(c.kyc); const stale = rpAge(c.kyc) > RP.kycMonths; const nm = ar ? c.nameAr : c.name;
-        const flags = []; if (mine && stale) flags.push({ label: t('KYC older than ' + RP.kycMonths + ' months', 'مضى على «اعرف عميلك» أكثر من ' + RP.kycMonths + ' شهراً'), style: rpChipWarn });
+        const flags = []; if (mine && stale) flags.push({ label: t('KYC older than ' + RP.kycMonths + ' months', 'مضى على «اعرف عميلك» أكثر من ' + RP.kycMonths + ' شهرًا'), style: rpChipWarn });
         if (mine && c.bo === false) flags.push({ label: t('Beneficial owner not on record', 'المستفيد الحقيقي غير مسجَّل'), style: rpChipBad });
         if (mine && c.mismatch) flags.push({ label: t('Contact details differ between firms', 'بيانات الاتصال تختلف بين الشركات'), style: rpChipWarn });
         return { id: c.id, name: mine ? nm : t('Profile exists. Name hidden.', 'الملف موجود. الاسم محجوب.'), kind: c.kind === 'ind' ? t('Individual', 'فرد') : t('Institution', 'منشأة'), kindStyle: rpChipOff,
@@ -2372,9 +2372,9 @@ class Component extends DCLogic {
       head: [t('REPOSITORY ID', 'معرّف السجل'), t('CUSTOMER', 'العميل'), t('TYPE', 'النوع'), t('ACCESS', 'الصلاحية'), ''],
       empty: rpList.length === 0, emptyLbl: t('No profile matches.', 'لا يوجد ملف مطابق.'),
       rulesTitle: t('WHAT YOU CAN AND CANNOT DO', 'ما يحق لك وما لا يحق'), rulesChip: rpChipWarn, rulesChipLbl: t('Illustrative, not Authority rules', 'توضيحية، وليست قواعد الهيئة'),
-      rulesSub: t('Written by Hawkmatech for the demo, as ' + (rpRe ? 'a reinsurer' : 'an insurer') + ' would see them. If the Insurance Authority issues rules for a shared repository, this list would be replaced by them. The Personal Data Protection Law applies to any real use.', 'كتبتها حوكمة لأغراض العرض، كما تراها ' + (rpRe ? 'شركة إعادة تأمين' : 'شركة تأمين') + '. إذا أصدرت هيئة التأمين قواعد لسجل مشترك فستحل محل هذه القائمة. ويسري نظام حماية البيانات الشخصية على أي استخدام فعلي.'),
+      rulesSub: t('Written by Hawkmatech for the demo, as ' + (rpRe ? 'a reinsurer' : 'an insurer') + ' would see them. If the Insurance Authority issues rules for a shared repository, this list would be replaced by them. The Personal Data Protection Law applies to any real use.', 'كتبتها حوكمتك لأغراض العرض، كما تراها ' + (rpRe ? 'شركة إعادة تأمين' : 'شركة تأمين') + '. إذا أصدرت هيئة التأمين قواعد لسجل مشترك فستحل محل هذه القائمة. ويسري نظام حماية البيانات الشخصية على أي استخدام فعلي.'),
       rules: RP.rules.filter(r => r.who === 'both' || r.who === role || (r.who === 'insurer' && !rpRe)).map(r => ({ text: ar ? r.ar : r.en, mark: r.ok ? t('Can', 'مسموح') : t('Cannot', 'ممنوع'), style: Object.assign({}, r.ok ? rpChipOk : rpChipBad, { minWidth: '62px', justifyContent: 'center' }) })),
-      refsTitle: t('WHERE THE IDEA COMES FROM', 'من أين جاءت الفكرة'), refsSub: t('Shared registries that already exist elsewhere. Hawkmatech is not affiliated with any of them; the descriptions are short summaries.', 'سجلات مشتركة قائمة في أماكن أخرى. لا علاقة لحوكمة بأي منها، والأوصاف ملخصات موجزة.'),
+      refsTitle: t('WHERE THE IDEA COMES FROM', 'من أين جاءت الفكرة'), refsSub: t('Shared registries that already exist elsewhere. Hawkmatech is not affiliated with any of them; the descriptions are short summaries.', 'سجلات مشتركة قائمة في أماكن أخرى. لا علاقة لحوكمتك بأي منها، والأوصاف ملخصات موجزة.'),
       refs: RP.refs.map(r => ({ name: ar ? r.nameAr : r.name, text: ar ? r.ar : r.en, take: ar ? r.takeAr : r.take })), takeLbl: t('What we take:', 'ما نأخذه:'),
     };
     const OUT = {
@@ -2391,7 +2391,7 @@ class Component extends DCLogic {
       searchHint: role === 'insurer' ? 'Search obligations, rules, evidence' : role === 'reinsurer' ? 'Search counterparties' : 'Search licensed entities',
       nav, notif: S.notif, hasNotif: S.notif > 0, goUpdates: () => this.go('updates'), goRegister: () => this.go('register'),
       stats: ST, srcPct: (() => { const pend = S.updates.some(u => u.id === 'U1' && u.status !== 'Reviewed') ? D.extractedNew.length : 0; const t = ST.rules + ST.impl + pend || 1; return { rules: Math.round(ST.rules / t * 100), impl: Math.round(ST.impl / t * 100) }; })(), srcPending: S.updates.some(u => u.id === 'U1' && u.status !== 'Reviewed') ? D.extractedNew.length : 0, heat, upcoming, startExtract: () => this.startExtract(),
-      summary: ar ? `${ST.total} التزاماً · ${gapsN} فجوة · ${pendingN} بانتظار الاعتماد` : `${ST.total} obligations · ${gapsN} gaps · ${pendingN} pending sign-off`, rows, rowCount: rows.length, noRows: rows.length === 0, filters: f, owners: ownersList, categories, filtersActive,
+      summary: ar ? `${ST.total} التزامًا · ${gapsN} فجوة · ${pendingN} بانتظار الاعتماد` : `${ST.total} obligations · ${gapsN} gaps · ${pendingN} pending sign-off`, rows, rowCount: rows.length, noRows: rows.length === 0, filters: f, owners: ownersList, categories, filtersActive,
       setQ: setF('q'), setReg: setF('reg'), setStage: setF('stage'), setStatus: setF('status'), setRisk: setF('risk'), setOwnerF: setF('owner'), setCategory: setF('category'), clearFilters: () => this.setState({ filters: this.initial().filters }),
       startExport: () => this.startExport(), exportOpen: !!S.exportState, exportGenerating: S.exportState === 'generating', exportReady: S.exportState === 'ready', exportStatus: S.exportStatus, closeExport: () => this.setState({ exportState: null }),
       downloadExport: () => { const name = this.packFileName(); const ok = this.saveFile(name, this.buildPack(), 'text/html;charset=utf-8'); this.setState(s => ({ exportState: null, audit: ok ? [this.entry('Exported inspection pack (HTML file) · ' + ST.total + ' obligations', 'Register'), ...s.audit] : s.audit })); this.toast(ok ? t('Inspection pack saved as ' + name + '. Unsigned demo file.', 'حُفظت حزمة التفتيش باسم ' + name + '. ملف عرض غير موقّع.') : t('The browser blocked the download.', 'منع المتصفح التنزيل.')); },
@@ -2401,8 +2401,8 @@ class Component extends DCLogic {
       readinessNote: mode === 'application' ? 'Estimated 8 weeks to a complete application at current pace. The business plan cannot be board-approved until the regulator\'s non-objection is in hand.' : 'Ongoing obligations begin on licensing. The monthly risk report, record retention and the technology risk profile are the largest open items.',
       gapsTitle: mode === 'application' ? 'TOP 5 GAPS BLOCKING SUBMISSION' : 'TOP 5 OPEN ONGOING OBLIGATIONS', topGaps, groups, modeApplication: () => this.setState({ readinessMode: 'application' }), modeOngoing: () => this.setState({ readinessMode: 'ongoing' }), appTabStyle: segStyle(mode === 'application'), ongoingTabStyle: segStyle(mode === 'ongoing'),
       showUpdatesList: !X || X.phase === 'running', showResults: !!X && X.phase === 'results', extractRunning: !!X && X.phase === 'running', ex, closeResults: () => this.setState({ extract: null }), updates,
-      vaultSummary: licensed ? t(upMine.length + ' files uploaded in this session · ' + upTypes.length + ' upload types', 'ملفات مرفوعة في هذه الجلسة: ' + upMine.length + ' · أنواع الرفع: ' + upTypes.length) : ar ? `${D.documents.length} مستنداً · ${D.documents.filter(x => x.status !== 'Current').length} قاربت الانتهاء أو انتهت · ${docs.filter(x => x.linkLabel === 'Unlinked').length} غير مرتبطة` : `${D.documents.length} documents · ${D.documents.filter(x => x.status !== 'Current').length} expiring or expired · ${docs.filter(x => x.linkLabel === 'Unlinked').length} unlinked`, docs, vaultDocOpen: !!vdoc, vd, closeVaultDoc: () => this.setState({ vaultDocId: null }), toastUpload: () => this.toast('Upload is simulated in this prototype.'),
-      auditRows, auditFilters, toastAudit: () => { const q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; const rows = (role === 'insurer' ? S.audit : S.roleAudit[role]) || []; const csv = '\ufeff' + [['when', 'who', 'action', 'ref', 'source'].join(',')].concat(rows.map(a => [a.when, a.who, a.what, a.ob, a.source].map(q).join(','))).concat(['', q('Synthetic demonstration data. Not digitally signed.')]).join('\r\n'); const name = 'audit-log-' + new Date().toISOString().slice(0, 10) + '.csv'; const ok = this.saveFile(name, csv, 'text/csv;charset=utf-8'); if (ok) this.log('Exported audit log (CSV, ' + rows.length + ' entries)', role === 'insurer' ? 'Register' : 'Audit'); this.toast(ok ? t('Audit log saved as ' + name + ' (' + rows.length + ' entries, unsigned).', 'حُفظ سجل التدقيق باسم ' + name + ' (' + rows.length + ' قيداً، غير موقّع).') : t('The browser blocked the download.', 'منع المتصفح التنزيل.')); },
+      vaultSummary: licensed ? t(upMine.length + ' files uploaded in this session · ' + upTypes.length + ' upload types', 'ملفات مرفوعة في هذه الجلسة: ' + upMine.length + ' · أنواع الرفع: ' + upTypes.length) : ar ? `${D.documents.length} مستندًا · ${D.documents.filter(x => x.status !== 'Current').length} قاربت الانتهاء أو انتهت · ${docs.filter(x => x.linkLabel === 'Unlinked').length} غير مرتبطة` : `${D.documents.length} documents · ${D.documents.filter(x => x.status !== 'Current').length} expiring or expired · ${docs.filter(x => x.linkLabel === 'Unlinked').length} unlinked`, docs, vaultDocOpen: !!vdoc, vd, closeVaultDoc: () => this.setState({ vaultDocId: null }), toastUpload: () => this.toast('Upload is simulated in this prototype.'),
+      auditRows, auditFilters, toastAudit: () => { const q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; const rows = (role === 'insurer' ? S.audit : S.roleAudit[role]) || []; const csv = '\ufeff' + [['when', 'who', 'action', 'ref', 'source'].join(',')].concat(rows.map(a => [a.when, a.who, a.what, a.ob, a.source].map(q).join(','))).concat(['', q('Synthetic demonstration data. Not digitally signed.')]).join('\r\n'); const name = 'audit-log-' + new Date().toISOString().slice(0, 10) + '.csv'; const ok = this.saveFile(name, csv, 'text/csv;charset=utf-8'); if (ok) this.log('Exported audit log (CSV, ' + rows.length + ' entries)', role === 'insurer' ? 'Register' : 'Audit'); this.toast(ok ? t('Audit log saved as ' + name + ' (' + rows.length + ' entries, unsigned).', 'حُفظ سجل التدقيق باسم ' + name + ' (' + rows.length + ' قيدًا، غير موقّع).') : t('The browser blocked the download.', 'منع المتصفح التنزيل.')); },
       activities, toastIA: () => this.toast('Further Insurance Authority rules and circulars are mapped as they are added. Consultation drafts are tracked, never treated as binding.'),
       toast: S.toast, hasToast: !!S.toast,
     };
