@@ -65,23 +65,25 @@
         </div>
       </div>
       <div style="display:flex; align-items:center; justify-content:center; background:#FFFFFF">
-        <div style="width:380px; display:flex; flex-direction:column; gap:26px">
+        <div style="width:460px; display:flex; flex-direction:column; gap:22px">
           <div style="display:flex; flex-direction:column; gap:6px">
             <span style="font-family:'Outfit',sans-serif; font-size:28px; font-weight:500; letter-spacing:-0.02em">Sign in</span>
-            <span style="font-size:13px; color:#5A6A78">Nuqta Insurtech compliance workspace</span>
+            <span style="font-size:13px; color:#5A6A78">Choose a profile. Demo credentials are filled in; one click signs you in.</span>
           </div>
-          <div style="display:flex; flex-direction:column; gap:16px">
-            <label style="display:flex; flex-direction:column; gap:6px">
-              <span style="font-size:11px; font-weight:600; letter-spacing:0.12em; color:#5A6A78">EMAIL</span>
-              <input type="email" defaultValue="rand@nuqtainsurtech.sa" style="font-size:14px; padding:11px 14px; border:1px solid #D6DCE1; background:#FFFFFF; color:#0B1B2E; outline-color:#B8862B">
-            </label>
-            <label style="display:flex; flex-direction:column; gap:6px">
-              <span style="font-size:11px; font-weight:600; letter-spacing:0.12em; color:#5A6A78">PASSWORD</span>
-              <input type="password" defaultValue="••••••••••••" style="font-size:14px; padding:11px 14px; border:1px solid #D6DCE1; background:#FFFFFF; color:#0B1B2E; outline-color:#B8862B">
-            </label>
+          <div style="display:flex; flex-direction:column; gap:10px">
+            <sc-for list="{{ profileCards }}" as="p" hint-placeholder-count="3">
+              <button onClick="{{ p.signIn }}" style="display:grid; grid-template-columns:40px 1fr auto; gap:14px; align-items:center; text-align:left; padding:14px 16px; background:#FFFFFF; border:1px solid #D6DCE1; color:#0B1B2E; cursor:pointer" style-hover="border-color:#0B1B2E; background:#F6F7F8">
+                <span style="width:40px; height:40px; background:#0B1B2E; color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-family:'Outfit',sans-serif; font-size:14px; font-weight:500">{{ p.mark }}</span>
+                <span style="display:flex; flex-direction:column; gap:3px; min-width:0">
+                  <span style="display:flex; align-items:baseline; gap:10px"><span style="font-size:15px; font-weight:600">{{ p.role }}</span><span dir="rtl" lang="ar" style="font-family:'IBM Plex Sans Arabic',sans-serif; font-size:13px; color:#7A5A12">{{ p.roleAr }}</span></span>
+                  <span style="font-size:12px; color:#4A5A68">{{ p.org }} · {{ p.blurb }}</span>
+                  <span style="font-size:11px; color:#8FA2B0; font-variant-numeric:tabular-nums">{{ p.email }} · password ••••••••</span>
+                </span>
+                <span style="font-size:12px; font-weight:600; color:#0B1B2E; background:#B8862B; padding:8px 12px; white-space:nowrap">Sign in</span>
+              </button>
+            </sc-for>
           </div>
-          <button onClick="{{ signIn }}" style="font-size:15px; font-weight:600; color:#0B1B2E; background:#B8862B; padding:15px; border:0" style-hover="background:#C9964A">Sign in</button>
-          <span style="font-size:12px; color:#8FA2B0; line-height:1.6">Single sign-on and hardware keys are enforced for production tenants.</span>
+          <span style="font-size:12px; color:#8FA2B0; line-height:1.6">Demo profiles only. Nuqta Insurtech and Thabat Re are fictional; the Insurance Authority profile is a mock supervision view of the real published register. Single sign-on and hardware keys are enforced for production tenants.</span>
         </div>
       </div>
     </div>
@@ -96,14 +98,29 @@
         <span style="font-family:'Outfit',sans-serif; font-size:20px; font-weight:500; letter-spacing:-0.04em; color:#FFFFFF">Hawkma</span>
         <span style="font-family:'IBM Plex Sans Arabic',sans-serif; font-size:13px; font-weight:500; color:#D8AC4E; margin-left:auto">حوكمة</span>
       </div>
-      <button style="margin:0 14px 22px; padding:12px 14px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); display:flex; align-items:center; gap:10px; text-align:left; color:#FFFFFF" style-hover="background:rgba(255,255,255,0.1)">
-        <span style="width:30px; height:30px; background:#B8862B; color:#0B1B2E; display:flex; align-items:center; justify-content:center; font-family:'Outfit',sans-serif; font-size:14px; font-weight:500; flex-shrink:0">N</span>
-        <span style="display:flex; flex-direction:column; gap:1px; min-width:0">
-          <span style="font-size:13px; font-weight:500; line-height:1.3">Nuqta Insurtech</span>
-          <span style="font-size:11px; color:#93A4B3; line-height:1.3">Insurance Authority sandbox</span>
-        </span>
-        <svg viewBox="0 0 24 24" width="14" height="14" style="margin-left:auto; color:#93A4B3; transform:rotate(90deg); flex-shrink:0"><use href="#i-caret"></use></svg>
-      </button>
+      <div style="position:relative; margin:0 14px 22px">
+        <button onClick="{{ toggleProfileMenu }}" style="width:100%; padding:12px 14px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); display:flex; align-items:center; gap:10px; text-align:left; color:#FFFFFF" style-hover="background:rgba(255,255,255,0.1)">
+          <span style="width:30px; height:30px; background:#B8862B; color:#0B1B2E; display:flex; align-items:center; justify-content:center; font-family:'Outfit',sans-serif; font-size:13px; font-weight:500; flex-shrink:0">{{ P.mark }}</span>
+          <span style="display:flex; flex-direction:column; gap:1px; min-width:0">
+            <span style="font-size:13px; font-weight:500; line-height:1.3">{{ P.org }}</span>
+            <span style="font-size:11px; color:#93A4B3; line-height:1.3">{{ P.tag }}</span>
+            <span dir="rtl" lang="ar" style="font-family:'IBM Plex Sans Arabic',sans-serif; font-size:11px; color:#D8AC4E; line-height:1.4; text-align:left">{{ P.roleAr }}</span>
+          </span>
+          <svg viewBox="0 0 24 24" width="14" height="14" style="margin-left:auto; color:#93A4B3; transform:rotate(90deg); flex-shrink:0"><use href="#i-caret"></use></svg>
+        </button>
+        <sc-if value="{{ profileMenu }}">
+          <div style="position:absolute; left:0; right:0; top:calc(100% + 4px); z-index:20; background:#FFFFFF; border:1px solid #D6DCE1; box-shadow:0 8px 24px rgba(11,27,46,0.18); display:flex; flex-direction:column">
+            <span style="padding:10px 14px 6px; font-size:10px; font-weight:600; letter-spacing:0.12em; color:#8FA2B0">SWITCH PROFILE</span>
+            <sc-for list="{{ switchTo }}" as="x">
+              <button onClick="{{ x.signIn }}" style="display:flex; align-items:center; gap:10px; padding:9px 14px; background:#FFFFFF; border:0; text-align:left; color:#0B1B2E" style-hover="background:#F6F7F8">
+                <span style="width:26px; height:26px; background:#0B1B2E; color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; flex-shrink:0">{{ x.mark }}</span>
+                <span style="display:flex; flex-direction:column; gap:1px"><span style="font-size:13px; font-weight:500">{{ x.role }}</span><span style="font-size:11px; color:#5A6A78">{{ x.org }}</span></span>
+              </button>
+            </sc-for>
+            <button onClick="{{ signOut }}" style="padding:10px 14px; background:#FFFFFF; border:0; border-top:1px solid #E2E6E9; text-align:left; font-size:12px; font-weight:600; color:#7A5A12" style-hover="background:#F6F7F8">Sign out</button>
+          </div>
+        </sc-if>
+      </div>
       <nav style="display:flex; flex-direction:column">
         <sc-for list="{{ nav }}" as="n" hint-placeholder-count="7">
           <button onClick="{{ n.go }}" style="{{ n.style }}" style-hover="color:#FFFFFF">
@@ -113,8 +130,8 @@
         </sc-for>
       </nav>
       <div style="margin-top:auto; padding:18px 22px; border-top:1px solid rgba(255,255,255,0.12); display:flex; align-items:center; gap:10px">
-        <span style="width:30px; height:30px; border:1px solid rgba(255,255,255,0.3); color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600">RA</span>
-        <span style="display:flex; flex-direction:column; gap:1px"><span style="font-size:13px; color:#FFFFFF">Rand Al-Kharashi</span><span style="font-size:11px; color:#93A4B3">Head of Compliance</span></span>
+        <span style="width:30px; height:30px; border:1px solid rgba(255,255,255,0.3); color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600">{{ P.initials }}</span>
+        <span style="display:flex; flex-direction:column; gap:1px"><span style="font-size:13px; color:#FFFFFF">{{ P.user }}</span><span style="font-size:11px; color:#93A4B3">{{ P.userRole }}</span></span>
       </div>
     </div>
 
@@ -122,17 +139,17 @@
     <div style="flex:1; min-width:0; display:flex; flex-direction:column">
       <!-- Top bar -->
       <div style="background:#FFFFFF; border-bottom:1px solid #E2E6E9; padding:14px 32px; display:flex; align-items:center; justify-content:space-between; gap:24px">
-        <span style="font-size:12px; color:#5A6A78">Nuqta Insurtech · Insurance Authority sandbox participant · applying for an Insurtech Company licence</span>
+        <span style="font-size:12px; color:#5A6A78">{{ P.org }} · {{ P.orgNote }} · {{ todayBoth }}</span>
         <div style="display:flex; align-items:center; gap:14px">
           <label style="display:flex; align-items:center; gap:8px; border:1px solid #E2E6E9; padding:8px 12px; min-width:260px; color:#8FA2B0">
             <svg viewBox="0 0 24 24" width="16" height="16"><use href="#i-search"></use></svg>
-            <input placeholder="Search obligations, rules, evidence" style="border:0; outline:0; font-size:13px; flex:1; color:#0B1B2E; background:transparent">
+            <input placeholder="{{ searchHint }}" style="border:0; outline:0; font-size:13px; flex:1; color:#0B1B2E; background:transparent">
           </label>
-          <button onClick="{{ goUpdates }}" title="Notifications" style="position:relative; width:36px; height:36px; border:1px solid #E2E6E9; background:#FFFFFF; display:flex; align-items:center; justify-content:center; color:#12293C" style-hover="background:#F6F7F8">
+          <sc-if value="{{ isInsurer }}"><button onClick="{{ goUpdates }}" title="Notifications" style="position:relative; width:36px; height:36px; border:1px solid #E2E6E9; background:#FFFFFF; display:flex; align-items:center; justify-content:center; color:#12293C" style-hover="background:#F6F7F8">
             <svg viewBox="0 0 24 24" width="18" height="18"><use href="#i-bell"></use></svg>
             <sc-if value="{{ hasNotif }}"><span style="position:absolute; top:-6px; right:-6px; background:#B42318; color:#FFFFFF; font-size:10px; font-weight:600; min-width:17px; height:17px; padding:0 4px; display:flex; align-items:center; justify-content:center">{{ notif }}</span></sc-if>
-          </button>
-          <span style="width:36px; height:36px; background:#0B1B2E; color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600">RA</span>
+          </button></sc-if>
+          <span style="width:36px; height:36px; background:#0B1B2E; color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600">{{ P.initials }}</span>
         </div>
       </div>
 
@@ -515,6 +532,111 @@
         </div>
       </sc-if>
 
+      <!-- ================= COUNTERPARTY CHECK (REINSURER) ================= -->
+      <sc-if value="{{ isCounterparty }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Counterparty Check" style="padding:28px 32px 40px; display:flex; flex-direction:column; gap:18px">
+          <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px">
+            <div style="display:flex; flex-direction:column; gap:3px">
+              <span style="font-size:10px; font-weight:600; letter-spacing:0.12em; color:#7A5A12">BEFORE BINDING · IA REGISTER {{ cp.edition }}</span>
+              <span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">Counterparty licence check</span>
+              <span style="font-size:12px; color:#5A6A78">{{ cp.summary }}</span>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:12px">
+            <sc-for list="{{ cp.tiles }}" as="t">
+              <button onClick="{{ t.pick }}" style="{{ t.style }}">
+                <span style="{{ t.chip }}">{{ t.label }}</span>
+                <span style="font-family:'Outfit',sans-serif; font-size:28px; font-weight:500; color:#0B1B2E">{{ t.n }}</span>
+                <span style="font-size:11px; color:#8FA2B0">{{ t.sub }}</span>
+              </button>
+            </sc-for>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+            <label style="display:flex; align-items:center; gap:8px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; height:34px; width:240px; color:#8FA2B0"><svg viewBox="0 0 24 24" width="14" height="14"><use href="#i-search"></use></svg><input value="{{ cp.f.q }}" onChange="{{ cp.setQ }}" placeholder="Search name, ID or licence" style="border:0; outline:0; font-size:13px; flex:1; color:#0B1B2E; background:transparent"></label>
+            <select value="{{ cp.f.group }}" onChange="{{ cp.setGroup }}" style="height:34px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E"><option value="All">Counterparty: All</option><option value="Cedant">Cedants (insurers, foreign branches)</option><option value="Retrocessionaire">Retrocessionaires (reinsurers)</option><option value="Reinsurance broker">Reinsurance brokers</option></select>
+            <sc-if value="{{ cp.filtered }}"><button onClick="{{ cp.clear }}" style="height:34px; font-size:12px; font-weight:600; color:#7A5A12; background:none; border:0; padding:0 6px">Clear filters</button></sc-if>
+            <span style="margin-left:auto; font-size:12px; color:#8FA2B0">Showing {{ cp.count }} of {{ cp.total }}</span>
+          </div>
+          <div style="background:#FFFFFF; border:1px solid #E2E6E9; max-height:620px; overflow:auto">
+            <table style="width:100%; border-collapse:collapse; font-size:13px">
+              <thead style="position:sticky; top:0; background:#FFFFFF; z-index:1"><tr style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#5A6A78; text-align:left">
+                <th style="padding:12px 10px 12px 20px; border-bottom:1px solid #E2E6E9">COUNTERPARTY</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">ROLE</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">LICENCE NO.</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">EXPIRY</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">RESULT</th><th style="padding:12px 20px 12px 10px; border-bottom:1px solid #E2E6E9; text-align:right">RECORD</th>
+              </tr></thead>
+              <tbody>
+                <sc-for list="{{ cp.rows }}" as="e" hint-placeholder-count="12">
+                  <tr style="border-bottom:1px solid #EBEFF1; vertical-align:top" style-hover="background:#F6F7F8">
+                    <td style="padding:11px 10px 11px 20px; min-width:200px"><span style="display:flex; flex-direction:column; gap:2px"><span style="font-weight:500; color:#0B1B2E">{{ e.name }}</span><sc-if value="{{ e.legal }}"><span style="font-size:11px; color:#8FA2B0">{{ e.legal }}</span></sc-if><span style="font-size:11px; color:#8FA2B0; font-variant-numeric:tabular-nums">ID {{ e.crn }}</span></span></td>
+                    <td style="padding:11px 10px; color:#4A5A68; white-space:nowrap">{{ e.cpRole }}</td>
+                    <td style="padding:11px 10px; color:#4A5A68; font-variant-numeric:tabular-nums; white-space:nowrap">{{ e.licence }}</td>
+                    <td style="padding:11px 10px; white-space:nowrap; font-variant-numeric:tabular-nums"><span style="display:flex; flex-direction:column; gap:2px"><span style="color:#0B1B2E">{{ e.greg }}</span><span style="font-size:11px; color:#8FA2B0">{{ e.hijri }}</span></span></td>
+                    <td style="padding:11px 10px"><span style="display:flex; flex-direction:column; gap:4px; align-items:flex-start"><span style="{{ e.resultStyle }}">{{ e.result }}</span><sc-if value="{{ e.note }}"><span style="font-size:11px; color:#5A6A78; max-width:260px">{{ e.note }}</span></sc-if></span></td>
+                    <td style="padding:11px 20px 11px 10px; text-align:right; white-space:nowrap"><sc-if value="{{ e.checked }}"><span style="font-size:11px; color:#06694A">Checked {{ e.checked }}</span></sc-if><sc-if value="{{ e.unchecked }}"><button onClick="{{ e.record }}" style="font-size:12px; font-weight:600; color:#0B1B2E; background:#FFFFFF; border:1px solid #0B1B2E; padding:5px 10px" style-hover="background:#F6F7F8">Record check</button></sc-if></td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+            <sc-if value="{{ cp.none }}"><div style="padding:40px; text-align:center; font-size:13px; color:#8FA2B0">No counterparties match these filters.</div></sc-if>
+          </div>
+          <span style="font-size:11px; color:#8FA2B0; line-height:1.6">Licence data is the Insurance Authority register PDF ({{ cp.edition }}), as printed. The binding rule (clear, renewal due within 90 days, hold if the date cannot be read, do not bind if expired) is Hawkma's design for the demo, not an Authority rule. Thabat Re is fictional; no business relationship with any listed company is implied.</span>
+        </div>
+      </sc-if>
+
+      <!-- ================= REGISTER RECONCILIATION (AUTHORITY) ================= -->
+      <sc-if value="{{ isRecon }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Register Reconciliation" style="padding:28px 32px 40px; display:flex; flex-direction:column; gap:18px">
+          <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px">
+            <div style="display:flex; flex-direction:column; gap:3px">
+              <span style="font-size:10px; font-weight:600; letter-spacing:0.12em; color:#7A5A12">PUBLISHED REGISTER · {{ rc.edition }}</span>
+              <span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">Register reconciliation</span>
+              <span style="font-size:12px; color:#5A6A78">{{ rc.summary }}</span>
+            </div>
+            <button onClick="{{ rc.exportCsv }}" style="font-size:13px; font-weight:600; color:#FFFFFF; background:#0B1B2E; border:0; padding:10px 16px" style-hover="background:#12293C">Export reconciled register (CSV)</button>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:12px">
+            <sc-for list="{{ rc.tiles }}" as="t">
+              <div style="display:flex; flex-direction:column; gap:4px; padding:14px 16px; background:#FFFFFF; border:1px solid #E2E6E9">
+                <span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#5A6A78">{{ t.label }}</span>
+                <span style="font-family:'Outfit',sans-serif; font-size:28px; font-weight:500; color:#0B1B2E">{{ t.n }}</span>
+                <span style="font-size:11px; color:#8FA2B0">{{ t.sub }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px">
+            <sc-for list="{{ rc.classes }}" as="c" hint-placeholder-count="10">
+              <div style="{{ c.cardStyle }}">
+                <div style="display:grid; grid-template-columns:1fr 170px; gap:16px; align-items:flex-start">
+                  <div style="display:flex; flex-direction:column; gap:6px; min-width:0">
+                    <span style="display:flex; align-items:baseline; gap:12px; flex-wrap:wrap"><span style="font-size:15px; font-weight:600; color:#0B1B2E">{{ c.title }}</span><span dir="rtl" lang="ar" style="font-family:'IBM Plex Sans Arabic',sans-serif; font-size:13px; color:#7A5A12">{{ c.titleAr }}</span></span>
+                    <span style="font-size:13px; color:#12293C; line-height:1.55">{{ c.what }}</span>
+                    <span style="font-size:12px; color:#5A6A78; line-height:1.55">Suggested fix: {{ c.fix }}</span>
+                    <sc-if value="{{ c.isStatus }}">
+                      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:2px"><sc-for list="{{ rc.dist }}" as="d"><span style="{{ d.style }}">{{ d.s }} · {{ d.n }}</span></sc-for></div>
+                    </sc-if>
+                    <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:2px">
+                      <sc-if value="{{ c.hasList }}"><button onClick="{{ c.toggle }}" style="font-size:12px; font-weight:600; color:#7A5A12; background:none; border:0; padding:4px 0">{{ c.toggleLabel }}</button></sc-if>
+                      <sc-if value="{{ c.logged }}"><span style="font-size:12px; color:#06694A">Logged for correction</span></sc-if>
+                      <sc-if value="{{ c.notLogged }}"><button onClick="{{ c.log }}" style="font-size:12px; font-weight:600; color:#FFFFFF; background:#06694A; border:0; padding:6px 12px" style-hover="background:#0A9A6A">Log for correction</button></sc-if>
+                    </div>
+                    <sc-if value="{{ c.open }}">
+                      <table style="width:100%; border-collapse:collapse; font-size:12px; margin-top:4px; background:#F6F7F8">
+                        <thead><tr style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#5A6A78; text-align:left"><th style="padding:8px 12px">ENTITY</th><th style="padding:8px 10px">TYPE</th><th style="padding:8px 10px">LICENCE</th><th style="padding:8px 10px">AS PRINTED</th><th style="padding:8px 12px 8px 10px">READING</th></tr></thead>
+                        <tbody>
+                          <sc-for list="{{ c.list }}" as="r">
+                            <tr style="border-top:1px solid #E2E6E9; vertical-align:top"><td style="padding:7px 12px; color:#0B1B2E; font-weight:500">{{ r.name }}</td><td style="padding:7px 10px; color:#4A5A68; white-space:nowrap">{{ r.type }}</td><td style="padding:7px 10px; color:#4A5A68; font-variant-numeric:tabular-nums">{{ r.licence }}</td><td style="padding:7px 10px; color:#B45309; font-variant-numeric:tabular-nums; white-space:nowrap"><bdi>{{ r.printed }}</bdi></td><td style="padding:7px 12px 7px 10px; color:#4A5A68">{{ r.reading }}</td></tr>
+                          </sc-for>
+                        </tbody>
+                      </table>
+                    </sc-if>
+                  </div>
+                  <span style="display:flex; flex-direction:column; align-items:flex-end; gap:6px"><span style="{{ c.sevStyle }}">{{ c.severity }}</span><span style="font-family:'Outfit',sans-serif; font-size:22px; font-weight:500; color:#0B1B2E">{{ c.nLabel }}</span></span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <span style="font-size:11px; color:#8FA2B0; line-height:1.6">Every defect is computed from the register as published ({{ rc.edition }}), read from its PDF text; nothing is corrected in place. Statuses are computed against {{ rc.today }} and Hijri dates converted on the Umm al-Qura calendar. Severity and suggested fixes are Hawkma's view for discussion, not an Authority finding.</span>
+        </div>
+      </sc-if>
+
       <!-- ================= LICENSED MARKET ================= -->
       <sc-if value="{{ isMarket }}" hint-placeholder-val="{{ false }}">
         <div data-screen-label="Licensed Market" style="padding:28px 32px 40px; display:flex; flex-direction:column; gap:18px">
@@ -850,6 +972,8 @@ class Component extends DCLogic {
       toast: null, readinessMode: 'application', vaultDocId: null, openGroups: { 0: true }, auditFilter: 'All', marketF: { q: '', type: 'All', status: 'All' }, a76: { payments: D ? clone(D.art76.payments) : [], submissions: D ? clone(D.art76.submissions) : [], open: {}, filter: 'All' },
       activities: { 'Online comparison and sale': true, 'Embedded distribution': true, 'Claims digitisation': true, 'Underwriting analytics': false, 'Reinsurance placement': false },
       added: 0, notif: 1,
+      role: null, profileMenu: false, roleAudit: { reinsurer: [], authority: [] },
+      cp: { q: '', group: 'All', result: 'All', checked: {} }, recon: { open: { noStatus: true }, logged: {} },
     };
   }
   componentDidMount() {
@@ -862,10 +986,16 @@ class Component extends DCLogic {
   later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
   reset() { this.clearTimers(); this.setState(this.initial()); }
   toast(msg) { clearTimeout(this.toastT); this.setState({ toast: msg }); this.toastT = setTimeout(() => this.setState({ toast: null }), 4000); }
-  go(screen) { this.setState({ screen, drawerId: null, picker: false, vaultDocId: null }); }
+  go(screen) { this.setState({ screen, drawerId: null, picker: false, vaultDocId: null, profileMenu: false }); }
+  profile(key) { const P = window.HAWKMA_DATA.profiles; return P.find(x => x.key === (key || this.state.role)) || P[0]; }
+  // write to the audit trail of the signed-in profile (insurer keeps the main register trail)
+  log(what, ob, source = 'Manual', role) { const r = role || this.state.role; const e = this.entry(what, ob, source, this.profile(r).user);
+    if (r === 'insurer' || !r) this.setState(s => ({ audit: [e, ...s.audit] })); else this.setState(s => ({ roleAudit: Object.assign({}, s.roleAudit, { [r]: [e, ...s.roleAudit[r]] }) })); }
+  signInAs(key) { const P = this.profile(key); this.setState({ role: key, screen: P.home, drawerId: null, picker: false, vaultDocId: null, profileMenu: false, extract: null, exportState: null });
+    this.log('Signed in as ' + P.role + (P.org !== P.role ? ' (' + P.org + ')' : ''), 'Session', 'System', key); }
   now() { const d = new Date(); return window.HAWKMA_DATA.today + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
   today() { return window.HAWKMA_DATA.today; }
-  entry(what, ob, source = 'Manual', who = 'Rand Al-Kharashi') { return { when: this.now(), who, what, ob, source }; }
+  entry(what, ob, source = 'Manual', who = this.profile().user) { return { when: this.now(), who, what, ob, source }; }
   updateOb(id, fn, auditEntry) {
     this.setState(s => ({ obligations: s.obligations.map(o => o.id === id ? fn(o) : o), audit: auditEntry ? [auditEntry, ...s.audit] : s.audit }));
   }
@@ -936,7 +1066,7 @@ class Component extends DCLogic {
     const obById = (id) => S.obligations.find(o => o.id === id);
     const docById = (id) => D.documents.find(d => d.id === id);
     const screen = S.screen;
-    const navKeys = [['dashboard', 'Dashboard'], ['register', 'Obligation Register'], ['market', 'Licensed Market'], ['art76', 'Article 76 Watch'], ['readiness', 'Licensing Readiness'], ['updates', 'Regulatory Updates'], ['vault', 'Evidence Vault'], ['audit', 'Audit Trail'], ['settings', 'Settings']];
+    const P = this.profile(); const role = S.role || 'insurer'; const navKeys = P.nav;
     // article 76 watch (computed live from the register, audit trail and mock signals)
     const A = D.art76; const AS = S.a76; const today = this.today();
     const ev = A.evaluate({ obligations: S.obligations, audit: S.audit, payments: AS.payments, submissions: AS.submissions, today: D.today });
@@ -1066,7 +1196,8 @@ class Component extends DCLogic {
     const vd = vdoc ? { ...vdoc, byName: U[vdoc.by].name, statusStyle: this.statusStyle(vdoc.status), count: linkedFor(vdoc.id).length, none: linkedFor(vdoc.id).length === 0, obs: linkedFor(vdoc.id).map(o => ({ id: o.id, title: o.title, status: o.status, statusStyle: this.statusStyle(o.status), open: () => this.openDrawer(o.id) })) } : {};
 
     // audit
-    const auditRows = S.audit.filter(a => S.auditFilter === 'All' || a.source === S.auditFilter).map(a => ({ ...a, initials: a.who === 'Hawkma' ? 'H' : a.who === 'System' ? 'S' : a.who.split(/[\s-]/).map(w => w[0]).join('').slice(0, 2).toUpperCase(),
+    const AUD = role === 'insurer' ? S.audit : S.roleAudit[role];
+    const auditRows = AUD.filter(a => S.auditFilter === 'All' || a.source === S.auditFilter).map(a => ({ ...a, initials: a.who === 'Hawkma' ? 'H' : a.who === 'System' ? 'S' : a.who.split(/[\s-]/).map(w => w[0]).join('').slice(0, 2).toUpperCase(),
       avatarStyle: { width: '24px', height: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', fontWeight: 600, background: a.who === 'Hawkma' ? '#B8862B' : a.who === 'System' ? '#E2E6E9' : '#EEF1F4', color: a.who === 'Hawkma' ? '#0B1B2E' : '#12293C' },
       sourceStyle: a.source === 'Extraction' ? this.chip('#F3EEE3', '#7A5A12') : a.source === 'System' ? this.chip('#EEF1F4', '#5A6A78') : this.chip('#E6F4EE', '#06694A') }));
     const auditFilters = ['All', 'Extraction', 'Manual', 'System'].map(k => ({ label: k === 'Extraction' ? 'Hawkma extraction' : k === 'Manual' ? 'Human actions' : k, set: () => this.setState({ auditFilter: k }), style: { fontSize: '12px', fontWeight: S.auditFilter === k ? 600 : 400, padding: '7px 12px', border: '1px solid ' + (S.auditFilter === k ? '#0B1B2E' : '#E2E6E9'), background: S.auditFilter === k ? '#0B1B2E' : '#FFFFFF', color: S.auditFilter === k ? '#FFFFFF' : '#4A5A68' } }));
@@ -1097,6 +1228,53 @@ class Component extends DCLogic {
         greg: e.greg || '—', hijri: e.hijri, showRaw: !!e.expiry && (e.format !== 'Gregorian' || !e.greg), expiry: e.expiry, status: e.status, statusStyle: mkStatusStyle(e.status), note: e.note })),
     };
 
+    // counterparty check (reinsurer): real register, demo binding rule
+    const CPS = S.cp; const cq = CPS.q.trim().toLowerCase();
+    const cpRoleOf = (e) => e.type === 'Insurer' || e.type === 'Foreign branch' ? 'Cedant' : e.type === 'Reinsurer' ? 'Retrocessionaire' : e.type === 'Reinsurance broker' ? 'Reinsurance broker' : null;
+    const cpResult = (e) => e.status === 'Active' ? ['Clear to bind', ''] : e.status === 'Renewal due' ? ['Bind, renewal due', 'Licence expires in ' + e.days + ' days (' + e.greg + '). Ask for the renewed licence before the treaty incepts.'] : e.status === 'Expired' ? ['Do not bind', 'Licence expired ' + e.greg + ' (' + e.hijri + ') per the register.'] : ['Hold', 'Expiry cannot be read from the register (' + (e.note || 'no date') + '). Confirm the licence with the Authority.'];
+    const cpStyle = (r) => r === 'Clear to bind' ? this.chip('#E6F4EE', '#06694A') : r === 'Bind, renewal due' ? this.chip('#FCF1E3', '#B45309') : r === 'Do not bind' ? this.chip('#FBEAE8', '#B42318') : this.chip('#EEF1F4', '#5A6A78', { border: '1px dashed #8FA2B0' });
+    const cpAll = D.market.entities.filter(e => cpRoleOf(e)).map(e => { const st = D.market.statusOf(e, D.today); const [result, note] = cpResult(Object.assign({}, e, st));
+      return Object.assign({}, e, st, { cpRole: cpRoleOf(e), result, note: [note, e.flag ? 'Register row flagged: ' + e.flag + '.' : ''].filter(Boolean).join(' ') }); });
+    const cpRows = cpAll.filter(e => (CPS.group === 'All' || e.cpRole === CPS.group) && (CPS.result === 'All' || e.result === CPS.result) && (!cq || (e.name + ' ' + e.legal + ' ' + e.crn + ' ' + e.licence).toLowerCase().includes(cq)));
+    const setCP = (patch) => this.setState(s => ({ cp: Object.assign({}, s.cp, patch) }));
+    const cpN = (r) => cpAll.filter(e => e.result === r).length;
+    const cp = { edition: D.market.source.edition, total: cpAll.length, count: cpRows.length, none: cpRows.length === 0, f: CPS,
+      summary: `${cpAll.length} possible counterparties in the register · ${cpAll.filter(e => e.cpRole === 'Cedant').length} cedants, ${cpAll.filter(e => e.cpRole === 'Retrocessionaire').length} retrocessionaires, ${cpAll.filter(e => e.cpRole === 'Reinsurance broker').length} reinsurance brokers · checked against ${D.today}`,
+      tiles: ['Clear to bind', 'Bind, renewal due', 'Hold', 'Do not bind'].map(r => ({ label: r, n: cpN(r), chip: cpStyle(r),
+        sub: r === 'Clear to bind' ? 'Licence in date' : r === 'Bind, renewal due' ? 'Expires within 90 days' : r === 'Hold' ? 'Expiry not readable' : 'Licence expired', pick: () => setCP({ result: CPS.result === r ? 'All' : r }),
+        style: { display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'flex-start', textAlign: 'left', padding: '14px 16px', background: '#FFFFFF', border: CPS.result === r ? '1px solid #0B1B2E' : '1px solid #E2E6E9', cursor: 'pointer' } })),
+      setQ: (e) => setCP({ q: e.target.value }), setGroup: (e) => setCP({ group: e.target.value }), filtered: CPS.q !== '' || CPS.group !== 'All' || CPS.result !== 'All', clear: () => setCP({ q: '', group: 'All', result: 'All' }),
+      rows: cpRows.map(e => ({ name: e.name, legal: e.legal && e.legal !== e.name ? e.legal : '', crn: e.crn || '—', cpRole: e.cpRole, licence: e.licence || '—', greg: e.greg || '—', hijri: e.hijri, result: e.result, resultStyle: cpStyle(e.result), note: e.note,
+        checked: CPS.checked[e.id] || '', unchecked: !CPS.checked[e.id],
+        record: () => { setCP({ checked: Object.assign({}, S.cp.checked, { [e.id]: D.today }) }); this.log('Counterparty licence check: ' + e.name + ' · ' + e.result + ' · IA register ' + D.market.source.edition, e.cpRole); this.toast(e.name + ': ' + e.result + '. Check recorded in the audit trail.'); } })) };
+
+    // register reconciliation (authority): defects in the published register file
+    const RC = D.reconcile(D.today); const RS = S.recon;
+    const sevStyle = (v) => v === 'High' ? this.chip('#FBEAE8', '#B42318') : v === 'Medium' ? this.chip('#FCF1E3', '#B45309') : this.chip('#EEF1F4', '#5A6A78');
+    const setRC = (patch) => this.setState(s => ({ recon: Object.assign({}, s.recon, patch) }));
+    const rcClasses = RC.classes.filter(c => c.key === 'noStatus' || c.n > 0);
+    const exportCsv = () => {
+      const defects = {}; RC.classes.forEach(c => c.list.forEach(r => { (defects[r.id] = defects[r.id] || []).push(c.title); }));
+      const q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+      const head = ['id', 'type', 'name', 'legal_name', 'national_id', 'licence_no', 'expiry_as_printed', 'expiry_gregorian', 'expiry_hijri', 'computed_status', 'defects'];
+      const lines = [head.join(',')].concat(RC.rows.map(e => [e.id, e.type, e.name, e.legal, e.crn, e.licence, e.expiry, e.greg, e.hijri, e.status, (defects[e.id] || []).join('; ')].map(q).join(',')));
+      try { const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ia-register-reconciled-' + D.today.replace(/ /g, '-') + '.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); } catch (err) {}
+      this.log('Exported reconciled register (CSV) · ' + RC.total + ' rows with computed status and defect list', 'Register file'); this.toast('Reconciled register exported: ' + RC.total + ' rows, with a computed status column.');
+    };
+    const rc = { edition: D.market.source.edition, today: D.today, exportCsv,
+      summary: `${RC.total} licensed entities · ${RC.affected} rows with at least one defect · ${rcClasses.length} defect types · nothing corrected in place`,
+      tiles: [{ label: 'ENTITIES IN THE REGISTER', n: RC.total, sub: RC.rows.filter(e => e.sector !== 'Insurance services provider').length + ' insurance and reinsurance, ' + RC.rows.filter(e => e.sector === 'Insurance services provider').length + ' services providers' },
+        { label: 'ROWS WITH A DEFECT', n: RC.affected, sub: Math.round(RC.affected / RC.total * 100) + '% of the register' },
+        { label: 'EXPIRED BUT LISTED', n: RC.statusDist.find(d => d.s === 'Expired').n, sub: 'Still published as licensed' },
+        { label: 'DATES TO CONFIRM', n: RC.statusDist.find(d => d.s === 'Date needs review').n, sub: 'Unreadable, malformed, missing or implausible' }],
+      dist: RC.statusDist.map(d => ({ s: d.s, n: d.n, style: d.s === 'Active' ? this.chip('#E6F4EE', '#06694A') : d.s === 'Renewal due' ? this.chip('#FCF1E3', '#B45309') : d.s === 'Expired' ? this.chip('#FBEAE8', '#B42318') : this.chip('#EEF1F4', '#5A6A78', { border: '1px dashed #8FA2B0' }) })),
+      classes: rcClasses.map(c => { const open = !!RS.open[c.key] && c.n > 0; const logged = !!RS.logged[c.key];
+        return { title: c.title, titleAr: c.titleAr, what: c.what, fix: c.fix, severity: c.severity, sevStyle: sevStyle(c.severity), isStatus: c.key === 'noStatus',
+          nLabel: c.key === 'noStatus' ? 'All ' + RC.total : c.n + (c.n === 1 ? ' row' : ' rows'), list: c.list, hasList: c.n > 0, open, toggleLabel: open ? 'Hide rows' : 'Show ' + c.n + (c.n === 1 ? ' row' : ' rows'),
+          toggle: () => setRC({ open: Object.assign({}, S.recon.open, { [c.key]: !open }) }), logged, notLogged: !logged,
+          log: () => { setRC({ logged: Object.assign({}, S.recon.logged, { [c.key]: true }) }); this.log('Register defect logged for correction: ' + c.title + (c.n ? ' (' + c.n + ' rows)' : ''), 'Register file'); this.toast('Logged for correction: ' + c.title + '.'); },
+          cardStyle: { background: '#FFFFFF', border: '1px solid #E2E6E9', borderLeft: '3px solid ' + (c.severity === 'High' ? '#B42318' : c.severity === 'Medium' ? '#B45309' : '#8FA2B0'), padding: '16px 20px' } }; }) };
+
     // settings
     const activities = Object.keys(S.activities).map(name => { const on = S.activities[name]; return { name, on,
       style: { display: 'flex', alignItems: 'center', gap: '10px', fontSize: '13px', padding: '10px 14px', border: '1px solid ' + (on ? '#0B1B2E' : '#E2E6E9'), background: on ? '#F6F7F8' : '#FFFFFF', color: '#0B1B2E' },
@@ -1105,8 +1283,14 @@ class Component extends DCLogic {
 
     return {
       isSignin: screen === 'signin', isApp: screen !== 'signin',
-      isDashboard: screen === 'dashboard', isRegister: screen === 'register', isReadiness: screen === 'readiness', isUpdates: screen === 'updates', isVault: screen === 'vault', isAudit: screen === 'audit', isSettings: screen === 'settings', isMarket: screen === 'market', mk, isArt76: screen === 'art76', w,
-      nav, notif: S.notif, hasNotif: S.notif > 0, signIn: () => this.go('dashboard'), goUpdates: () => this.go('updates'), goRegister: () => this.go('register'),
+      isDashboard: screen === 'dashboard', isRegister: screen === 'register', isReadiness: screen === 'readiness', isUpdates: screen === 'updates', isVault: screen === 'vault', isAudit: screen === 'audit', isSettings: screen === 'settings', isMarket: screen === 'market', mk, isCounterparty: screen === 'counterparty', cp, isRecon: screen === 'recon', rc, isArt76: screen === 'art76', w,
+      P, isInsurer: role === 'insurer', profileMenu: S.profileMenu, toggleProfileMenu: () => this.setState(s => ({ profileMenu: !s.profileMenu })),
+      profileCards: D.profiles.map(x => Object.assign({}, x, { signIn: () => this.signInAs(x.key) })),
+      switchTo: D.profiles.filter(x => x.key !== role).map(x => Object.assign({}, x, { signIn: () => this.signInAs(x.key) })),
+      signOut: () => { this.log('Signed out', 'Session', 'System'); this.setState({ screen: 'signin', role: null, profileMenu: false, drawerId: null, vaultDocId: null }); },
+      todayBoth: D.today + ' · ' + D.market.gToHijri(Date.parse(D.today + ' UTC')),
+      searchHint: role === 'insurer' ? 'Search obligations, rules, evidence' : role === 'reinsurer' ? 'Search counterparties' : 'Search licensed entities',
+      nav, notif: S.notif, hasNotif: S.notif > 0, goUpdates: () => this.go('updates'), goRegister: () => this.go('register'),
       stats: ST, srcPct: (() => { const pend = S.updates.some(u => u.id === 'U1' && u.status !== 'Reviewed') ? D.extractedNew.length : 0; const t = ST.rules + ST.impl + pend || 1; return { rules: Math.round(ST.rules / t * 100), impl: Math.round(ST.impl / t * 100) }; })(), srcPending: S.updates.some(u => u.id === 'U1' && u.status !== 'Reviewed') ? D.extractedNew.length : 0, heat, upcoming, startExtract: () => this.startExtract(),
       summary: `${ST.total} obligations · ${gapsN} gaps · ${pendingN} pending sign-off`, rows, rowCount: rows.length, noRows: rows.length === 0, filters: f, owners: ownersList, categories, filtersActive,
       setQ: setF('q'), setReg: setF('reg'), setStage: setF('stage'), setStatus: setF('status'), setRisk: setF('risk'), setOwnerF: setF('owner'), setCategory: setF('category'), clearFilters: () => this.setState({ filters: this.initial().filters }),
@@ -1119,7 +1303,7 @@ class Component extends DCLogic {
       gapsTitle: mode === 'application' ? 'TOP 5 GAPS BLOCKING SUBMISSION' : 'TOP 5 OPEN ONGOING OBLIGATIONS', topGaps, groups, modeApplication: () => this.setState({ readinessMode: 'application' }), modeOngoing: () => this.setState({ readinessMode: 'ongoing' }), appTabStyle: segStyle(mode === 'application'), ongoingTabStyle: segStyle(mode === 'ongoing'),
       showUpdatesList: !X || X.phase === 'running', showResults: !!X && X.phase === 'results', extractRunning: !!X && X.phase === 'running', ex, closeResults: () => this.setState({ extract: null }), updates,
       vaultSummary: `${D.documents.length} documents · ${D.documents.filter(x => x.status !== 'Current').length} expiring or expired · ${docs.filter(x => x.linkLabel === 'Unlinked').length} unlinked`, docs, vaultDocOpen: !!vdoc, vd, closeVaultDoc: () => this.setState({ vaultDocId: null }), toastUpload: () => this.toast('Upload is simulated in this prototype.'),
-      auditRows, auditFilters, toastAudit: () => { this.setState(s => ({ audit: [this.entry('Exported audit log (CSV, signed)', 'Register'), ...s.audit] })); this.toast('Audit log exported as signed CSV.'); },
+      auditRows, auditFilters, toastAudit: () => { this.log('Exported audit log (CSV, signed)', role === 'insurer' ? 'Register' : 'Audit'); this.toast('Audit log exported as signed CSV.'); },
       activities, toastIA: () => this.toast('Further Insurance Authority rules and circulars are mapped as they are added. Consultation drafts are tracked, never treated as binding.'),
       toast: S.toast, hasToast: !!S.toast,
     };
