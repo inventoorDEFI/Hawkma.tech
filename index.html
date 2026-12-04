@@ -11,7 +11,7 @@
 <helmet>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
-<script src="./hawkma-data.js?v=t2"></script>
+<script src="./hawkma-data.js?v=a1"></script>
 <style>
   body { margin:0; background:#E9EBED; font-family:'IBM Plex Sans',sans-serif; color:#0B1B2E; }
   a { color:#7A5A12; text-decoration:none; } a:hover { color:#B8862B; }
@@ -151,7 +151,7 @@
     <div style="flex:1; min-width:0; display:flex; flex-direction:column">
       <!-- Top bar -->
       <div style="background:#FFFFFF; border-bottom:1px solid #E2E6E9; padding:14px 32px; display:flex; align-items:center; justify-content:space-between; gap:24px">
-        <span style="font-size:12px; color:#5A6A78">{{ P.org }} · {{ P.orgNote }} · {{ todayBoth }}</span>
+        <span style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; min-width:0"><span style="font-size:10px; font-weight:600; letter-spacing:0.08em; color:#7A5A12; background:#FCF6E8; border:1px solid #E9D9B0; padding:3px 8px; white-space:nowrap">{{ L.k235 }}</span><span style="font-size:12px; color:#5A6A78">{{ P.org }} · {{ P.orgNote }} · {{ todayBoth }}</span></span>
         <div style="display:flex; align-items:center; gap:14px">
           <sc-if value="{{ isInsurer }}"><div style="display:flex; border:1px solid #0B1B2E" title="Insurer mode"><button onClick="{{ lx.modeApplying }}" style="{{ lx.applyStyle }}">{{ lx.applyLabel }}</button><button onClick="{{ lx.modeLicensed }}" style="{{ lx.licStyle }}">{{ lx.licLabel }}</button></div></sc-if>
           <button onClick="{{ toggleLang }}" style="height:36px; font-size:12px; font-weight:600; color:#0B1B2E; background:#FFFFFF; border:1px solid #E2E6E9; padding:0 12px" style-hover="background:#F6F7F8">{{ langLabel }}</button>
@@ -427,6 +427,7 @@
                     </div>
                     <span style="font-size:15px; font-weight:500; line-height:1.4">{{ c.title }}</span>
                     <blockquote style="margin:0; padding:12px 14px; background:#F6F7F8; border-inline-start:3px solid #B8862B; font-size:12.5px; line-height:1.65; color:#4A5A68; font-style:italic">{{ c.excerpt }}</blockquote>
+                    <sc-if value="{{ c.sama }}"><span style="font-size:11px; font-weight:600; color:#7A5A12; font-style:normal">{{ L.k237 }}</span></sc-if>
                     <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px; font-size:12px">
                       <span style="display:flex; flex-direction:column; gap:3px"><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">{{ L.k064 }}</span><span>{{ c.category }}</span></span>
                       <span style="display:flex; flex-direction:column; gap:3px"><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">{{ L.k092 }}</span>
@@ -456,16 +457,21 @@
             <sc-if value="{{ ex.isChanged }}">
               <div style="display:flex; flex-direction:column; gap:16px">
                 <sc-for list="{{ ex.changes }}" as="ch" hint-placeholder-count="2">
-                  <div style="background:#FFFFFF; border:1px solid #E2E6E9; padding:22px 24px; display:flex; flex-direction:column; gap:14px">
+                  <div style="{{ ch.cardStyle }}">
                     <div style="display:flex; align-items:center; justify-content:space-between">
                       <span style="display:flex; align-items:center; gap:10px"><span style="font-size:11px; color:#8FA2B0">{{ ch.id }}</span><span style="font-size:15px; font-weight:500">{{ ch.title }}</span></span>
-                      <span style="font-size:11px; font-weight:600; color:#B45309; background:#FCF1E3; padding:3px 8px">{{ ch.field }} {{ L.k095 }}</span>
+                      <span style="display:flex; align-items:center; gap:8px"><span style="{{ ch.stateStyle }}">{{ ch.stateLabel }}</span><span style="font-size:11px; font-weight:600; color:#B45309; background:#FCF1E3; padding:3px 8px">{{ ch.field }} {{ L.k095 }}</span></span>
                     </div>
                     <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px">
                       <div style="display:flex; flex-direction:column; gap:6px"><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">{{ L.k096 }} {{ ch.ref }}</span><p style="margin:0; padding:12px 14px; background:#F6F7F8; font-size:12.5px; line-height:1.7; color:#4A5A68"><sc-for list="{{ ch.before }}" as="s"><span style="{{ s.style }}">{{ s.t }}</span></sc-for></p></div>
                       <div style="display:flex; flex-direction:column; gap:6px"><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#06694A">{{ L.k097 }}</span><p style="margin:0; padding:12px 14px; background:#F6F7F8; font-size:12.5px; line-height:1.7; color:#0B1B2E"><sc-for list="{{ ch.after }}" as="s"><span style="{{ s.style }}">{{ s.t }}</span></sc-for></p></div>
                     </div>
                     <span style="font-size:12px; color:#5A6A78">{{ ch.effect }}</span>
+                    <sc-if value="{{ ch.sama }}"><span style="font-size:11px; font-weight:600; color:#7A5A12; font-style:normal">{{ L.k237 }}</span></sc-if>
+                    <div style="display:flex; gap:8px">
+                      <button onClick="{{ ch.approve }}" style="{{ ch.approveStyle }}">{{ ch.approveLabel }}</button>
+                      <button onClick="{{ ch.reject }}" style="font-size:12px; font-weight:600; color:#B42318; background:#FFFFFF; border:1px solid #E2E6E9; padding:8px 14px" style-hover="background:#FBEAE8">{{ L.k094 }}</button>
+                    </div>
                   </div>
                 </sc-for>
               </div>
@@ -532,7 +538,7 @@
                     </div>
                     <sc-if value="{{ g.open }}">
                       <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; background:#F6F7F8; padding:12px 14px; margin-top:4px">
-                        <span style="font-size:12px; color:#12293C; line-height:1.6">{{ g.k }}. {{ g.en }}</span>
+                        <span style="font-size:12px; color:#12293C; line-height:1.6">{{ g.k }}. {{ g.en }}</span><sc-if value="{{ g.sama }}"><span style="font-size:11px; font-weight:600; color:#7A5A12; font-style:normal">{{ L.k237 }}</span></sc-if>
                         <span dir="rtl" lang="ar" style="font-family:'IBM Plex Sans Arabic','IBM Plex Sans',sans-serif; font-size:13px; color:#12293C; line-height:1.7; text-align:right">{{ g.arLetter }}) {{ g.ar }}</span>
                       </div>
                     </sc-if>
@@ -603,6 +609,7 @@
               <span style="font-size:10px; font-weight:600; letter-spacing:0.12em; color:#7A5A12">{{ L.k125 }} {{ rc.edition }}</span>
               <span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">{{ L.k126 }}</span>
               <span style="font-size:12px; color:#5A6A78">{{ rc.summary }}</span>
+              <span style="margin-top:6px; font-size:13px; font-weight:600; color:#7A5A12; background:#FCF6E8; border:1px solid #E9D9B0; padding:8px 12px">{{ L.k234 }}</span>
             </div>
             <button onClick="{{ rc.exportCsv }}" style="font-size:13px; font-weight:600; color:#FFFFFF; background:#0B1B2E; border:0; padding:10px 16px" style-hover="background:#12293C">{{ L.k127 }}</button>
           </div>
@@ -673,7 +680,7 @@
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
             <label style="display:flex; align-items:center; gap:8px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; height:34px; width:240px; color:#8FA2B0"><svg viewBox="0 0 24 24" width="14" height="14"><use href="#i-search"></use></svg><input value="{{ mk.f.q }}" onChange="{{ mk.setQ }}" placeholder="{{ L.k231 }}" style="border:0; outline:0; font-size:13px; flex:1; color:#0B1B2E; background:transparent"></label>
             <select value="{{ mk.f.type }}" onChange="{{ mk.setType }}" style="height:34px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E"><option value="All">{{ L.k140 }}</option><sc-for list="{{ mk.typeOpts }}" as="o"><option value="{{ o.v }}">{{ o.label }}</option></sc-for></select>
-            <select value="{{ mk.f.status }}" onChange="{{ mk.setStatus }}" style="height:34px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E"><option value="All">{{ L.k141 }}</option><option value="Active">{{ L.k142 }}</option><option value="Renewal due">{{ L.k143 }}</option><option value="Expired">{{ L.k144 }}</option><option value="Date needs review">{{ L.k145 }}</option></select>
+            <select value="{{ mk.f.status }}" onChange="{{ mk.setStatus }}" style="height:34px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E"><option value="All">{{ L.k141 }}</option><option value="Expiry date in future">{{ L.k142 }}</option><option value="Renewal due">{{ L.k143 }}</option><option value="Expired">{{ L.k144 }}</option><option value="Date needs review">{{ L.k145 }}</option></select>
             <sc-if value="{{ mk.filtered }}"><button onClick="{{ mk.clear }}" style="height:34px; font-size:12px; font-weight:600; color:#7A5A12; background:none; border:0; padding:0 6px">{{ L.k058 }}</button></sc-if>
             <span style="margin-inline-start:auto; font-size:12px; color:#8FA2B0">{{ L.k059 }} {{ mk.count }} {{ L.k074 }} {{ mk.total }}</span>
           </div>
@@ -759,6 +766,7 @@
             <div style="display:flex; flex-direction:column; gap:3px">
               <span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">{{ L.k158 }}</span>
               <span style="font-size:12px; color:#5A6A78">{{ L.k159 }}</span>
+              <span style="margin-top:6px; font-size:12px; font-weight:600; color:#7A5A12; background:#FCF6E8; border:1px solid #E9D9B0; padding:7px 12px">{{ L.k236 }}</span>
             </div>
             <button onClick="{{ toastAudit }}" style="font-size:13px; font-weight:600; color:#0B1B2E; background:#FFFFFF; border:1px solid #0B1B2E; padding:10px 16px" style-hover="background:#F6F7F8">{{ L.k160 }}</button>
           </div>
@@ -1034,6 +1042,7 @@
           <div style="display:flex; align-items:center; justify-content:space-between"><span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">{{ L.k190 }}</span><a href="{{ d.srcL.href }}" target="_blank" rel="noopener" style="font-size:12px; font-weight:600; color:#7A5A12; text-decoration:underline">{{ d.srcL.label }}</a></div>
           <blockquote style="margin:0; padding:18px 20px; background:#F3EEE3; border-inline-start:4px solid #B8862B; display:flex; flex-direction:column; gap:10px">
             <span style="font-size:14px; line-height:1.75; color:#0B1B2E; font-style:italic">“{{ d.excerpt }}”</span>
+            <sc-if value="{{ d.sama }}"><span style="font-size:11px; font-weight:600; color:#7A5A12; font-style:normal">{{ L.k237 }}</span></sc-if>
             <span style="font-size:12px; font-weight:600; color:#7A5A12">{{ d.reg }} · {{ d.ref }}</span><span style="font-size:11px; color:#7A5A12">{{ d.srcL.doc }}</span>
           </blockquote>
         </div>
@@ -1257,17 +1266,18 @@ class Component extends DCLogic {
     this.later(() => this.setState(s => ({ extract: Object.assign({}, s.extract, { phase: 'results' }) })), 4 * 1400 + 900);
   }
   setCard(id, v) { this.setState(s => ({ extract: Object.assign({}, s.extract, { cards: Object.assign({}, s.extract.cards, { [id]: v }) }) })); }
-  commit(ids) {
-    const D = window.HAWKMA_DATA; const edits = this.state.cardEdits;
-    const news = D.extractedNew.filter(n => ids.includes(n.id)).map(n => {
+  commit(ids, chgIds, allDecided) {
+    const D = window.HAWKMA_DATA; const edits = this.state.cardEdits; chgIds = chgIds || [];
+    const have = new Set(this.state.obligations.map(o => o.id)); const changedAlready = new Set(this.state.obligations.filter(o => o.isChanged).map(o => o.id)); chgIds = chgIds.filter(id => !changedAlready.has(id));
+    const news = D.extractedNew.filter(n => ids.includes(n.id) && !have.has(n.id)).map(n => {
       const e = edits[n.id] || {};
       const owner = e.owner || n.owner; const deadline = e.deadline || n.deadline;
       return Object.assign(JSON.parse(JSON.stringify(n)), { owner, deadline, status: 'In progress', isNew: true,
         log: [...n.log, { when: this.today(), who: 'Rand Al-Kharashi', what: 'Owner confirmed: ' + D.users[owner].name }, { when: this.today(), who: 'Rand Al-Kharashi', what: 'Approved extraction, added to register' }] });
     });
-    const changes = D.extractedChanges;
+    const changes = D.extractedChanges.filter(c => chgIds.includes(c.id));
     const auditNew = [
-      this.entry(`Approved ${news.length} new obligations and 2 changes from the Implementing Regulations`, 'U1'),
+      this.entry(`Approved ${news.length} new obligations and ${changes.length} changes from the Implementing Regulations`, 'U1'),
       ...news.map(n => this.entry('Added to register from extraction: ' + n.title, n.id)),
       ...changes.map(c => this.entry(`Obligation strengthened (${c.field}) by the Implementing Regulations`, c.id)),
     ];
@@ -1277,11 +1287,30 @@ class Component extends DCLogic {
         return Object.assign({}, o, { title: c.newTitle || o.title, excerpt: c.newExcerpt, deadline: c.newDeadline || o.deadline, ref: o.ref + ' + Implementing Regs', isChanged: true,
           log: [...o.log, { when: this.today(), who: 'Hawkmatech', what: 'Strengthened by the Implementing Regulations: ' + c.field }, { when: this.today(), who: 'Rand Al-Kharashi', what: 'Approved amendment' }] });
       })],
-      audit: [...auditNew, ...s.audit], updates: s.updates.map(u => u.id === 'U1' ? Object.assign({}, u, { status: 'Reviewed' }) : u),
+      audit: [...auditNew, ...s.audit], updates: s.updates.map(u => u.id === 'U1' ? Object.assign({}, u, { status: allDecided ? 'Reviewed' : 'Partly reviewed' }) : u),
       extract: null, added: s.added + news.length, notif: 0, screen: 'register', filters: this.initial().filters, drawerId: null,
     }));
-    this.toast(`${news.length} obligations added to register, 2 updated. Owners notified.`);
+    this.toast(`${news.length} obligations added to register, ${changes.length} updated. Owners notified.`);
     window.scrollTo(0, 0);
+  }
+  saveFile(name, text, mime) {
+    try { const blob = new Blob([text], { type: mime }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); return true; } catch (err) { return false; }
+  }
+  packFileName() { return this.profile().org.replace(/[^A-Za-z0-9]+/g, '_') + '_Inspection_Pack_' + new Date().toISOString().slice(0, 10) + '.html'; }
+  buildPack() {
+    const D = window.HAWKMA_DATA; const S = this.state; const P = this.profile(); const U = D.users;
+    const h = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const docName = (id) => { const d = D.documents.find(x => x.id === id); return d ? d.name : id; };
+    const obs = S.obligations; const aud = S.audit;
+    const rows = obs.map(o => '<tr><td>' + [o.id, o.title, (o.reg || '') + ' ' + (o.ref || ''), U[o.owner] ? U[o.owner].name : o.owner, o.status, o.deadline, (o.evidence || []).map(docName).join('; ')].map(h).join('</td><td>') + '</td></tr>').join('');
+    const evid = D.documents.map(d => '<tr><td>' + [d.id, d.name, d.type, d.by, d.date, obs.filter(o => (o.evidence || []).includes(d.id)).map(o => o.id).join(', ')].map(h).join('</td><td>') + '</td></tr>').join('');
+    const log = aud.map(a => '<tr><td>' + [a.when, a.who, a.what, a.ob || '', a.source || ''].map(h).join('</td><td>') + '</td></tr>').join('');
+    return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>' + h(P.org) + ' · Inspection pack</title><style>body{font-family:system-ui,sans-serif;margin:32px;color:#0B1B2E}table{border-collapse:collapse;width:100%;font-size:12px;margin-bottom:28px}td,th{border:1px solid #D6DCE1;padding:6px 8px;text-align:left;vertical-align:top}th{background:#F6F7F8}.note{background:#FCF6E8;border:1px solid #E9D9B0;padding:10px 14px;font-weight:600}</style></head><body>'
+      + '<h1>Inspection pack · ' + h(P.org) + '</h1><p>Generated by the Hawkmatech prototype on ' + h(D.today) + '.</p>'
+      + '<p class="note">Synthetic demonstration data. Not a submission to the Insurance Authority and not digitally signed. Rule text is quoted from the sources named in each row.</p>'
+      + '<h2>Obligation register (' + obs.length + ' rows)</h2><table><tr><th>ID</th><th>Obligation</th><th>Source</th><th>Owner</th><th>Status</th><th>Deadline</th><th>Evidence</th></tr>' + rows + '</table>'
+      + '<h2>Evidence index</h2><table><tr><th>ID</th><th>Document</th><th>Type</th><th>Uploaded by</th><th>Date</th><th>Linked obligations</th></tr>' + evid + '</table>'
+      + '<h2>Audit trail (' + aud.length + ' entries)</h2><table><tr><th>When</th><th>Who</th><th>Action</th><th>Ref</th><th>Source</th></tr>' + log + '</table></body></html>';
   }
   startExport() {
     this.setState({ exportState: 'generating', exportStatus: 'collecting register' });
@@ -1301,7 +1330,7 @@ class Component extends DCLogic {
     };
     const res = ar ? walk(out) : out; if (ar) res.note = out.note;
     res.L = ar ? Object.assign({}, D.i18n.en, D.i18n.ar) : D.i18n.en;
-    { const M = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12' }; const [d, m, y] = D.today.split(' '); res.packFile = 'Nuqta_Insurtech_Inspection_Pack_' + y + '-' + M[m] + '-' + d + '.pdf · ' + (ar ? 'موقّع' : 'signed'); }
+    { const M = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12' }; const [d, m, y] = D.today.split(' '); res.packFile = this.packFileName() + ' · ' + (ar ? 'ملف عرض غير موقّع' : 'unsigned demo file'); }
     res.dir = ar ? 'rtl' : 'ltr'; res.lang = ar ? 'ar' : 'en'; res.langLabel = ar ? 'English' : 'العربية';
     res.toggleLang = () => this.setState(s => ({ lang: s.lang === 'ar' ? 'en' : 'ar' }));
     return res;
@@ -1333,7 +1362,7 @@ class Component extends DCLogic {
       return [];
     };
     const wAll = A.grounds.map(g => { const r = ev[g.k]; const open = !!AS.open[g.k];
-      return { k: g.k, badge: ar ? AR_LETTER[g.k] : g.k, arLetter: AR_LETTER[g.k], title: g.title, en: g.en, ar: g.ar, monitor: g.monitor, ownerName: U[g.owner].name, status: r.status, statusStyle: a76Style(r.status), signal: r.signal, detail: r.detail, hasDetail: r.detail.length > 0,
+      return { k: g.k, sama: /SAMA/.test(g.en), badge: ar ? AR_LETTER[g.k] : g.k, arLetter: AR_LETTER[g.k], title: g.title, en: g.en, ar: g.ar, monitor: g.monitor, ownerName: U[g.owner].name, status: r.status, statusStyle: a76Style(r.status), signal: r.signal, detail: r.detail, hasDetail: r.detail.length > 0,
         cardStyle: { background: '#FFFFFF', border: '1px solid #E2E6E9', borderInlineStart: '3px solid ' + (r.status === 'At risk' ? '#B42318' : r.status === 'Watch' ? '#B45309' : r.status === 'Clear' ? '#06694A' : '#8FA2B0'), padding: '16px 20px' },
         linked: (licensed ? [] : r.linked).map(l => ({ label: l.inRegister ? l.id + ' · ' + l.status : l.id + ' · not in register yet', style: l.inRegister ? this.chip('#EEF1F4', '#12293C', { cursor: 'pointer' }) : this.chip('#FFFFFF', '#8FA2B0', { border: '1px dashed #B8B0A0', cursor: 'pointer' }),
           open: () => l.inRegister ? this.openDrawer(l.id) : this.toast(l.id + ' comes from the Implementing Regulations extraction. Approve it in Regulatory Updates to link it here.') })),
@@ -1378,7 +1407,7 @@ class Component extends DCLogic {
     let d = {};
     if (dob) {
       const doneN = dob.procedure.filter(p => p[1]).length;
-      d = { id: dob.id, title: dob.title, reg: dob.reg, ref: dob.ref, srcL: obSrc(dob), excerpt: dob.excerpt, why: dob.why, owner: dob.owner, deadline: dob.deadline, deadlineRaw: dob.deadline, freq: dob.freq, status: dob.status, risk: dob.risk,
+      d = { id: dob.id, sama: /SAMA/.test(dob.excerpt || ''), title: dob.title, reg: dob.reg, ref: dob.ref, srcL: obSrc(dob), excerpt: dob.excerpt, why: dob.why, owner: dob.owner, deadline: dob.deadline, deadlineRaw: dob.deadline, freq: dob.freq, status: dob.status, risk: dob.risk,
         regStyle: this.regStyle(dob.reg), stageStyle: this.chip('#EEF1F4', '#12293C'), stageLabel: stageLabel(dob.stage), statusStyle: this.statusStyle(dob.status), riskStyle: this.riskStyle(dob.risk),
         isPending: dob.status === 'Pending sign-off', stepsDone: doneN, stepsTotal: dob.procedure.length,
         canMarkCompliant: dob.status !== 'Compliant' && dob.status !== 'Pending sign-off' && doneN === dob.procedure.length && dob.evidence.length > 0,
@@ -1416,7 +1445,7 @@ class Component extends DCLogic {
     let ex = { steps: [], progress: 0, cards: [], changes: [], na: [] };
     if (X) {
       const cardStates = X.cards; const approvedIds = Object.keys(cardStates).filter(k => cardStates[k] === 'approved'); const rejectedIds = Object.keys(cardStates).filter(k => cardStates[k] === 'rejected');
-      const allIds = D.extractedNew.map(n => n.id);
+      const allIds = D.extractedNew.map(n => n.id); const chgAll = D.extractedChanges.map(c => c.id); const chgApproved = chgAll.filter(id => cardStates['chg:' + id] === 'approved');
       ex = {
         steps: stepLabels.map((label, i) => { const done = i < X.step || X.step === 4; const active = i === X.step && X.step < 4;
           return { label, done, iconStyle: { width: '20px', height: '20px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: done ? '#06694A' : 'transparent', color: '#FFFFFF', border: done ? '1px solid #06694A' : active ? '2px solid #B8862B' : '1px solid #E2E6E9', borderRadius: active ? '50%' : 0, borderTopColor: active ? 'transparent' : undefined, animation: active ? 'hk-spin 0.9s linear infinite' : 'none' }, textStyle: { color: done ? '#0B1B2E' : active ? '#0B1B2E' : '#8FA2B0', fontWeight: active ? 500 : 400 } }; }),
@@ -1426,7 +1455,7 @@ class Component extends DCLogic {
         tabNew: () => this.setState(s => ({ extract: Object.assign({}, s.extract, { tab: 'new' }) })), tabChanged: () => this.setState(s => ({ extract: Object.assign({}, s.extract, { tab: 'changed' }) })), tabNA: () => this.setState(s => ({ extract: Object.assign({}, s.extract, { tab: 'na' }) })),
         tabNewStyle: this.tabStyle(X.tab === 'new'), tabChangedStyle: this.tabStyle(X.tab === 'changed'), tabNAStyle: this.tabStyle(X.tab === 'na'),
         cards: D.extractedNew.map((n, i) => { const st = cardStates[n.id] || 'pending'; const e = S.cardEdits[n.id] || {}; const owner = e.owner || n.owner; const deadline = e.deadline || n.deadline; const editing = st === 'editing';
-          return { id: n.id, title: n.title, excerpt: n.excerpt, category: n.category, owner, ownerName: U[owner].name, deadline, deadlineRaw: deadline, risk: n.risk, why: n.why, clause: n.ref, regStyle: this.regStyle('IA'), riskStyle: this.riskStyle(n.risk), editing, notEditing: !editing,
+          return { id: n.id, sama: /SAMA/.test(n.excerpt || ''), title: n.title, excerpt: n.excerpt, category: n.category, owner, ownerName: U[owner].name, deadline, deadlineRaw: deadline, risk: n.risk, why: n.why, clause: n.ref, regStyle: this.regStyle('IA'), riskStyle: this.riskStyle(n.risk), editing, notEditing: !editing,
             cardStyle: { background: '#FFFFFF', border: st === 'approved' ? '1px solid #06694A' : st === 'rejected' ? '1px solid #E2E6E9' : '1px dashed #B45309', padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: '12px', opacity: st === 'rejected' ? 0.5 : 1 },
             stateLabel: st === 'approved' ? 'Approved' : st === 'rejected' ? 'Rejected' : 'Pending sign-off', stateStyle: st === 'approved' ? this.chip('#E6F4EE', '#06694A') : st === 'rejected' ? this.chip('#EEF1F4', '#8FA2B0') : this.statusStyle('Pending sign-off'),
             approveLabel: st === 'approved' ? 'Approved' : 'Approve', approveStyle: { fontSize: '12px', fontWeight: 600, color: '#FFFFFF', background: st === 'approved' ? '#0A9A6A' : '#06694A', border: 0, padding: '8px 14px' },
@@ -1436,11 +1465,16 @@ class Component extends DCLogic {
             setDeadline: (ev) => { const v = ev.target.value; this.setState(s => ({ cardEdits: Object.assign({}, s.cardEdits, { [n.id]: Object.assign({}, s.cardEdits[n.id], { deadline: v }) }) })); } }; }),
         changes: D.extractedChanges.map(c => { const o = D.obligations.find(x => x.id === c.id);
           const seg = (after) => (s) => ({ t: s.t, style: s.c ? { background: after ? '#E6F4EE' : '#FBEAE8', color: after ? '#06694A' : '#B42318', textDecoration: after ? 'none' : 'line-through', padding: '0 3px', fontWeight: 500 } : {} });
-          return { id: c.id, title: o.title, field: c.field, ref: o.reg + ' · ' + o.ref, before: c.before.map(seg(false)), after: c.after.map(seg(true)), effect: c.effect }; }),
+          const st = cardStates['chg:' + c.id] || 'pending';
+          return { id: c.id, sama: /SAMA/.test(JSON.stringify(c.after)), title: o.title, field: c.field, ref: o.reg + ' · ' + o.ref, before: c.before.map(seg(false)), after: c.after.map(seg(true)), effect: c.effect,
+            cardStyle: { background: '#FFFFFF', border: st === 'approved' ? '1px solid #06694A' : st === 'rejected' ? '1px solid #E2E6E9' : '1px dashed #B45309', padding: '22px 24px', display: 'flex', flexDirection: 'column', gap: '14px', opacity: st === 'rejected' ? 0.5 : 1 },
+            stateLabel: st === 'approved' ? 'Approved' : st === 'rejected' ? 'Rejected' : 'Pending sign-off', stateStyle: st === 'approved' ? this.chip('#E6F4EE', '#06694A') : st === 'rejected' ? this.chip('#EEF1F4', '#8FA2B0') : this.statusStyle('Pending sign-off'),
+            approveLabel: st === 'approved' ? 'Approved' : 'Approve', approveStyle: { fontSize: '12px', fontWeight: 600, color: '#FFFFFF', background: st === 'approved' ? '#0A9A6A' : '#06694A', border: 0, padding: '8px 14px' },
+            approve: () => this.setCard('chg:' + c.id, 'approved'), reject: () => this.setCard('chg:' + c.id, 'rejected') }; }),
         na: D.notApplicable, naOpen: X.naOpen, naLabel: (X.naOpen ? 'Hide ' : 'Show ') + D.notApplicable.length + ' provisions', toggleNA: () => this.setState(s => ({ extract: Object.assign({}, s.extract, { naOpen: !s.extract.naOpen }) })),
-        footer: `${approvedIds.length} of 6 approved · ${rejectedIds.length} rejected · 2 changes will be applied · every line recorded to the audit trail under Rand Al-Kharashi`,
-        approveAll: () => this.commit(allIds.filter(id => !rejectedIds.includes(id))),
-        approveSelected: () => { if (!approvedIds.length) { this.toast('Select at least one obligation to approve, or use Approve all.'); return; } this.commit(approvedIds); },
+        footer: ar ? `اعتُمد ${approvedIds.length} من 6 التزامات · رُفض ${rejectedIds.length} · اعتُمد ${chgApproved.length} من تعديلين · لا يُطبَّق أي تعديل قبل اعتماده · كل بند يُسجَّل في سجل التدقيق باسم Rand Al-Kharashi` : `${approvedIds.length} of 6 new approved · ${rejectedIds.length} rejected · ${chgApproved.length} of 2 changes approved · no change is applied until you approve it · every line recorded to the audit trail under Rand Al-Kharashi`,
+        approveAll: () => this.commit(allIds.filter(id => !rejectedIds.includes(id)), chgAll.filter(id => cardStates['chg:' + id] !== 'rejected'), true),
+        approveSelected: () => { if (!approvedIds.length && !chgApproved.length) { this.toast('Select at least one obligation to approve, or use Approve all.'); return; } const decided = allIds.every(id => cardStates[id] === 'approved' || cardStates[id] === 'rejected') && chgAll.every(id => cardStates['chg:' + id] === 'approved' || cardStates['chg:' + id] === 'rejected'); this.commit(approvedIds, chgApproved, decided); },
       };
     }
 
@@ -1465,7 +1499,7 @@ class Component extends DCLogic {
     // licensed market (real IA register)
     const MK = D.market; const mf = S.marketF; const mq = mf.q.trim().toLowerCase();
     const mkAll = MK.entities.map(e => Object.assign({}, e, MK.statusOf(e, D.today)));
-    const mkStatusStyle = (s) => s === 'Active' ? this.chip('#E6F4EE', '#06694A') : s === 'Renewal due' ? this.chip('#FCF1E3', '#B45309') : s === 'Expired' ? this.chip('#FBEAE8', '#B42318') : this.chip('#EEF1F4', '#5A6A78', { border: '1px dashed #8FA2B0' });
+    const mkStatusStyle = (s) => s === 'Expiry date in future' ? this.chip('#E6F4EE', '#06694A') : s === 'Renewal due' ? this.chip('#FCF1E3', '#B45309') : s === 'Expired' ? this.chip('#FBEAE8', '#B42318') : this.chip('#EEF1F4', '#5A6A78', { border: '1px dashed #8FA2B0' });
     const inGroup = (e, t) => t === 'All' || e.type === t || (t === '_carriers' && (e.type === 'Insurer' || e.type === 'Reinsurer')) || (t === '_services' && e.sector === 'Insurance services provider');
     const mkRows = mkAll.filter(e => inGroup(e, mf.type) && (mf.status === 'All' || e.status === mf.status) && (!mq || (e.name + ' ' + e.legal + ' ' + e.crn + ' ' + e.licence + ' ' + e.type).toLowerCase().includes(mq)));
     const setMF = (k, v) => this.setState(s => ({ marketF: Object.assign({}, s.marketF, { [k]: v }) }));
@@ -1491,8 +1525,8 @@ class Component extends DCLogic {
     // counterparty check (reinsurer): real register, demo binding rule
     const CPS = S.cp; const cq = CPS.q.trim().toLowerCase();
     const cpRoleOf = (e) => e.type === 'Insurer' || e.type === 'Foreign branch' ? 'Cedant' : e.type === 'Reinsurer' ? 'Retrocessionaire' : e.type === 'Reinsurance broker' ? 'Reinsurance broker' : null;
-    const cpResult = (e) => e.status === 'Active' ? ['Clear to bind', ''] : e.status === 'Renewal due' ? ['Bind, renewal due', 'Licence expires in ' + e.days + ' days (' + e.greg + '). Ask for the renewed licence before the treaty incepts.'] : e.status === 'Expired' ? ['Do not bind', 'Licence expired ' + e.greg + ' (' + e.hijri + ') per the register.'] : ['Hold', 'Expiry cannot be read from the register (' + (e.note || 'no date') + '). Confirm the licence with the Authority.'];
-    const cpStyle = (r) => r === 'Clear to bind' ? this.chip('#E6F4EE', '#06694A') : r === 'Bind, renewal due' ? this.chip('#FCF1E3', '#B45309') : r === 'Do not bind' ? this.chip('#FBEAE8', '#B42318') : this.chip('#EEF1F4', '#5A6A78', { border: '1px dashed #8FA2B0' });
+    const cpResult = (e) => e.status === 'Expiry date in future' ? ['Expiry date valid in source register', ''] : e.status === 'Renewal due' ? ['Expiry within 90 days', 'Licence expires in ' + e.days + ' days (' + e.greg + '). Confirm the renewal with the counterparty and the Authority.'] : e.status === 'Expired' ? ['Verification required', 'Licence expired ' + e.greg + ' (' + e.hijri + ') per the register.'] : ['Expiry date not readable', 'Expiry cannot be read from the register (' + (e.note || 'no date') + '). Confirm the licence with the Authority.'];
+    const cpStyle = (r) => r === 'Expiry date valid in source register' ? this.chip('#E6F4EE', '#06694A') : r === 'Expiry within 90 days' ? this.chip('#FCF1E3', '#B45309') : r === 'Verification required' ? this.chip('#FBEAE8', '#B42318') : this.chip('#EEF1F4', '#5A6A78', { border: '1px dashed #8FA2B0' });
     const cpAll = D.market.entities.filter(e => cpRoleOf(e)).map(e => { const st = D.market.statusOf(e, D.today); const [result, note] = cpResult(Object.assign({}, e, st));
       return Object.assign({}, e, st, { cpRole: cpRoleOf(e), result, note: [note, e.flag ? 'Register row flagged: ' + e.flag + '.' : ''].filter(Boolean).join(' ') }); });
     const cpRows = cpAll.filter(e => (CPS.group === 'All' || e.cpRole === CPS.group) && (CPS.result === 'All' || e.result === CPS.result) && (!cq || (e.name + ' ' + e.legal + ' ' + e.crn + ' ' + e.licence).toLowerCase().includes(cq)));
@@ -1500,8 +1534,8 @@ class Component extends DCLogic {
     const cpN = (r) => cpAll.filter(e => e.result === r).length;
     const cp = { edition: D.market.source.edition, total: cpAll.length, count: cpRows.length, none: cpRows.length === 0, f: CPS,
       summary: ar ? `${cpAll.length} طرفاً مقابلاً محتملاً في السجل · ${cpAll.filter(e => e.cpRole === 'Cedant').length} شركة مُسنِدة، ${cpAll.filter(e => e.cpRole === 'Retrocessionaire').length} معيدا إسناد، ${cpAll.filter(e => e.cpRole === 'Reinsurance broker').length} وسيط إعادة تأمين · بتاريخ ${D.today}` : `${cpAll.length} possible counterparties in the register · ${cpAll.filter(e => e.cpRole === 'Cedant').length} cedants, ${cpAll.filter(e => e.cpRole === 'Retrocessionaire').length} retrocessionaires, ${cpAll.filter(e => e.cpRole === 'Reinsurance broker').length} reinsurance brokers · checked against ${D.today}`,
-      tiles: ['Clear to bind', 'Bind, renewal due', 'Hold', 'Do not bind'].map(r => ({ label: r, n: cpN(r), chip: cpStyle(r),
-        sub: r === 'Clear to bind' ? 'Licence in date' : r === 'Bind, renewal due' ? 'Expires within 90 days' : r === 'Hold' ? 'Expiry not readable' : 'Licence expired', pick: () => setCP({ result: CPS.result === r ? 'All' : r }),
+      tiles: ['Expiry date valid in source register', 'Expiry within 90 days', 'Expiry date not readable', 'Verification required'].map(r => ({ label: r, n: cpN(r), chip: cpStyle(r),
+        sub: r === 'Expiry date valid in source register' ? 'Printed expiry is after today' : r === 'Expiry within 90 days' ? 'Expires within 90 days' : r === 'Expiry date not readable' ? 'Expiry not readable' : 'Printed expiry has passed', pick: () => setCP({ result: CPS.result === r ? 'All' : r }),
         style: { display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'flex-start', textAlign: 'start', padding: '14px 16px', background: '#FFFFFF', border: CPS.result === r ? '1px solid #0B1B2E' : '1px solid #E2E6E9', cursor: 'pointer' } })),
       setQ: (e) => setCP({ q: e.target.value }), setGroup: (e) => setCP({ group: e.target.value }), filtered: CPS.q !== '' || CPS.group !== 'All' || CPS.result !== 'All', clear: () => setCP({ q: '', group: 'All', result: 'All' }),
       rows: cpRows.map(e => ({ name: e.name, legal: e.legal && e.legal !== e.name ? e.legal : '', crn: e.crn || '-', cpRole: e.cpRole, licence: e.licence || '-', greg: e.greg || '-', hijri: e.hijri, result: e.result, resultStyle: cpStyle(e.result), note: e.note,
@@ -1516,30 +1550,30 @@ class Component extends DCLogic {
     const exportCsv = () => {
       const defects = {}; RC.classes.forEach(c => c.list.forEach(r => { (defects[r.id] = defects[r.id] || []).push(c.title); }));
       const q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-      const head = ['id', 'type', 'name', 'legal_name', 'national_id', 'licence_no', 'expiry_as_printed', 'expiry_gregorian', 'expiry_hijri', 'computed_status', 'defects'];
+      const head = ['id', 'type', 'name', 'legal_name', 'national_id', 'licence_no', 'expiry_as_printed', 'expiry_gregorian', 'expiry_hijri', 'computed_status', 'anomalies'];
       const lines = [head.join(',')].concat(RC.rows.map(e => [e.id, e.type, e.name, e.legal, e.crn, e.licence, e.expiry, e.greg, e.hijri, e.status, (defects[e.id] || []).join('; ')].map(q).join(',')));
       try { const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ia-register-reconciled-' + D.today.replace(/ /g, '-') + '.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); } catch (err) {}
-      this.log('Exported reconciled register (CSV) · ' + RC.total + ' rows with computed status and defect list', 'Register file'); this.toast('Reconciled register exported: ' + RC.total + ' rows, with a computed status column.');
+      this.log('Exported reconciled register (CSV) · ' + RC.total + ' rows with computed status and anomaly list', 'Register file'); this.toast('Reconciled register exported: ' + RC.total + ' rows, with a computed status column.');
     };
     const rc = { edition: D.market.source.edition, today: D.today, exportCsv,
-      summary: ar ? `${RC.total} جهة مرخصة · ${RC.affected} صفاً به خلل واحد على الأقل · ${rcClasses.length} أنواع من الخلل · لم يُصحَّح شيء في مكانه` : `${RC.total} licensed entities · ${RC.affected} rows with at least one defect · ${rcClasses.length} defect types · nothing corrected in place`,
+      summary: ar ? `${RC.total} جهة مرخصة · ${RC.affected} صفاً به ملاحظة واحدة على الأقل · ${rcClasses.length} أنواع من الملاحظات · لم يُصحَّح شيء في مكانه` : `${RC.total} licensed entities · ${RC.affected} rows with at least one anomaly · ${rcClasses.length} anomaly types · nothing corrected in place`,
       tiles: [{ label: 'ENTITIES IN THE REGISTER', n: RC.total, sub: RC.rows.filter(e => e.sector !== 'Insurance services provider').length + ' insurance and reinsurance, ' + RC.rows.filter(e => e.sector === 'Insurance services provider').length + ' services providers' },
-        { label: 'ROWS WITH A DEFECT', n: RC.affected, sub: Math.round(RC.affected / RC.total * 100) + '% of the register' },
-        { label: 'EXPIRED BUT LISTED', n: RC.statusDist.find(d => d.s === 'Expired').n, sub: 'Still published as licensed' },
-        { label: 'DATES TO CONFIRM', n: RC.statusDist.find(d => d.s === 'Date needs review').n, sub: 'Unreadable, malformed, missing or implausible' }],
-      dist: RC.statusDist.map(d => ({ s: d.s, n: d.n, style: d.s === 'Active' ? this.chip('#E6F4EE', '#06694A') : d.s === 'Renewal due' ? this.chip('#FCF1E3', '#B45309') : d.s === 'Expired' ? this.chip('#FBEAE8', '#B42318') : this.chip('#EEF1F4', '#5A6A78', { border: '1px dashed #8FA2B0' }) })),
+        { label: 'ROWS WITH AN ANOMALY', n: RC.affected, sub: Math.round(RC.affected / RC.total * 100) + '% of the register' },
+        { label: 'PRINTED EXPIRY BEFORE TODAY', n: RC.statusDist.find(d => d.s === 'Expired').n, sub: 'Renewal not shown in the file' },
+        { label: 'HIJRI EXPIRY DATES', n: RC.rows.filter(e => e.format === 'Hijri').length, sub: 'Marked هـ; the rest are marked م' }],
+      dist: RC.statusDist.map(d => ({ s: d.s, n: d.n, style: d.s === 'Expiry date in future' ? this.chip('#E6F4EE', '#06694A') : d.s === 'Renewal due' ? this.chip('#FCF1E3', '#B45309') : d.s === 'Expired' ? this.chip('#FBEAE8', '#B42318') : this.chip('#EEF1F4', '#5A6A78', { border: '1px dashed #8FA2B0' }) })),
       classes: rcClasses.map(c => { const open = !!RS.open[c.key] && c.n > 0; const logged = !!RS.logged[c.key];
         return { title: ar ? c.titleAr : c.title, titleAr: ar ? c.title : c.titleAr, what: ar ? D.reconAr[c.key][0] : c.what, fix: ar ? D.reconAr[c.key][1] : c.fix, severity: c.severity, sevStyle: sevStyle(c.severity), isStatus: c.key === 'noStatus',
           nLabel: c.key === 'noStatus' ? (ar ? 'كل الـ' : 'All ') + RC.total : c.n + (ar ? ' صف' : c.n === 1 ? ' row' : ' rows'), list: c.list, hasList: c.n > 0, open, toggleLabel: open ? 'Hide rows' : ar ? 'عرض ' + c.n + ' صف' : 'Show ' + c.n + (c.n === 1 ? ' row' : ' rows'),
           toggle: () => setRC({ open: Object.assign({}, S.recon.open, { [c.key]: !open }) }), logged, notLogged: !logged,
-          log: () => { setRC({ logged: Object.assign({}, S.recon.logged, { [c.key]: true }) }); this.log('Register defect logged for correction: ' + c.title + (c.n ? ' (' + c.n + ' rows)' : ''), 'Register file'); this.toast('Logged for correction: ' + c.title + '.'); },
+          log: () => { setRC({ logged: Object.assign({}, S.recon.logged, { [c.key]: true }) }); this.log('Register anomaly logged for correction: ' + c.title + (c.n ? ' (' + c.n + ' rows)' : ''), 'Register file'); this.toast('Logged for correction: ' + c.title + '.'); },
           cardStyle: { background: '#FFFFFF', border: '1px solid #E2E6E9', borderInlineStart: '3px solid ' + (c.severity === 'High' ? '#B42318' : c.severity === 'Medium' ? '#B45309' : '#8FA2B0'), padding: '16px 20px' } }; }) };
 
     // settings
     const activities = Object.keys(S.activities).map(name => { const on = S.activities[name]; return { name, on,
       style: { display: 'flex', alignItems: 'center', gap: '10px', fontSize: '13px', padding: '10px 14px', border: '1px solid ' + (on ? '#0B1B2E' : '#E2E6E9'), background: on ? '#F6F7F8' : '#FFFFFF', color: '#0B1B2E' },
       boxStyle: { width: '16px', height: '16px', border: on ? '1px solid #06694A' : '1px solid #B8B0A0', background: on ? '#06694A' : '#FFFFFF', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center' },
-      toggle: () => { this.setState(s => ({ activities: Object.assign({}, s.activities, { [name]: !s.activities[name] }) })); this.toast('Re-mapping obligations for updated activities. Changes will be proposed for sign-off.'); } }; });
+      toggle: () => { this.setState(s => ({ activities: Object.assign({}, s.activities, { [name]: !s.activities[name] }) })); this.toast(t('Activity setting saved. Automatic re-mapping is not built in this prototype; the register does not change.', 'حُفظ إعداد النشاط. إعادة الربط التلقائي غير مبنية في هذا النموذج؛ ولا يتغير السجل.')); } }; });
 
     // ---- licensed-insurer mode, fraud checks, PDPL, vault upload (all company data MOCK)
     const I18 = ar ? Object.assign({}, D.i18n.en, D.i18n.ar) : D.i18n.en;
@@ -1599,7 +1633,7 @@ class Component extends DCLogic {
       frTitle: t('Fraud indicator checks', 'فحص مؤشرات الاحتيال'),
       frSub: ar ? `${claimRows.length} مطالبة تجريبية · ${flaggedN} محالة للمراجعة · ${claimRows.length - flaggedN} دون مؤشرات · حد المراجعة ${sar(D.fraudThreshold)} (تجريبي)` : `${claimRows.length} mock claims · ${flaggedN} flagged for review · ${claimRows.length - flaggedN} with no indicator · review threshold ${sar(D.fraudThreshold)} (mock)`,
       frBanner: t('Rule checks from the regulator\'s published indicators. Flags for human review, not a fraud verdict.', 'فحوص قواعد مبنية على المؤشرات التي نشرتها الجهة الرقابية. الإحالات للمراجعة البشرية، وليست حكماً بوجود احتيال.'),
-      frBannerSub: t('Indicator text is verbatim from Table III: Typical Policyholder Fraud Indicators, Anti Fraud Regulation (SAMA, 2008), as published on ia.gov.sa. The rule that tests each indicator is Hawkmatech\'s design. Claims, members and providers are invented.', 'نص المؤشرات منقول حرفياً من الجدول الثالث: المؤشرات النموذجية لاحتيال حملة الوثائق، لائحة مكافحة الاحتيال (ساما، 2008)، كما هي منشورة في ia.gov.sa، ونقلناه بالإنجليزية كما ورد. القاعدة التي تختبر كل مؤشر من تصميم Hawkmatech. المطالبات والأعضاء ومقدمو الخدمة وهميون.'),
+      frBannerSub: t('Indicator text is verbatim from Table III: Typical Policyholder Fraud Indicators, Anti Fraud Regulation (SAMA, 2008), as published on ia.gov.sa. Issued by SAMA, now supervised by the Insurance Authority. The rule that tests each indicator is Hawkmatech\'s design. Claims, members and providers are invented.', 'نص المؤشرات منقول حرفياً من الجدول الثالث: المؤشرات النموذجية لاحتيال حملة الوثائق، لائحة مكافحة الاحتيال (ساما، 2008)، كما هي منشورة في ia.gov.sa، ونقلناه بالإنجليزية كما ورد. صادرة عن البنك المركزي السعودي (ساما)، والإشراف الآن لهيئة التأمين. القاعدة التي تختبر كل مؤشر من تصميم Hawkmatech. المطالبات والأعضاء ومقدمو الخدمة وهميون.'),
       frSrc: srcLink('antifraud'), claims: claimRows,
       frHead: [t('CLAIM', 'المطالبة'), t('MEMBER', 'العضو'), t('TYPE', 'النوع'), t('PROVIDER', 'مقدم الخدمة'), t('AMOUNT', 'المبلغ'), t('CLAIM DATE', 'تاريخ المطالبة'), t('INDICATORS FIRED', 'المؤشرات المُطلقة'), t('RESULT', 'النتيجة')],
       ruleLbl: t('Test applied:', 'الاختبار المطبق:'), clearLabel: t('Reviewed, no action', 'روجعت، دون إجراء'), referLabel: t('Refer to fraud unit', 'إحالة لوحدة الاحتيال'),
@@ -1648,7 +1682,7 @@ class Component extends DCLogic {
       summary: ar ? `${ST.total} التزاماً · ${gapsN} فجوة · ${pendingN} بانتظار الاعتماد` : `${ST.total} obligations · ${gapsN} gaps · ${pendingN} pending sign-off`, rows, rowCount: rows.length, noRows: rows.length === 0, filters: f, owners: ownersList, categories, filtersActive,
       setQ: setF('q'), setReg: setF('reg'), setStage: setF('stage'), setStatus: setF('status'), setRisk: setF('risk'), setOwnerF: setF('owner'), setCategory: setF('category'), clearFilters: () => this.setState({ filters: this.initial().filters }),
       startExport: () => this.startExport(), exportOpen: !!S.exportState, exportGenerating: S.exportState === 'generating', exportReady: S.exportState === 'ready', exportStatus: S.exportStatus, closeExport: () => this.setState({ exportState: null }),
-      downloadExport: () => { this.setState(s => ({ exportState: null, audit: [this.entry('Exported inspection pack (Insurance Authority) · ' + ST.total + ' obligations', 'Register'), ...s.audit] })); this.toast('Inspection pack downloaded. Export recorded in audit trail.'); },
+      downloadExport: () => { const name = this.packFileName(); const ok = this.saveFile(name, this.buildPack(), 'text/html;charset=utf-8'); this.setState(s => ({ exportState: null, audit: ok ? [this.entry('Exported inspection pack (HTML file) · ' + ST.total + ' obligations', 'Register'), ...s.audit] : s.audit })); this.toast(ok ? t('Inspection pack saved as ' + name + '. Unsigned demo file.', 'حُفظت حزمة التفتيش باسم ' + name + '. ملف عرض غير موقّع.') : t('The browser blocked the download.', 'منع المتصفح التنزيل.')); },
       drawerOpen: !!dob, d, closeDrawer: () => this.setState({ drawerId: null, picker: false, tip: false }), note: S.note, setNote: (e) => this.setState({ note: e.target.value }), picker: S.picker, openPicker: () => this.setState({ picker: true }), closePicker: () => this.setState({ picker: false }),
       tip: S.tip, showTip: () => this.setState({ tip: true }), hideTip: () => this.setState({ tip: false }), toastRulebook: (e) => { e.preventDefault(); this.toast('Opening the source text at ' + (dob ? dob.ref : '') + ' on ia.gov.sa (external link in production).'); },
       readinessTitle: mode === 'application' ? 'Licensing readiness' : 'Ongoing compliance', readinessKicker: mode === 'application' ? 'READINESS TO SUBMIT' : 'ONGOING COMPLIANCE COVERAGE', readinessPct: mode === 'application' ? ST.readiness : ST.ongoingPct,
@@ -1656,7 +1690,7 @@ class Component extends DCLogic {
       gapsTitle: mode === 'application' ? 'TOP 5 GAPS BLOCKING SUBMISSION' : 'TOP 5 OPEN ONGOING OBLIGATIONS', topGaps, groups, modeApplication: () => this.setState({ readinessMode: 'application' }), modeOngoing: () => this.setState({ readinessMode: 'ongoing' }), appTabStyle: segStyle(mode === 'application'), ongoingTabStyle: segStyle(mode === 'ongoing'),
       showUpdatesList: !X || X.phase === 'running', showResults: !!X && X.phase === 'results', extractRunning: !!X && X.phase === 'running', ex, closeResults: () => this.setState({ extract: null }), updates,
       vaultSummary: licensed ? t(S.uploads.length + ' files uploaded in this session · evidence is listed against an obligation', S.uploads.length + ' ملفات مرفوعة في هذه الجلسة · كل دليل مدرج مقابل التزام') : ar ? `${D.documents.length} مستنداً · ${D.documents.filter(x => x.status !== 'Current').length} قاربت الانتهاء أو انتهت · ${docs.filter(x => x.linkLabel === 'Unlinked').length} غير مرتبطة` : `${D.documents.length} documents · ${D.documents.filter(x => x.status !== 'Current').length} expiring or expired · ${docs.filter(x => x.linkLabel === 'Unlinked').length} unlinked`, docs, vaultDocOpen: !!vdoc, vd, closeVaultDoc: () => this.setState({ vaultDocId: null }), toastUpload: () => this.toast('Upload is simulated in this prototype.'),
-      auditRows, auditFilters, toastAudit: () => { this.log('Exported audit log (CSV, signed)', role === 'insurer' ? 'Register' : 'Audit'); this.toast('Audit log exported as signed CSV.'); },
+      auditRows, auditFilters, toastAudit: () => { const q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; const rows = (role === 'insurer' ? S.audit : S.roleAudit[role]) || []; const csv = '\ufeff' + [['when', 'who', 'action', 'ref', 'source'].join(',')].concat(rows.map(a => [a.when, a.who, a.what, a.ob, a.source].map(q).join(','))).concat(['', q('Synthetic demonstration data. Not digitally signed.')]).join('\r\n'); const name = 'audit-log-' + new Date().toISOString().slice(0, 10) + '.csv'; const ok = this.saveFile(name, csv, 'text/csv;charset=utf-8'); if (ok) this.log('Exported audit log (CSV, ' + rows.length + ' entries)', role === 'insurer' ? 'Register' : 'Audit'); this.toast(ok ? t('Audit log saved as ' + name + ' (' + rows.length + ' entries, unsigned).', 'حُفظ سجل التدقيق باسم ' + name + ' (' + rows.length + ' قيداً، غير موقّع).') : t('The browser blocked the download.', 'منع المتصفح التنزيل.')); },
       activities, toastIA: () => this.toast('Further Insurance Authority rules and circulars are mapped as they are added. Consultation drafts are tracked, never treated as binding.'),
       toast: S.toast, hasToast: !!S.toast,
     };
