@@ -11,7 +11,7 @@
 <helmet>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
-<script src="./hawkma-data.js?v=rtl1"></script>
+<script src="./hawkma-data.js?v=audit1"></script>
 <style>
   body { margin:0; background:#E9EBED; font-family:'IBM Plex Sans',sans-serif; color:#0B1B2E; }
   a { color:#7A5A12; text-decoration:none; } a:hover { color:#B8862B; }
@@ -61,6 +61,7 @@
           </div>
         </div>
         <div style="display:flex; flex-direction:column; gap:22px; max-width:440px">
+          <span style="font-family:'Outfit',sans-serif; font-size:18px; font-weight:500; color:#D8AC4E; letter-spacing:-0.01em">{{ L.k233 }}</span>
           <span style="font-family:'Outfit',sans-serif; font-size:44px; font-weight:400; letter-spacing:-0.035em; line-height:1.08; text-wrap:pretty">{{ L.k001 }}</span>
           <span style="font-size:14px; line-height:1.7; color:#93A4B3">{{ L.k002 }}</span>
         </div>
@@ -383,7 +384,7 @@
                       <td style="padding:14px 10px"><span style="{{ u.regStyle }}">{{ u.reg }}</span></td>
                       <td style="padding:14px 10px; color:#4A5A68">{{ u.type }}</td>
                       <td style="padding:14px 10px; color:#4A5A68; white-space:nowrap">{{ u.received }}</td>
-                      <td style="padding:14px 10px"><span style="{{ u.statusStyle }}">{{ u.status }}</span></td>
+                      <td style="padding:14px 10px"><span style="display:flex; flex-direction:column; gap:4px; align-items:flex-start"><span style="{{ u.statusStyle }}">{{ u.status }}</span><sc-if value="{{ u.closesLabel }}"><span style="{{ u.closesStyle }}">{{ u.closesLabel }}</span></sc-if></span></td>
                       <td style="padding:14px 20px; text-align:end; font-family:'Outfit',sans-serif; font-size:16px">{{ u.found }}</td>
                     </tr>
                   </sc-for>
@@ -425,7 +426,7 @@
                         <sc-if value="{{ c.notEditing }}"><span>{{ c.ownerName }}</span></sc-if>
                       </span>
                       <span style="display:flex; flex-direction:column; gap:3px"><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">{{ L.k067 }}</span>
-                        <sc-if value="{{ c.editing }}"><input value="{{ c.deadline }}" onChange="{{ c.setDeadline }}" style="height:28px; border:1px solid #E2E6E9; background:#FFFFFF; font-size:12px; padding:0 6px; width:100%"></sc-if>
+                        <sc-if value="{{ c.editing }}"><input value="{{ c.deadlineRaw }}" onChange="{{ c.setDeadline }}" style="height:28px; border:1px solid #E2E6E9; background:#FFFFFF; font-size:12px; padding:0 6px; width:100%"></sc-if>
                         <sc-if value="{{ c.notEditing }}"><span>{{ c.deadline }}</span></sc-if>
                       </span>
                       <span style="display:flex; flex-direction:column; gap:3px; align-items:flex-start"><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">{{ L.k069 }}</span><span style="{{ c.riskStyle }}">{{ c.risk }}</span></span>
@@ -829,7 +830,7 @@
           <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">{{ L.k195 }}</span>
           <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px">
             <label style="display:flex; flex-direction:column; gap:5px"><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">{{ L.k066 }}</span><select value="{{ d.owner }}" onChange="{{ d.setOwner }}" style="height:36px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 8px; font-size:13px; color:#0B1B2E"><sc-for list="{{ owners }}" as="u"><option value="{{ u.key }}">{{ u.name }}</option></sc-for></select></label>
-            <label style="display:flex; flex-direction:column; gap:5px"><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">{{ L.k067 }}</span><input value="{{ d.deadline }}" onChange="{{ d.setDeadline }}" style="height:36px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E"></label>
+            <label style="display:flex; flex-direction:column; gap:5px"><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">{{ L.k067 }}</span><input value="{{ d.deadlineRaw }}" onChange="{{ d.setDeadline }}" style="height:36px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E"></label>
             <label style="display:flex; flex-direction:column; gap:5px"><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">{{ L.k196 }}</span><select value="{{ d.freq }}" onChange="{{ d.setFreq }}" style="height:36px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 8px; font-size:13px; color:#0B1B2E"><option value="Once">{{ L.k197 }}</option><option value="Monthly">{{ L.k198 }}</option><option value="Quarterly">{{ L.k199 }}</option><option value="Annually">{{ L.k200 }}</option></select></label>
           </div>
         </div>
@@ -949,7 +950,7 @@
         <div style="display:flex; align-items:center; gap:14px; padding:16px; background:#F6F7F8; font-size:13px; color:#4A5A68"><span style="width:20px; height:20px; border:2px solid #E2E6E9; border-top-color:#06694A; border-radius:50%; animation:hk-spin 0.9s linear infinite; flex-shrink:0"></span>{{ L.k224 }} {{ exportStatus }}</div>
       </sc-if>
       <sc-if value="{{ exportReady }}">
-        <div style="display:flex; align-items:center; gap:14px; padding:16px; background:#E6F4EE; font-size:13px; color:#06694A"><span style="width:22px; height:22px; background:#06694A; color:#FFFFFF; display:flex; align-items:center; justify-content:center; flex-shrink:0"><svg viewBox="0 0 24 24" width="14" height="14"><use href="#i-check"></use></svg></span><span style="display:flex; flex-direction:column; gap:1px"><span style="font-weight:600">{{ L.k225 }}</span><span style="color:#4A5A68">{{ L.k226 }}</span></span></div>
+        <div style="display:flex; align-items:center; gap:14px; padding:16px; background:#E6F4EE; font-size:13px; color:#06694A"><span style="width:22px; height:22px; background:#06694A; color:#FFFFFF; display:flex; align-items:center; justify-content:center; flex-shrink:0"><svg viewBox="0 0 24 24" width="14" height="14"><use href="#i-check"></use></svg></span><span style="display:flex; flex-direction:column; gap:1px"><span style="font-weight:600">{{ L.k225 }}</span><span style="color:#4A5A68">{{ packFile }}</span></span></div>
         <div style="display:flex; gap:10px; justify-content:flex-end"><button onClick="{{ closeExport }}" style="font-size:13px; color:#0B1B2E; background:#FFFFFF; border:1px solid #E2E6E9; padding:10px 16px">{{ L.k227 }}</button><button onClick="{{ downloadExport }}" style="font-size:13px; font-weight:600; color:#FFFFFF; background:#06694A; border:0; padding:10px 16px">{{ L.k228 }}</button></div>
       </sc-if>
     </div>
@@ -1065,15 +1066,16 @@ class Component extends DCLogic {
   // ---- language: Arabic-first. Translate displayed enum/label strings by exact match; never touch values used for logic or select options.
   finish(out, ar) {
     const D = window.HAWKMA_DATA; const T = D.tr || {};
-    const SKIP = { f: 1, filters: 1, v: 1, key: 1, id: 1, owner: 1, deadline: 1, note: 1, L: 1, toast: 1, alt: 1, email: 1 };
+    const SKIP = { f: 1, filters: 1, v: 1, key: 1, id: 1, owner: 1, freq: 1, deadlineRaw: 1, titleAr: 1, L: 1, alt: 1, email: 1 }; const tx = D.trText || (x => T[x] || x);
     const walk = (x, k) => {
-      if (typeof x === 'string') return T[x] || x;
+      if (typeof x === 'string') return tx(x);
       if (Array.isArray(x)) return x.map(y => walk(y, k));
       if (x && typeof x === 'object' && Object.getPrototypeOf(x) === Object.prototype) { const o = {}; for (const kk in x) o[kk] = (SKIP[kk] || /style$/i.test(kk)) ? x[kk] : walk(x[kk], kk); return o; }
       return x;
     };
-    const res = ar ? walk(out) : out;
+    const res = ar ? walk(out) : out; if (ar) res.note = out.note;
     res.L = ar ? Object.assign({}, D.i18n.en, D.i18n.ar) : D.i18n.en;
+    { const M = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12' }; const [d, m, y] = D.today.split(' '); res.packFile = 'Nuqta_Insurtech_Inspection_Pack_' + y + '-' + M[m] + '-' + d + '.pdf · ' + (ar ? 'موقّع' : 'signed'); }
     res.dir = ar ? 'rtl' : 'ltr'; res.lang = ar ? 'ar' : 'en'; res.langLabel = ar ? 'English' : 'العربية';
     res.toggleLang = () => this.setState(s => ({ lang: s.lang === 'ar' ? 'en' : 'ar' }));
     return res;
@@ -1142,7 +1144,7 @@ class Component extends DCLogic {
     let d = {};
     if (dob) {
       const doneN = dob.procedure.filter(p => p[1]).length;
-      d = { id: dob.id, title: dob.title, reg: dob.reg, ref: dob.ref, excerpt: dob.excerpt, why: dob.why, owner: dob.owner, deadline: dob.deadline, freq: dob.freq, status: dob.status, risk: dob.risk,
+      d = { id: dob.id, title: dob.title, reg: dob.reg, ref: dob.ref, excerpt: dob.excerpt, why: dob.why, owner: dob.owner, deadline: dob.deadline, deadlineRaw: dob.deadline, freq: dob.freq, status: dob.status, risk: dob.risk,
         regStyle: this.regStyle(dob.reg), stageStyle: this.chip('#EEF1F4', '#12293C'), stageLabel: stageLabel(dob.stage), statusStyle: this.statusStyle(dob.status), riskStyle: this.riskStyle(dob.risk),
         isPending: dob.status === 'Pending sign-off', stepsDone: doneN, stepsTotal: dob.procedure.length,
         canMarkCompliant: dob.status !== 'Compliant' && dob.status !== 'Pending sign-off' && doneN === dob.procedure.length && dob.evidence.length > 0,
@@ -1155,8 +1157,8 @@ class Component extends DCLogic {
         setOwner: (e) => { const v = e.target.value; this.updateOb(dob.id, o => Object.assign({}, o, { owner: v, log: [...o.log, { when: this.today(), who: 'Rand Al-Kharashi', what: 'Owner changed to ' + U[v].name }] }), this.entry(`Owner changed: ${U[dob.owner].name} → ${U[v].name}`, dob.id)); this.toast('Owner assigned: ' + U[v].name + '. Notified.'); },
         setDeadline: (e) => { const v = e.target.value; this.updateOb(dob.id, o => Object.assign({}, o, { deadline: v }), this.entry(`Deadline changed: ${dob.deadline} → ${v}`, dob.id)); },
         setFreq: (e) => { const v = e.target.value; this.updateOb(dob.id, o => Object.assign({}, o, { freq: v }), this.entry('Review frequency set to ' + v, dob.id)); },
-        approve: () => { const note = S.note.trim(); this.updateOb(dob.id, o => Object.assign({}, o, { status: 'In progress', log: [...o.log, { when: this.today(), who: 'Rand Al-Kharashi', what: 'Approved obligation' + (note ? ': ' + note : '') }] }), this.entry('Approved extraction' + (note ? ' — ' + note : ''), dob.id)); this.setState({ note: '' }); this.toast('Obligation approved. Status set to In progress; owner notified.'); },
-        reject: () => { this.setState(s => ({ obligations: s.obligations.filter(o => o.id !== dob.id), audit: [this.entry('Rejected extraction' + (S.note.trim() ? ' — ' + S.note.trim() : ''), dob.id), ...s.audit], drawerId: null })); this.toast('Extraction rejected and removed from register. Recorded in audit trail.'); },
+        approve: () => { const note = S.note.trim(); this.updateOb(dob.id, o => Object.assign({}, o, { status: 'In progress', log: [...o.log, { when: this.today(), who: 'Rand Al-Kharashi', what: 'Approved obligation' + (note ? ': ' + note : '') }] }), this.entry('Approved extraction' + (note ? ': ' + note : ''), dob.id)); this.setState({ note: '' }); this.toast('Obligation approved. Status set to In progress; owner notified.'); },
+        reject: () => { this.setState(s => ({ obligations: s.obligations.filter(o => o.id !== dob.id), audit: [this.entry('Rejected extraction' + (S.note.trim() ? ': ' + S.note.trim() : ''), dob.id), ...s.audit], drawerId: null })); this.toast('Extraction rejected and removed from register. Recorded in audit trail.'); },
         markCompliant: () => { this.updateOb(dob.id, o => Object.assign({}, o, { status: 'Compliant', log: [...o.log, { when: this.today(), who: 'Rand Al-Kharashi', what: 'Status set to Compliant' }] }), this.entry('Status changed: ' + dob.status + ' → Compliant', dob.id)); this.toast('Marked compliant.'); },
       };
     }
@@ -1190,7 +1192,7 @@ class Component extends DCLogic {
         tabNew: () => this.setState(s => ({ extract: Object.assign({}, s.extract, { tab: 'new' }) })), tabChanged: () => this.setState(s => ({ extract: Object.assign({}, s.extract, { tab: 'changed' }) })), tabNA: () => this.setState(s => ({ extract: Object.assign({}, s.extract, { tab: 'na' }) })),
         tabNewStyle: this.tabStyle(X.tab === 'new'), tabChangedStyle: this.tabStyle(X.tab === 'changed'), tabNAStyle: this.tabStyle(X.tab === 'na'),
         cards: D.extractedNew.map((n, i) => { const st = cardStates[n.id] || 'pending'; const e = S.cardEdits[n.id] || {}; const owner = e.owner || n.owner; const deadline = e.deadline || n.deadline; const editing = st === 'editing';
-          return { id: n.id, title: n.title, excerpt: n.excerpt, category: n.category, owner, ownerName: U[owner].name, deadline, risk: n.risk, why: n.why, clause: n.ref, regStyle: this.regStyle('IA'), riskStyle: this.riskStyle(n.risk), editing, notEditing: !editing,
+          return { id: n.id, title: n.title, excerpt: n.excerpt, category: n.category, owner, ownerName: U[owner].name, deadline, deadlineRaw: deadline, risk: n.risk, why: n.why, clause: n.ref, regStyle: this.regStyle('IA'), riskStyle: this.riskStyle(n.risk), editing, notEditing: !editing,
             cardStyle: { background: '#FFFFFF', border: st === 'approved' ? '1px solid #06694A' : st === 'rejected' ? '1px solid #E2E6E9' : '1px dashed #B45309', padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: '12px', opacity: st === 'rejected' ? 0.5 : 1 },
             stateLabel: st === 'approved' ? 'Approved' : st === 'rejected' ? 'Rejected' : 'Pending sign-off', stateStyle: st === 'approved' ? this.chip('#E6F4EE', '#06694A') : st === 'rejected' ? this.chip('#EEF1F4', '#8FA2B0') : this.statusStyle('Pending sign-off'),
             approveLabel: st === 'approved' ? 'Approved' : 'Approve', approveStyle: { fontSize: '12px', fontWeight: 600, color: '#FFFFFF', background: st === 'approved' ? '#0A9A6A' : '#06694A', border: 0, padding: '8px 14px' },
@@ -1209,7 +1211,9 @@ class Component extends DCLogic {
     }
 
     // updates table
-    const updates = S.updates.map(u => ({ ...u, regStyle: this.regStyle(u.reg), statusStyle: this.statusStyle(u.status), click: () => { if (u.id === 'U1' && u.status !== 'Reviewed') this.startExtract(); else this.toast(u.note || (u.status === 'Reviewed' ? 'Already reviewed. Obligations are in the register.' : 'Archived document. Obligations already in register.')); } }));
+    const closeDays = (c) => c ? Math.round((Date.parse(c + ' UTC') - Date.parse(D.today + ' UTC')) / 86400000) : null;
+    const closesLabel = (u) => { const n = closeDays(u.closes); if (n == null) return ''; if (n < 0) return ar ? 'أُغلق الاستطلاع ' + u.closes : 'Consultation closed ' + u.closes; if (n === 0) return ar ? 'يُغلق الاستطلاع اليوم ' + u.closes : 'Consultation closes today, ' + u.closes; return ar ? 'يُغلق الاستطلاع ' + u.closes + ' · متبقٍ ' + n + ' يوماً' : 'Consultation closes ' + u.closes + ' · ' + n + (n === 1 ? ' day' : ' days') + ' left'; };
+    const updates = S.updates.map(u => ({ ...u, closesLabel: closesLabel(u), closesStyle: { fontSize: '11px', fontWeight: 600, color: closeDays(u.closes) != null && closeDays(u.closes) <= 7 ? '#B42318' : '#B45309', whiteSpace: 'nowrap' }, regStyle: this.regStyle(u.reg), statusStyle: this.statusStyle(u.status), click: () => { if (u.id === 'U1' && u.status !== 'Reviewed') this.startExtract(); else this.toast(u.note || (u.status === 'Reviewed' ? 'Already reviewed. Obligations are in the register.' : 'Archived document. Obligations already in register.')); } }));
 
     // vault
     const linkedFor = (docId) => S.obligations.filter(o => o.evidence.includes(docId));
