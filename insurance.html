@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hawkmatech · حوكمة · Insurance compliance</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+  :root { --navy: #0B1B2E; --gold: #B8862B; --gold-l: #D8AC4E; --ink: #0B1B2E; --muted: #5A6A78; --line: #E2E6E9; --paper: #F6F7F8; --green: #06694A; --amber: #B45309; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, sans-serif; color: var(--ink); background: #FFFFFF; line-height: 1.6; }
+  html[dir=ltr] body { font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif; }
+  html[lang=ar] [data-l=en], html[lang=en] [data-l=ar] { display: none !important; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+  .display { font-family: 'Outfit', 'IBM Plex Sans Arabic', sans-serif; font-weight: 400; letter-spacing: -0.03em; }
+  header { background: var(--navy); color: #FFFFFF; }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand b { font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 500; letter-spacing: -0.04em; }
+  .brand i { font-style: normal; color: var(--gold-l); font-size: 15px; font-weight: 500; }
+  .nav { display: flex; align-items: center; gap: 22px; font-size: 14px; }
+  .nav a { color: #C9D3DC; text-decoration: none; }
+  .nav a:hover { color: #FFFFFF; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 20px; font-size: 14px; font-weight: 600; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; }
+  .btn-gold { background: var(--gold); color: var(--navy); }
+  .btn-line { background: transparent; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.35); }
+  .btn-navy { background: var(--navy); color: #FFFFFF; }
+  .lang { background: transparent; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.35); height: 34px; padding: 0 12px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .hero { padding: 72px 0 88px; }
+  .kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: var(--gold-l); }
+  .hero h1 { font-size: 46px; line-height: 1.15; margin: 18px 0 20px; max-width: 900px; }
+  .hero p { font-size: 17px; color: #C9D3DC; max-width: 720px; margin: 0 0 30px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 30px; margin: 0 0 10px; }
+  .lead { color: var(--muted); max-width: 760px; margin: 0 0 32px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .card { border: 1px solid var(--line); padding: 22px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; }
+  .card h3 { margin: 0; font-size: 17px; font-weight: 600; }
+  .card p { margin: 0; font-size: 14px; color: #4A5A68; }
+  .chip { display: inline-flex; align-items: center; width: fit-content; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; padding: 3px 8px; white-space: nowrap; }
+  .c-green { background: #E6F4EE; color: var(--green); }
+  .c-amber { background: #FCF1E3; color: var(--amber); }
+  .c-plan { background: #FFFFFF; color: var(--muted); border: 1px dashed #8FA2B0; }
+  .c-prop { background: #F3EEE3; color: #7A5A12; border: 1px dashed var(--gold); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--line); }
+  .step { padding: 22px; border-inline-end: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+  .step:last-child { border-inline-end: 0; }
+  .num { width: 30px; height: 30px; background: var(--navy); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Outfit', sans-serif; font-size: 14px; }
+  .step h3 { margin: 4px 0 0; font-size: 16px; }
+  .step p { margin: 0; font-size: 13px; color: #4A5A68; }
+  .sample { margin-top: 26px; border: 1px solid var(--line); border-inline-start: 3px solid var(--gold); padding: 18px 22px; display: grid; grid-template-columns: 110px 1fr auto; gap: 18px; align-items: center; background: var(--paper); }
+  .ref { font-variant-numeric: tabular-nums; color: #8FA2B0; font-size: 13px; }
+  .meta { font-size: 12px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 16px 12px; border-bottom: 1px solid var(--line); font-size: 15px; vertical-align: middle; }
+  td.price { font-family: 'Outfit', sans-serif; font-size: 17px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.unit { font-size: 13px; color: var(--muted); }
+  .tagline { font-family: 'Outfit', 'IBM Plex Sans Arabic', sans-serif; font-size: 22px; color: #7A5A12; margin: 0 0 18px; }
+  .demo { background: var(--navy); color: #FFFFFF; border: 0; }
+  .demo .lead { color: #C9D3DC; }
+  .wl { display: flex; gap: 8px; max-width: 480px; margin-top: 22px; }
+  .wl input { flex: 1; height: 44px; border: 1px solid rgba(255,255,255,0.35); background: transparent; color: #FFFFFF; padding: 0 12px; font-size: 14px; font-family: inherit; }
+  .thanks { margin-top: 22px; background: #E6F4EE; color: var(--green); padding: 12px 16px; font-weight: 500; max-width: 480px; display: none; }
+  footer { padding: 28px 0 40px; font-size: 12px; color: var(--muted); }
+  @media (max-width: 900px) { .grid4, .steps { grid-template-columns: 1fr 1fr; } .hero h1 { font-size: 34px; } .nav a { display: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mk-duo" viewBox="0 0 64 64">
+    <rect x="4" y="4" width="13" height="56" fill="currentColor"></rect><rect x="4" y="4" width="21" height="13" fill="currentColor"></rect><rect x="4" y="47" width="21" height="13" fill="currentColor"></rect>
+    <rect x="47" y="4" width="13" height="56" fill="currentColor"></rect><rect x="39" y="4" width="21" height="13" fill="currentColor"></rect><rect x="39" y="47" width="21" height="13" fill="currentColor"></rect>
+    <rect x="23" y="23" width="18" height="18" fill="#B8862B"></rect>
+  </symbol>
+</svg>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="./insurance.html"><svg viewBox="0 0 64 64" width="30" height="30" style="color:#FFFFFF"><use href="#mk-duo"></use></svg><b>Hawkmatech</b><i>حوكمة</i></a>
+    <nav class="nav">
+      <a href="#who"><span data-l="ar">لمن</span><span data-l="en">Who it is for</span></a>
+      <a href="#what"><span data-l="ar">ماذا يفعل</span><span data-l="en">What it does</span></a>
+      <a href="#pricing"><span data-l="ar">الأسعار</span><span data-l="en">Pricing</span></a>
+      <a href="./index.html"><span data-l="ar">النموذج التجريبي</span><span data-l="en">Prototype</span></a>
+      <button class="lang" id="lang">English</button>
+    </nav>
+  </div>
+  <div class="wrap hero">
+    <span class="kicker"><span data-l="ar">لشركات التأمين وإعادة التأمين والجهة الرقابية</span><span data-l="en">FOR INSURERS, REINSURERS AND THE REGULATOR</span></span>
+    <h1 class="display">
+      <span data-l="ar">تُنشر القواعد التنظيمية ملفات PDF. وتحويلها إلى التزامات لكل منها مسؤول وموعد وأدلة عملٌ يدوي تكرره كل جهة مرخّصة.</span>
+      <span data-l="en">The rulebook is published as PDFs. Turning it into owned, dated, evidenced obligations is manual work every licensed entity repeats.</span>
+    </h1>
+    <p>
+      <span data-l="ar">حوكمة تحوّل نص القواعد إلى سجل التزامات واحد: كل سطر مرتبط بمصدره الرسمي، وله مسؤول وموعد ودليل، ولا يدخل السجل إلا باعتماد مسؤول الالتزام.</span>
+      <span data-l="en">Hawkmatech turns the rule text into one obligation register: every line linked to its official source, with an owner, a date and evidence, and nothing enters the register until a compliance officer signs it off.</span>
+    </p>
+    <div class="actions">
+      <a class="btn btn-gold" href="https://calendly.com/randkitabq" target="_blank" rel="noopener"><span data-l="ar">احجز عرضاً توضيحياً</span><span data-l="en">Book a demo</span></a>
+      <a class="btn btn-line" href="./index.html"><span data-l="ar">افتح النموذج التجريبي</span><span data-l="en">Open the prototype</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="who">
+    <div class="wrap">
+      <h2 class="display"><span data-l="ar">لمن صُمّم</span><span data-l="en">Who it is for</span></h2>
+      <p class="lead"><span data-l="ar">أربعة مستخدمين، وسجل واحد لكل منهم بحسب دوره.</span><span data-l="en">Four users, one register shaped to each role.</span></p>
+      <div class="grid4">
+        <div class="card"><span class="chip c-amber"><span data-l="ar">قبل الترخيص</span><span data-l="en">Before licensing</span></span><h3><span data-l="ar">شركة تتقدم بطلب ترخيص</span><span data-l="en">Insurer applying for a licence</span></h3><p><span data-l="ar">جاهزية الطلب، والفجوات التي تمنع التقديم، والأدلة المطلوبة لكل التزام.</span><span data-l="en">Application readiness, the gaps blocking submission, and the evidence each obligation needs.</span></p></div>
+        <div class="card"><span class="chip c-green"><span data-l="ar">مرخّصة</span><span data-l="en">Licensed</span></span><h3><span data-l="ar">شركة تأمين مرخّصة</span><span data-l="en">Licensed insurer</span></h3><p><span data-l="ar">رصد أسباب سحب الترخيص، والتقارير الرقابية، وحماية البيانات، وفحص مؤشرات الاحتيال للمراجعة البشرية.</span><span data-l="en">Licence-withdrawal watch, supervisory returns, data protection, and fraud indicator checks for human review.</span></p></div>
+        <div class="card"><span class="chip c-green"><span data-l="ar">قبل الإسناد</span><span data-l="en">Before binding</span></span><h3><span data-l="ar">شركة إعادة تأمين</span><span data-l="en">Reinsurer</span></h3><p><span data-l="ar">التحقق من أن كل طرف مقابل مرخّص وترخيصه ساري في السجل المنشور قبل الإسناد.</span><span data-l="en">Check that every counterparty is licensed and in date on the published register before binding.</span></p></div>
+        <div class="card"><span class="chip c-plan"><span data-l="ar">عرض رقابي</span><span data-l="en">Supervision view</span></span><h3><span data-l="ar">الجهة الرقابية</span><span data-l="en">The Authority</span></h3><p><span data-l="ar">مطابقة سجل الجهات المرخّصة المنشور وإظهار الحقول التي تحتاج تصحيحاً.</span><span data-l="en">Reconcile the published register of licensed entities and surface the fields that need correcting.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <h2 class="display"><span data-l="ar">ماذا يفعل</span><span data-l="en">What it does</span></h2>
+      <p class="lead"><span data-l="ar">من ملف القواعد إلى التزام معتمد، في أربع خطوات.</span><span data-l="en">From the rule file to a signed-off obligation, in four steps.</span></p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><h3><span data-l="ar">تحميل المصدر</span><span data-l="en">Load the source</span></h3><p><span data-l="ar">نص القواعد من موقع الجهة الرقابية، مع رابط الملف الرسمي لكل التزام.</span><span data-l="en">The rule text from the regulator's site, with a link to the official file on every obligation.</span></p></div>
+        <div class="step"><span class="num">2</span><h3><span data-l="ar">اقتراح الالتزامات</span><span data-l="en">Propose obligations</span></h3><p><span data-l="ar">استخراج الالتزامات وتغييراتها كمقترح للمراجعة، دون تعديل السجل.</span><span data-l="en">Obligations and amendments extracted as a proposal for review, never a change to the register.</span></p></div>
+        <div class="step"><span class="num">3</span><h3><span data-l="ar">الإسناد والأدلة</span><span data-l="en">Own and evidence</span></h3><p><span data-l="ar">مسؤول وموعد وإجراء وأدلة لكل التزام، وكل خطوة في سجل التدقيق.</span><span data-l="en">An owner, a deadline, a procedure and evidence for each obligation; every step in the audit trail.</span></p></div>
+        <div class="step"><span class="num">4</span><h3><span data-l="ar">الرصد والتقديم</span><span data-l="en">Watch and file</span></h3><p><span data-l="ar">إشارات مبكرة وتقويم التقارير وحزمة تفتيش موقّعة عند الطلب.</span><span data-l="en">Early-warning signals, a returns calendar, and a signed inspection pack on request.</span></p></div>
+      </div>
+      <div class="sample">
+        <span class="ref">OB-007</span>
+        <span style="display:flex; flex-direction:column; gap:3px">
+          <span style="font-weight:500"><span data-l="ar">تقديم ملخص شهري لعمليات التقنية التأمينية</span><span data-l="en">Submit a monthly summary of Insurtech operations</span></span>
+          <span class="meta"><span data-l="ar">قواعد التقنية المالية التأمينية، المادة 5(4)(ج) · المصدر: ia.gov.sa · مثال من النموذج التجريبي</span><span data-l="en">Insurtech Rules Art. 5(4)(c) · Source: ia.gov.sa · example from the prototype</span> · <span id="today"></span></span>
+        </span>
+        <span class="chip c-amber"><span data-l="ar">قيد التنفيذ</span><span data-l="en">In progress</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2 class="display"><span data-l="ar">الأسعار المقترحة</span><span data-l="en">Proposed pricing</span></h2>
+      <p class="tagline"><span data-l="ar">تدفع مقابل العمل المنجز، لا مقابل عدد المستخدمين.</span><span data-l="en">You pay for completed work, not for seats.</span></p>
+      <table>
+        <tr><td><span data-l="ar">الوصول إلى مكتبة الالتزامات</span><span data-l="en">Library access</span></td><td class="price"><span data-l="ar">8,000 إلى 30,000 ريال</span><span data-l="en">SAR 8,000 to 30,000</span></td><td class="unit"><span data-l="ar">لكل جهة سنوياً</span><span data-l="en">per entity per year</span></td><td><span class="chip c-prop"><span data-l="ar">مقترح</span><span data-l="en">Proposed</span></span></td></tr>
+        <tr><td><span data-l="ar">إقرار مكتمل</span><span data-l="en">Completed filing</span></td><td class="price"><span data-l="ar">2,000 إلى 5,000 ريال</span><span data-l="en">SAR 2,000 to 5,000</span></td><td class="unit"><span data-l="ar">لكل إقرار</span><span data-l="en">per filing</span></td><td><span class="chip c-prop"><span data-l="ar">مقترح</span><span data-l="en">Proposed</span></span></td></tr>
+        <tr><td><span data-l="ar">طلب ترخيص</span><span data-l="en">Licence application</span></td><td class="price"><span data-l="ar">20,000 إلى 40,000 ريال</span><span data-l="en">SAR 20,000 to 40,000</span></td><td class="unit"><span data-l="ar">لكل طلب</span><span data-l="en">per application</span></td><td><span class="chip c-prop"><span data-l="ar">مقترح</span><span data-l="en">Proposed</span></span></td></tr>
+        <tr><td><span data-l="ar">التحقق من الطرف المقابل</span><span data-l="en">Counterparty check</span></td><td class="price"><span data-l="ar">السعر يُحدد لاحقاً</span><span data-l="en">Price to be set</span></td><td class="unit"><span data-l="ar">لكل عقد</span><span data-l="en">per contract</span></td><td><span class="chip c-prop"><span data-l="ar">مقترح</span><span data-l="en">Proposed</span></span></td></tr>
+        <tr><td><span data-l="ar">التنفيذ والتهيئة</span><span data-l="en">Implementation</span></td><td class="price"><span data-l="ar">10,000 إلى 50,000 ريال</span><span data-l="en">SAR 10,000 to 50,000</span></td><td class="unit"><span data-l="ar">السنة الأولى فقط</span><span data-l="en">first year only</span></td><td><span class="chip c-prop"><span data-l="ar">مقترح</span><span data-l="en">Proposed</span></span></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="demo" id="demo">
+    <div class="wrap">
+      <h2 class="display"><span data-l="ar">شاهده على بياناتك</span><span data-l="en">See it on your own rules</span></h2>
+      <p class="lead"><span data-l="ar">عرض توضيحي لمدة 30 دقيقة، أو انضم إلى قائمة انتظار التجربة.</span><span data-l="en">A 30-minute demo, or join the pilot waitlist.</span></p>
+      <a class="btn btn-gold" href="https://calendly.com/randkitabq" target="_blank" rel="noopener"><span data-l="ar">احجز عرضاً توضيحياً</span><span data-l="en">Book a demo</span></a>
+      <div class="kicker" style="margin-top:34px"><span data-l="ar">قائمة انتظار التجربة</span><span data-l="en">PILOT WAITLIST</span></div>
+      <div class="wl" id="wl"><input id="wlEmail" type="email" autocomplete="email" placeholder="name@company.sa"><button class="btn btn-gold" id="wlBtn"><span data-l="ar">انضم</span><span data-l="en">Join</span></button></div>
+      <div class="thanks" id="thanks"><span data-l="ar">شكراً، سنتواصل معك.</span><span data-l="en">Thanks, we will contact you.</span></div>
+      <p class="meta" style="color:#93A4B3; margin-top:10px"><span data-l="ar">لا يُرسل أي شيء ولا يُحفظ في هذه الصفحة.</span><span data-l="en">Nothing is sent or stored from this page.</span></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-l="ar">نموذج تجريبي مستقل. لا يرتبط بهيئة التأمين ولا يحمل اعتمادها. الأسعار مقترحة، والشركات في العرض التجريبي وهمية.</span>
+    <span data-l="en">Independent prototype. Not affiliated with or endorsed by the Insurance Authority. Prices are proposed; companies in the demo are fictional.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, btn = document.getElementById('lang');
+  function set(l) { root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr'; btn.textContent = l === 'ar' ? 'English' : 'العربية'; }
+  btn.addEventListener('click', function () { set(root.lang === 'ar' ? 'en' : 'ar'); });
+  document.getElementById('wlBtn').addEventListener('click', function () {
+    var v = document.getElementById('wlEmail').value;
+    if (!/.+@.+\..+/.test(v)) { document.getElementById('wlEmail').focus(); return; }
+    document.getElementById('wl').style.display = 'none'; document.getElementById('thanks').style.display = 'block';
+  });
+  // Today in Gregorian and Hijri (Umm al-Qura), computed offline by the browser
+  var d = new Date(), g = '', h = '';
+  try { g = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).format(d); var p = {}; new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { day: '2-digit', month: '2-digit', year: 'numeric' }).formatToParts(d).forEach(function (x) { p[x.type] = x.value; }); h = p.day + '/' + p.month + '/' + String(p.year).replace(/\D/g, '') + 'H'; } catch (e) {}
+  document.getElementById('today').textContent = g + (h ? ' · ' + h : '');
+})();
+</script>
+</body>
+</html>
