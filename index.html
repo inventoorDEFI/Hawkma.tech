@@ -11,7 +11,7 @@
 <helmet>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
-<script src="./hawkma-data.js?v=t1"></script>
+<script src="./hawkma-data.js?v=t2"></script>
 <style>
   body { margin:0; background:#E9EBED; font-family:'IBM Plex Sans',sans-serif; color:#0B1B2E; }
   a { color:#7A5A12; text-decoration:none; } a:hover { color:#B8862B; }
@@ -89,6 +89,13 @@
             </sc-for>
           </div>
           <span style="font-size:12px; color:#8FA2B0; line-height:1.6">{{ L.k008 }}</span>
+          <div style="border-top:1px solid #E2E6E9; padding-top:18px; display:flex; flex-direction:column; gap:12px">
+            <a href="https://calendly.com/randkitabq" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; height:44px; font-size:14px; font-weight:600; color:#FFFFFF; background:#0B1B2E; text-decoration:none">{{ gx.demoLabel }}</a>
+            <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">{{ gx.wlTitle }}</span>
+            <sc-if value="{{ gx.wlOpen }}"><div style="display:flex; gap:8px"><input type="email" value="{{ gx.wlEmail }}" onChange="{{ gx.wlSet }}" placeholder="{{ gx.wlHint }}" style="flex:1; height:40px; border:1px solid #D6DCE1; padding:0 12px; font-size:13px; color:#0B1B2E"><button onClick="{{ gx.wlSubmit }}" style="height:40px; font-size:13px; font-weight:600; color:#0B1B2E; background:#B8862B; border:0; padding:0 16px">{{ gx.wlBtn }}</button></div><sc-if value="{{ gx.wlErr }}"><span style="font-size:12px; color:#B42318">{{ gx.wlErrLbl }}</span></sc-if></sc-if>
+            <sc-if value="{{ gx.wlDone }}"><span style="font-size:14px; font-weight:500; color:#06694A; background:#E6F4EE; padding:12px 14px">{{ gx.wlThanks }}</span></sc-if>
+            <span style="font-size:11px; color:#8FA2B0">{{ gx.wlNote }}</span>
+          </div>
         </div>
       </div>
     </div>
@@ -947,6 +954,33 @@
         </div>
       </sc-if>
 
+      <!-- ================= PRICING (proposed) ================= -->
+      <sc-if value="{{ isPricing }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Pricing" style="padding:28px 32px 40px; display:flex; flex-direction:column; gap:20px; max-width:1040px">
+          <div style="display:flex; flex-direction:column; gap:6px">
+            <span style="display:flex; align-items:center; gap:10px"><span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">{{ gx.prTitle }}</span><span style="{{ gx.propChip }}">{{ gx.propLabel }}</span></span>
+            <span style="font-family:'Outfit',sans-serif; font-size:20px; font-weight:400; color:#7A5A12">{{ gx.prLine }}</span>
+            <span style="font-size:12px; color:#5A6A78">{{ gx.prSub }}</span>
+          </div>
+          <div style="background:#FFFFFF; border:1px solid #E2E6E9">
+            <sc-for list="{{ gx.prices }}" as="p" hint-placeholder-count="5">
+              <div style="display:grid; grid-template-columns:1fr 220px 170px 90px; gap:16px; align-items:center; padding:16px 22px; border-bottom:1px solid #EBEFF1">
+                <span style="font-size:15px; font-weight:500">{{ p.item }}</span>
+                <span style="font-family:'Outfit',sans-serif; font-size:17px; font-variant-numeric:tabular-nums">{{ p.price }}</span>
+                <span style="font-size:12px; color:#5A6A78">{{ p.unit }}</span>
+                <span style="{{ gx.propChip }}">{{ gx.propLabel }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="background:#FFFFFF; border:1px solid #E2E6E9; padding:20px 24px; display:flex; align-items:center; gap:36px; flex-wrap:wrap">
+            <div style="display:flex; flex-direction:column; gap:6px"><span style="display:flex; gap:8px; align-items:center"><span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">{{ lx.usageTitle }}</span><span style="{{ lx.mockChip }}">{{ lx.mockLabel }}</span></span><span style="font-size:12px; color:#5A6A78">{{ gx.usageWho }}</span></div>
+            <div style="display:flex; flex-direction:column"><span style="font-family:'Outfit',sans-serif; font-size:30px; font-weight:500">{{ lx.usageFilings }}</span><span style="font-size:12px; color:#5A6A78">{{ lx.usageFilingsLbl }}</span></div>
+            <div style="display:flex; flex-direction:column"><span style="font-family:'Outfit',sans-serif; font-size:30px; font-weight:500; font-variant-numeric:tabular-nums">{{ lx.usageCharge }}</span><span style="font-size:12px; color:#5A6A78">{{ lx.usageChargeLbl }}</span></div>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px"><a href="https://calendly.com/randkitabq" target="_blank" rel="noopener" style="font-size:13px; font-weight:600; color:#0B1B2E; background:#B8862B; padding:10px 16px; text-decoration:none">{{ gx.demoLabel }}</a><span style="font-size:12px; color:#8FA2B0">{{ gx.prFoot }}</span></div>
+        </div>
+      </sc-if>
+
       <!-- ================= SETTINGS ================= -->
       <sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
         <div data-screen-label="Settings" style="padding:28px 32px 40px; display:flex; flex-direction:column; gap:22px; max-width:900px">
@@ -1585,10 +1619,24 @@ class Component extends DCLogic {
       setSub: licensed ? t('These fields drive which rules Hawkmatech maps to this fictional licensed insurer. Changing them re-runs the mapping and proposes changes for sign-off.', 'تحدد هذه الحقول القواعد التي تربطها حوكمة بهذه الشركة المرخّصة الوهمية. تغييرها يعيد الربط ويقترح تغييرات للاعتماد.') : I18.k165,
       setv: licensed ? { name: t('Rawabi Health Cooperative Insurance (fictional)', 'روابي للتأمين الصحي التعاوني (وهمية)'), status: t('Licensed insurer (fictional, mock data)', 'شركة تأمين مرخّصة (وهمية، بيانات تجريبية)'), type: t('Health cooperative insurance', 'تأمين صحي تعاوني') } : { name: I18.k167, status: I18.k170, type: I18.k172 },
     };
+    const WL = S.waitlist;
+    const gx = {
+      demoLabel: t('Book a demo', 'احجز عرضاً توضيحياً'), wlTitle: t('PILOT WAITLIST', 'قائمة انتظار التجربة'), wlHint: t('Work email', 'البريد الإلكتروني للعمل'), wlBtn: t('Join', 'انضم'),
+      wlEmail: WL.email, wlSet: (e) => this.setState({ waitlist: { email: e.target.value, done: false } }), wlOpen: !WL.done, wlDone: WL.done,
+      wlSubmit: () => { if (!/.+@.+\..+/.test(this.state.waitlist.email)) { this.setState({ waitlist: { email: this.state.waitlist.email, done: false, err: true } }); return; } this.setState({ waitlist: { email: '', done: true } }); },
+      wlErr: !!WL.err, wlErrLbl: t('Enter a valid email address.', 'أدخل بريداً إلكترونياً صحيحاً.'),
+      wlThanks: t('Thanks, we will contact you.', 'شكراً، سنتواصل معك.'), wlNote: t('Nothing is sent or stored in this prototype.', 'لا يُرسل أي شيء ولا يُحفظ في هذا النموذج.'),
+      prTitle: t('Pricing', 'الأسعار'), propLabel: t('Proposed', 'مقترح'), propChip: this.chip('#F3EEE3', '#7A5A12', { border: '1px dashed #B8862B' }),
+      prLine: t('You pay for completed work, not for seats.', 'تدفع مقابل العمل المنجز، لا مقابل عدد المستخدمين.'),
+      prSub: t('Priced per output. Every figure on this page is a proposal for discussion, not a quote.', 'التسعير لكل مُخرج. كل رقم في هذه الصفحة مقترح للنقاش وليس عرض سعر.'),
+      prices: D.pricing.map(p => ({ item: ar ? p.itemAr : p.item, price: ar ? p.priceAr : p.price, unit: ar ? p.unitAr : p.unit })),
+      usageWho: licensed ? t('Rawabi Health (fictional) · mock usage', 'روابي للتأمين الصحي (وهمية) · استخدام تجريبي') : t('Nuqta Insurtech (fictional) · mock usage', 'نقطة للتقنية التأمينية (وهمية) · استخدام تجريبي'),
+      prFoot: t('Opens Calendly in a new tab.', 'يفتح Calendly في نافذة جديدة.'),
+    };
     const OUT = {
       isSignin: screen === 'signin', isApp: screen !== 'signin',
       isDashboard: screen === 'dashboard', isRegister: screen === 'register', isReadiness: screen === 'readiness', isUpdates: screen === 'updates', isVault: screen === 'vault', isAudit: screen === 'audit', isSettings: screen === 'settings', isMarket: screen === 'market', mk, isCounterparty: screen === 'counterparty', cp, isRecon: screen === 'recon', rc, isArt76: screen === 'art76', w,
-      lx, isSupervision: screen === 'supervision', isReturns: screen === 'returns', isConsult: screen === 'consult', isPdpl: screen === 'pdpl', isFraud: screen === 'fraud', isPricing: screen === 'pricing',
+      lx, gx, isSupervision: screen === 'supervision', isReturns: screen === 'returns', isConsult: screen === 'consult', isPdpl: screen === 'pdpl', isFraud: screen === 'fraud', isPricing: screen === 'pricing',
       P, isInsurer: role === 'insurer', profileMenu: S.profileMenu, toggleProfileMenu: () => this.setState(s => ({ profileMenu: !s.profileMenu })),
       profileCards: D.profiles.map(x => Object.assign({}, x, { alt: ar ? x.role : x.roleAr, signIn: () => this.signInAs(x.key) })),
       switchTo: D.profiles.filter(x => x.key !== role).map(x => Object.assign({}, x, { signIn: () => this.signInAs(x.key) })),
