@@ -10,7 +10,7 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="./vendor/fonts/fonts.css">
-<script src="./hawkma-data.js?v=repo2"></script>
+<script src="./hawkma-data.js?v=chat1"></script>
 <style>
   body { margin:0; background:#E9EBED; font-family:'IBM Plex Sans',sans-serif; color:#0B1B2E; }
   a { color:#7A5A12; text-decoration:none; } a:hover { color:#B8862B; }
@@ -113,6 +113,47 @@
         <sc-if value="{{ tr.notLast }}"><button onClick="{{ tr.next }}" style="font-size:13px; font-weight:600; color:#0B1B2E; background:#D8AC4E; border:0; padding:8px 18px; cursor:pointer">{{ tr.nextLbl }}</button></sc-if>
         <sc-if value="{{ tr.isLast }}"><button onClick="{{ tr.end }}" style="font-size:13px; font-weight:600; color:#0B1B2E; background:#D8AC4E; border:0; padding:8px 18px; cursor:pointer">{{ tr.doneLbl }}</button></sc-if>
       </span>
+    </div>
+  </sc-if>
+
+  <!-- ================= ASSISTANT ================= -->
+  <sc-if value="{{ chat.showBtn }}" hint-placeholder-val="{{ false }}">
+    <button data-chat-open="1" onClick="{{ chat.open }}" style="position:fixed; bottom:20px; inset-inline-end:20px; z-index:9990; display:flex; align-items:center; gap:10px; height:46px; padding:0 18px; background:#0B1B2E; color:#FFFFFF; border:1px solid #D8AC4E; box-shadow:0 10px 30px rgba(11,27,46,0.3); font-size:13px; font-weight:600; cursor:pointer"><span style="width:22px; height:22px; background:#D8AC4E; color:#0B1B2E; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px">?</span>{{ chat.btnLbl }}</button>
+  </sc-if>
+  <sc-if value="{{ chat.on }}" hint-placeholder-val="{{ false }}">
+    <div data-chat-panel="1" style="position:fixed; bottom:20px; inset-inline-end:20px; z-index:9995; width:420px; max-width:calc(100vw - 40px); height:600px; max-height:calc(100vh - 40px); background:#FFFFFF; border:1px solid #0B1B2E; box-shadow:0 16px 48px rgba(11,27,46,0.35); display:flex; flex-direction:column">
+      <div style="background:#0B1B2E; color:#FFFFFF; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px">
+        <span style="display:flex; align-items:center; gap:10px"><span style="font-family:'Outfit','IBM Plex Sans Arabic',sans-serif; font-size:16px; font-weight:500">{{ chat.title }}</span><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#0B1B2E; background:#D8AC4E; padding:3px 7px">{{ chat.tag }}</span></span>
+        <span style="display:flex; align-items:center; gap:12px"><sc-if value="{{ chat.hasLog }}"><button onClick="{{ chat.clear }}" style="font-size:11px; color:#93A4B3; background:none; border:0; padding:0; text-decoration:underline; cursor:pointer">{{ chat.clearLbl }}</button></sc-if><button data-chat-close="1" onClick="{{ chat.close }}" style="font-size:11px; color:#FFFFFF; background:none; border:1px solid #5A6A78; padding:5px 10px; cursor:pointer">{{ chat.closeLbl }}</button></span>
+      </div>
+      <span style="font-size:11px; line-height:1.55; color:#5A6A78; background:#F3EEE3; padding:8px 16px; border-bottom:1px solid #E2E6E9">{{ chat.note }}</span>
+      <div data-chat-log="1" style="flex:1; overflow-y:auto; padding:14px 16px; display:flex; flex-direction:column; gap:10px; background:#F6F7F8">
+        <div style="align-self:flex-start; max-width:92%; background:#FFFFFF; border:1px solid #E2E6E9; padding:10px 12px; font-size:13px; line-height:1.65; color:#12293C">{{ chat.hello }}</div>
+        <sc-for list="{{ chat.log }}" as="m">
+          <sc-if value="{{ m.isUser }}"><div data-chat-user="1" style="align-self:flex-end; max-width:85%; background:#0B1B2E; color:#FFFFFF; padding:9px 12px; font-size:13px; line-height:1.6">{{ m.text }}</div></sc-if>
+          <sc-if value="{{ m.isBot }}">
+            <div data-chat-bot="1" style="align-self:flex-start; max-width:96%; background:#FFFFFF; border:1px solid #E2E6E9; padding:10px 12px; display:flex; flex-direction:column; gap:8px">
+              <span style="font-size:13px; line-height:1.65; color:#12293C">{{ m.text }}</span>
+              <sc-for list="{{ m.items }}" as="it">
+                <div style="border-inline-start:3px solid #D8AC4E; background:#FBFAF6; padding:8px 10px; display:flex; flex-direction:column; gap:4px">
+                  <span style="font-size:13px; font-weight:600; color:#0B1B2E; line-height:1.5">{{ it.title }}</span>
+                  <sc-if value="{{ it.hasMeta }}"><span style="font-size:11px; color:#5A6A78; line-height:1.55">{{ it.meta }}</span></sc-if>
+                  <sc-if value="{{ it.hasQuote }}"><span dir="{{ it.quoteDir }}" style="font-size:12px; color:#12293C; line-height:1.6; font-style:italic; background:#FFFFFF; border:1px solid #E2E6E9; padding:6px 8px">{{ it.quote }}</span></sc-if>
+                  <sc-if value="{{ it.hasQuoteNote }}"><span style="font-size:10px; color:#8FA2B0">{{ it.quoteNote }}</span></sc-if>
+                  <sc-if value="{{ it.canOpen }}"><button onClick="{{ it.open }}" style="align-self:flex-start; font-size:11px; font-weight:600; color:#0B1B2E; background:#FFFFFF; border:1px solid #0B1B2E; padding:4px 10px; cursor:pointer">{{ it.openLbl }}</button></sc-if>
+                </div>
+              </sc-for>
+              <sc-if value="{{ m.hasSrc }}"><span style="font-size:11px; color:#5A6A78; line-height:1.55; border-top:1px solid #E2E6E9; padding-top:6px">{{ m.src }}</span></sc-if>
+            </div>
+          </sc-if>
+        </sc-for>
+        <span style="font-size:10px; font-weight:600; letter-spacing:0.12em; color:#8FA2B0; margin-top:4px">{{ chat.tryLbl }}</span>
+        <span style="display:flex; flex-wrap:wrap; gap:6px"><sc-for list="{{ chat.chips }}" as="c"><button data-chat-chip="1" onClick="{{ c.ask }}" style="font-size:12px; color:#0B1B2E; background:#FFFFFF; border:1px solid #B8862B; padding:6px 10px; cursor:pointer; text-align:start">{{ c.label }}</button></sc-for></span>
+      </div>
+      <div style="display:flex; gap:8px; padding:12px 16px; border-top:1px solid #E2E6E9; background:#FFFFFF">
+        <input data-chat-input="1" value="{{ chat.q }}" onChange="{{ chat.setQ }}" onKeyDown="{{ chat.key }}" placeholder="{{ chat.hint }}" style="flex:1; height:40px; border:1px solid #D6DCE1; padding:0 12px; font-size:13px; color:#0B1B2E; min-width:0">
+        <button data-chat-send="1" onClick="{{ chat.send }}" style="height:40px; font-size:13px; font-weight:600; color:#0B1B2E; background:#D8AC4E; border:0; padding:0 16px; cursor:pointer">{{ chat.sendLbl }}</button>
+      </div>
     </div>
   </sc-if>
 
@@ -1552,7 +1593,7 @@ class Component extends DCLogic {
       added: 0, notif: 1,
       lang: (/[?&]lang=en\b/.test(location.search) ? 'en' : 'ar'), role: null, profileMenu: false, roleAudit: { reinsurer: [], authority: [] },
       cp: { q: '', group: 'All', result: 'All', checked: {} }, recon: { open: { noStatus: true }, logged: {} },
-      insMode: 'applying', uploads: [], upOb: '', upType: '', upRet: '', upClaims: [], upCp: [], upCust: [], amOpen: {}, libTab: 'rules', libQ: '', repoQ: '', repoKind: 'all', repoOpen: {}, repoReq: {}, tour: null, obStep: 1, co: { applying: { name: 'Nuqta Insurtech (fictional)', uid: '7000000001', lines: ['health', 'motor'] }, licensed: { name: 'Rawabi Health Cooperative Insurance (fictional)', uid: '7000000002', lines: ['health'] } }, fraud: { open: {}, review: {} }, pdOpen: {}, waitlist: { email: '', done: false },
+      insMode: 'applying', uploads: [], upOb: '', upType: '', upRet: '', upClaims: [], upCp: [], upCust: [], amOpen: {}, libTab: 'rules', libQ: '', repoQ: '', repoKind: 'all', repoOpen: {}, repoReq: {}, tour: null, obStep: 1, co: { applying: { name: 'Nuqta Insurtech (fictional)', uid: '7000000001', lines: ['health', 'motor'] }, licensed: { name: 'Rawabi Health Cooperative Insurance (fictional)', uid: '7000000002', lines: ['health'] } }, fraud: { open: {}, review: {} }, pdOpen: {}, waitlist: { email: '', done: false }, chat: { open: false, q: '', log: [] },
     };
   }
   componentDidMount() {
@@ -1664,6 +1705,10 @@ class Component extends DCLogic {
     if (st.role) patch.role = st.role; if (st.obStep) patch.obStep = st.obStep;
     if (st.role && st.role !== this.state.role) this.log('Guided demo: opened as ' + this.profile(st.role).role, 'Session', 'System', st.role);
     this.setState(patch); try { window.scrollTo(0, 0); document.querySelectorAll('main,[data-scroll]').forEach(e => { e.scrollTop = 0; }); } catch (e) {} }
+  chatAsk(text, ctx) { const D = window.HAWKMA_DATA; const q = String(text == null ? this.state.chat.q : text).trim(); if (!q || !D.ask) return;
+    const a = D.ask(q, ctx || { obligations: this.state.obligations });
+    this.setState(s => ({ chat: Object.assign({}, s.chat, { q: '', log: s.chat.log.concat([{ u: q }, { a }]) }) }));
+    setTimeout(() => { try { const el = document.querySelector('[data-chat-log]'); if (el) el.scrollTop = el.scrollHeight; } catch (e) {} }, 60); }
   doUpload(T, file, link, upMode, slot) {
     const ar = this.state.lang === 'ar'; const t = (en, a) => ar ? a : en; const who = this.profile().user;
     const ext = '.' + (file.name.split('.').pop() || '').toLowerCase(); const add = (res) => {
@@ -2136,6 +2181,20 @@ class Component extends DCLogic {
       nextLbl: t('Next', 'التالي'), backLbl: t('Back', 'السابق'), endLbl: t('End tour', 'إنهاء الجولة'), doneLbl: t('Finish', 'إنهاء'),
       dots: TR.map((x, i) => ({ go: () => this.tourGo(i), style: { width: '8px', height: '8px', borderRadius: '50%', border: 0, padding: 0, cursor: 'pointer', background: i === ti ? '#D8AC4E' : i < ti ? '#8FA2B0' : '#34495E' } })),
     };
+    // ===== Assistant panel =====
+    const AS_ = D.assistant || {}; const CH = S.chat; const pk = (o) => o ? (ar ? o.ar : o.en) : '';
+    const chatCtx = { obligations: S.obligations, ev, mode: role === 'reinsurer' ? 'reinsurer' : licensed ? 'licensed' : 'applying' };
+    const chatSet = (patch) => this.setState(s => ({ chat: Object.assign({}, s.chat, patch) }));
+    const chipSet = role === 'reinsurer' ? 'reinsurer' : licensed ? 'licensed' : 'applying';
+    const chat = { showBtn: !!D.ask && screen !== 'signin' && !CH.open && ti == null, on: !!D.ask && screen !== 'signin' && CH.open,
+      title: pk(AS_.title), tag: pk(AS_.tag), btnLbl: pk(AS_.btn), note: pk(AS_.note), hint: pk(AS_.hint), hello: pk(AS_.hello), sendLbl: pk(AS_.send), closeLbl: pk(AS_.close), clearLbl: pk(AS_.clear), tryLbl: pk(AS_.tryLbl),
+      open: () => chatSet({ open: true }), close: () => chatSet({ open: false }), clear: () => chatSet({ log: [], q: '' }), hasLog: CH.log.length > 0,
+      q: CH.q, setQ: (e) => chatSet({ q: e.target.value }), key: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.chatAsk(e.target.value, chatCtx); } }, send: () => this.chatAsk(null, chatCtx),
+      chips: ((AS_.chips || {})[chipSet] || []).map(c => ({ label: pk(c), ask: () => this.chatAsk(pk(c), chatCtx) })),
+      log: CH.log.map(m => m.u != null ? { isUser: true, isBot: false, text: m.u, items: [] } : { isUser: false, isBot: true, text: pk(m.a), src: ar ? m.a.srcAr : m.a.srcEn, hasSrc: !!(ar ? m.a.srcAr : m.a.srcEn),
+        items: (m.a.items || []).map(it => { const can = !!it.go && navKeys.some(([k]) => k === it.go) && !(it.go === 'register' && licensed); const qt = ar && it.quoteAr ? it.quoteAr : it.quote || '';
+          return { title: ar ? it.ar : it.en, meta: (ar ? it.metaAr : it.metaEn) || '', hasMeta: !!(ar ? it.metaAr : it.metaEn), quote: qt, hasQuote: !!qt, quoteDir: ar && it.quoteAr ? 'rtl' : 'ltr', quoteNote: ar && qt && !it.quoteAr ? pk(AS_.officialEn) : '', hasQuoteNote: !!(ar && qt && !it.quoteAr),
+            canOpen: can, openLbl: pk(AS_.open), open: () => { this.go(it.go); if (it.drawer && it.go === 'register') this.openDrawer(it.drawer); chatSet({ open: false }); } }; }) }) };
     // ===== Company setup and data checklist =====
     const obMode = licensed ? 'licensed' : 'applying'; const CO = S.co[obMode];
     const setCo = (patch) => this.setState(s => ({ co: Object.assign({}, s.co, { [obMode]: Object.assign({}, s.co[obMode], patch) }) }));
@@ -2319,7 +2378,7 @@ class Component extends DCLogic {
       refs: RP.refs.map(r => ({ name: ar ? r.nameAr : r.name, text: ar ? r.ar : r.en, take: ar ? r.takeAr : r.take })), takeLbl: t('What we take:', 'ما نأخذه:'),
     };
     const OUT = {
-      isSignin: screen === 'signin', isApp: screen !== 'signin' && screen !== 'onboard', isOnboard: screen === 'onboard', ob, tr,
+      isSignin: screen === 'signin', isApp: screen !== 'signin' && screen !== 'onboard', isOnboard: screen === 'onboard', ob, tr, chat,
       isDashboard: screen === 'dashboard', isRegister: screen === 'register', isReadiness: screen === 'readiness', isUpdates: screen === 'updates', isVault: screen === 'vault', isAudit: screen === 'audit', isSettings: screen === 'settings', isMarket: screen === 'market', mk, isCounterparty: screen === 'counterparty', cp, isRecon: screen === 'recon', rc, isArt76: screen === 'art76', w,
       lx, gx, up, am, lb, rp, isRepo: screen === 'repo', isLibrary: screen === 'library', isAml: screen === 'aml', isSupervision: screen === 'supervision', isReturns: screen === 'returns', isConsult: screen === 'consult', isPdpl: screen === 'pdpl', isFraud: screen === 'fraud', isPricing: screen === 'pricing',
       P, isInsurer: role === 'insurer', profileMenu: S.profileMenu, toggleProfileMenu: () => this.setState(s => ({ profileMenu: !s.profileMenu })),

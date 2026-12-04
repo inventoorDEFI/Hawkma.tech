@@ -1735,3 +1735,156 @@
     D.trText = (s) => { const m = typeof s === 'string' && s.match(/^(.+?) uploaded: (.+?)(?: \((rejected: )?.+\))? Held in browser memory only\.$/);
       if (!m) return base(s); const T = D.uploadTypes.find(x => x.en === m[1]); return 'رفع ' + (T ? T.ar : m[1]) + ': ' + m[2] + (m[3] ? ' (مرفوض)' : '') + '. محفوظ في ذاكرة المتصفح فقط.'; }; })();
 })();
+
+// ===== Assistant: answers questions from the rules and mock data loaded above. No model is called. =====
+(() => {
+  const D = window.HAWKMA_DATA; if (!D) return;
+  const L = (en, ar) => ({ en, ar });
+  const T = (s) => (D.trText ? D.trText(s) : s);
+  D.assistant = {
+    title: L('Ask Hawkmatech', 'اسأل حوكمة'), tag: L('PROTOTYPE', 'نموذج تجريبي'), btn: L('Ask a question', 'اطرح سؤالاً'),
+    note: L('Answers are retrieved from the rules and mock data loaded in this prototype, with the source shown. No live AI model is called. Not legal advice.',
+      'تُستخرج الإجابات من الأنظمة والبيانات التجريبية المحمّلة في هذا النموذج، مع ذكر المصدر. لا يُستدعى أي نموذج ذكاء اصطناعي. وليست استشارة قانونية.'),
+    hint: L('Type a question, an article or an obligation number', 'اكتب سؤالاً أو رقم مادة أو رقم التزام'),
+    hello: L('Ask about the loaded rules, your obligations, deadlines, licence-withdrawal grounds, AML fines or a licensed company. Each answer shows where it comes from.',
+      'اسأل عن الأنظمة المحمّلة أو التزاماتك أو المواعيد أو أسباب سحب الترخيص أو غرامات مكافحة غسل الأموال أو عن شركة مرخّصة. وتُذكر مع كل إجابة مصدرها.'),
+    send: L('Send', 'إرسال'), close: L('Close', 'إغلاق'), open: L('Open', 'فتح'), clear: L('Clear', 'مسح المحادثة'), tryLbl: L('TRY', 'جرّب'),
+    officialEn: L('', 'النص الرسمي بالإنجليزية كما نُشر'),
+    chips: {
+      applying: [L('What are my open gaps?', 'ما الفجوات المفتوحة لديّ؟'), L('What is due next?', 'ما المواعيد القادمة؟'), L('What can lead to licence withdrawal?', 'ما أسباب سحب الترخيص؟'), L('What do the rules say about complaints?', 'ماذا تقول القواعد عن الشكاوى؟'), L('AML fines published by the Authority', 'غرامات مكافحة غسل الأموال التي نشرتها الهيئة')],
+      licensed: [L('What can lead to licence withdrawal?', 'ما أسباب سحب الترخيص؟'), L('Which returns are due?', 'ما التقارير الرقابية المستحقة؟'), L('AML fines published by the Authority', 'غرامات مكافحة غسل الأموال التي نشرتها الهيئة'), L('What must I do after a data breach?', 'ما المطلوب عند تسرب البيانات؟'), L('Which fraud indicators are checked?', 'ما مؤشرات الاحتيال التي تُفحص؟')],
+      reinsurer: [L('Is Saudi Re licensed?', 'هل Saudi Re مرخّصة؟'), L('How many companies are in the register?', 'كم عدد الجهات في السجل؟'), L('What does the Authority fine for in AML?', 'ما المجالات التي تغرّم فيها الهيئة في مكافحة غسل الأموال؟'), L('What does the pricing look like?', 'ما الأسعار المقترحة؟')],
+    },
+  };
+  const norm = (s) => String(s == null ? '' : s).toLowerCase().replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[^a-z0-9ء-ي\s]/g, ' ');
+  const stem = (w) => {
+    if (/^[a-z]/.test(w)) { if (w.length <= 4) return w; return w.replace(/ies$/, 'y').replace(/(ing|ed)$/, '').replace(/s$/, ''); }
+    let x = w.replace(/^(وال|بال|كال|فال|لل|ال)/, ''); if (x.length < 3) x = w;
+    const m = x.match(/(ات|ين|ون|ها|هم|يه)$/); if (m && x.length - 2 >= 3) x = x.slice(0, -2);
+    return x;
+  };
+  const STOP = new Set(('the a an of to in on for and or is are was be what which who whom how do does did my our me i we you your about say says tell show list give any all there with by from at it its this that can will must should if as than then not no ' +
+    'rule rules rulebook regulation regulations law obligation obligations requirement requirements require required hawkmatech please ' +
+    'ما ماذا هل من في علي عن الي هو هي هذا هذه التي الذي كيف لي لنا لدي لديّ او ان اذا تقول يقول اعرض اذكر هناك كل مع قد لا ثم بعد عند قبل ' +
+    'نظام انظمه قواعد قاعده لايحه التزام التزامات التزاماتي متطلبات مطلوب حوكمه').split(' ').map(w => stem(norm(w).trim())));
+  const toks = (s) => { const out = []; norm(s).split(/\s+/).forEach(w => { if (!w) return; const x = stem(w); if (x.length < 2 || STOP.has(x) || STOP.has(w)) return; if (out.indexOf(x) < 0) out.push(x); }); return out; };
+  const cut = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); if (s.length <= n) return s; const c = s.slice(0, n); return c.slice(0, c.lastIndexOf(' ')) + ' ...'; };
+  const dt = (s) => { const t = Date.parse(s); return isNaN(t) ? null : t; };
+  const hij = (s) => { try { const h = D.market.gToHijri(s); return h ? h.replace('H', ' هـ') : ''; } catch (e) { return ''; } };
+  const dateAr = (s) => { const h = hij(s); return T(s) + (h ? ' (' + h + ')' : ''); };
+  const sarEn = (n) => 'SAR ' + Number(n).toLocaleString('en-US'); const sarAr = (n) => Number(n).toLocaleString('en-US') + ' ريال';
+  const SRC = (k) => { const s = D.sources[k] || {}; return L(s.title || k, s.titleAr || s.title || k); };
+  const join = (a, b, sepEn, sepAr) => L(a.en + (sepEn || ' ') + b.en, a.ar + (sepAr || sepEn || ' ') + b.ar);
+
+  const obItem = (o) => ({ en: o.id + ' · ' + o.title, ar: o.id + ' · ' + T(o.title),
+    metaEn: o.ref + ' · Owner: ' + o.owner + ' · Due: ' + o.deadline + ' · ' + o.status,
+    metaAr: T(o.ref) + ' · المسؤول: ' + o.owner + ' · الموعد: ' + dateAr(o.deadline) + ' · ' + T(o.status),
+    quote: cut(o.excerpt, 300), go: 'register', drawer: o.id });
+  const groundItem = (g, st) => ({ en: 'Art. 76(1)(' + g.k + ') · ' + g.title, ar: T('Art. 76(1)(' + g.k + ')') + ' · ' + T(g.title),
+    metaEn: (st ? 'Status: ' + st + ' · ' : '') + 'Owner: ' + g.owner, metaAr: (st ? 'الحالة: ' + T(st) + ' · ' : '') + 'المسؤول: ' + g.owner, quote: g.en, quoteAr: g.ar, go: 'art76' });
+  const amlItem = (a) => ({ en: a.id + ' · ' + a.title, ar: a.id + ' · ' + T(a.title), metaEn: SRC(a.src).en + ', ' + a.art, metaAr: SRC(a.src).ar + '، ' + T(a.art), quote: cut(a.excerpt, 300), go: 'aml' });
+  const pdItem = (p) => ({ en: p.id + ' · ' + p.title, ar: p.id + ' · ' + T(p.title), metaEn: SRC('pdpl').en + ', ' + p.art + ' · Owner: ' + p.owner + ' · ' + p.status, metaAr: SRC('pdpl').ar + '، ' + T(p.art) + ' · المسؤول: ' + p.owner + ' · ' + T(p.status), quote: cut(p.excerpt, 300), go: 'pdpl' });
+  const docItem = (d, tab) => ({ en: d[0], ar: d[1] || d[0], metaEn: 'Regulations Library · ' + tab.en + (d[3] ? ' · ' + d[3] : ''), metaAr: 'مكتبة الأنظمة · ' + tab.ar + (d[3] ? ' · ' + d[3] : ''), go: 'library' });
+  const frItem = (f) => ({ en: f.id + ' · ' + f.rule, ar: f.id + ' · ' + (f.ruleAr || f.rule), metaEn: f.table, metaAr: 'الجدول الثالث، لائحة مكافحة الاحتيال', quote: f.text, go: 'fraud' });
+  const rtItem = (r) => ({ en: r.ref + ' · ' + r.name, ar: r.ref + ' · ' + T(r.name), metaEn: r.freq + ' · Due: ' + r.due + ' · Owner: ' + r.owner + ' · ' + r.status + ' · mock', metaAr: T(r.freq) + ' · الاستحقاق: ' + dateAr(r.due) + ' · المسؤول: ' + r.owner + ' · ' + T(r.status) + ' · تجريبي', go: 'returns' });
+  const entItem = (e) => { const st = D.market.statusOf(e); const s = st && st.status ? st.status : ''; return { en: e.name + (e.legal && e.legal !== e.name ? ' · ' + e.legal : ''), ar: e.name + (e.legal && e.legal !== e.name ? ' · ' + e.legal : ''),
+    metaEn: e.type + ' · Licence ' + (e.licence || '-') + ' · Expiry as printed: ' + (e.expiry || '-') + (s ? ' · ' + s : ''),
+    metaAr: T(e.type) + ' · رقم الترخيص ' + (e.licence || '-') + ' · تاريخ الانتهاء كما ورد: ' + (e.expiry || '-') + (s ? ' · ' + T(s) : ''), go: 'market' }; };
+
+  let corpus = null; let idf = () => 1;
+  const SYN = [['outsourc', 'تعهيد', 'استعان', 'خارجي'], ['breach', 'leak', 'تسرب', 'اختراق'], ['cyber', 'سيبراني', 'سيبرانيه'], ['complaint', 'شكوي', 'شكاوي'], ['commission', 'عموله', 'عمولات'], ['privacy', 'خصوصيه'], ['capital', 'راس', 'مال'], ['saudization', 'saudi', 'سعوده', 'توطين'], ['pep', 'politically', 'سياسي'], ['suspiciou', 'مشبوه', 'اشتباه'], ['record', 'سجلات', 'حفظ'], ['beneficial', 'مستفيد'], ['train', 'تدريب'], ['board', 'مجلس'], ['refund', 'استرداد'], ['advert', 'اعلان', 'تسويق'], ['price', 'quote', 'تسعير']];
+  const expand = (qt) => { const o = qt.slice(); qt.forEach(x => SYN.forEach(g => { if (g.some(y => y === x || (x.length >= 4 && (y.indexOf(x) === 0 || x.indexOf(y) === 0)))) g.forEach(y => { const z = stem(y); if (o.indexOf(z) < 0) o.push(z); }); })); return o; };
+  const build = () => { const c = []; const add = (kind, ref, title, body, make) => { const tt = toks(title); const bt = toks(body); const w = {}; bt.forEach(x => { w[x] = 1; }); tt.forEach(x => { w[x] = 3; }); c.push({ kind, ref, w, make }); };
+    D.obligations.forEach(o => add('ob', o.id, o.title + ' ' + T(o.title), o.excerpt + ' ' + o.category + ' ' + T(o.category) + ' ' + (o.why || ''), (ctx) => obItem((ctx.obligations || []).find(x => x.id === o.id) || o)));
+    D.art76.grounds.forEach(g => add('g76', g.k, g.title + ' ' + T(g.title), g.en + ' ' + g.ar, () => groundItem(g)));
+    D.aml.forEach(a => add('aml', a.id, a.title + ' ' + T(a.title), a.excerpt + ' ' + (D.amlAreas[a.area] ? D.amlAreas[a.area].en + ' ' + D.amlAreas[a.area].ar : ''), () => amlItem(a)));
+    D.pdpl.forEach(p => add('pdpl', p.id, p.title + ' ' + T(p.title), p.excerpt, () => pdItem(p)));
+    D.fraudIndicators.forEach(f => add('fraud', f.id, f.rule + ' ' + (f.ruleAr || ''), f.text + ' ' + f.group, () => frItem(f)));
+    D.returnsCal.forEach(r => add('ret', r.ref, r.name + ' ' + T(r.name), r.freq, () => rtItem(r)));
+    D.library.tabs.forEach(tab => (tab.docs || []).forEach(d => add('doc', d[2], d[0] + ' ' + (d[1] || ''), '', () => docItem(d, tab))));
+    const df = {}; c.forEach(d => Object.keys(d.w).forEach(x => { df[x] = (df[x] || 0) + 1; })); idf = (x) => Math.log(1 + c.length / (df[x] || c.length)); corpus = c; };
+  const search = (q, ctx, kinds) => { if (!corpus) build(); const q0 = toks(q); if (!q0.length) return []; const qt = expand(q0);
+    const res = []; corpus.forEach(d => { if (kinds && kinds.indexOf(d.kind) < 0) return; let s = 0; const keys = Object.keys(d.w);
+      qt.forEach(x => { if (d.w[x]) s += d.w[x] * idf(x); else if (x.length >= 4 && d.kind !== 'doc') { const k = keys.find(y => y.length >= 4 && (y.indexOf(x) === 0 || x.indexOf(y) === 0)); if (k) s += d.w[k] * idf(k) * 0.6; } });
+      if (s >= 4) res.push({ d, s: s * (d.kind === 'doc' ? 0.8 : 1) }); });
+    res.sort((a, b) => b.s - a.s); return res; };
+  const has = (n, re) => re.test(n);
+  D.ask = (q, ctx) => { ctx = ctx || {}; const obs = ctx.obligations || D.obligations; const n = ' ' + norm(q).replace(/\s+/g, ' ').trim() + ' ';
+    const out = (text, items, src, miss) => ({ en: text.en, ar: text.ar, items: items || [], srcEn: src ? src.en : '', srcAr: src ? src.ar : '', miss: !!miss });
+    const mockEn = ' Owners, status and dates are mock.'; const mockAr = ' المسؤولون والحالات والمواعيد تجريبية.';
+    if (!n.trim()) return out(D.assistant.hello);
+
+    // 1. A specific reference
+    const idm = String(q).toUpperCase().match(/\b(OB|AM|PD)-?\s?(\d{1,3})\b/);
+    if (idm) { const id = idm[1] + '-' + (idm[1] === 'OB' ? idm[2].padStart(3, '0') : idm[2].padStart(2, '0'));
+      const o = obs.find(x => x.id === id) || D.extractedNew.find(x => x.id === id); if (o) return out(L('Here is ' + id + '.', 'هذا هو ' + id + '.'), [obItem(o)], join(L('Source: ' + o.ref + '.', 'المصدر: ' + T(o.ref) + '.'), L(mockEn, mockAr), ''));
+      const a = D.aml.find(x => x.id === id); if (a) return out(L('Here is ' + id + '.', 'هذا هو ' + id + '.'), [amlItem(a)], L('Source: ' + SRC(a.src).en + ', ' + a.art + '.', 'المصدر: ' + SRC(a.src).ar + '، ' + T(a.art) + '.'));
+      const p = D.pdpl.find(x => x.id === id); if (p) return out(L('Here is ' + id + '.', 'هذا هو ' + id + '.'), [pdItem(p)], L('Source: ' + SRC('pdpl').en + ', ' + p.art + '.', 'المصدر: ' + SRC('pdpl').ar + '، ' + T(p.art) + '.'));
+      return out(L('No item with the number ' + id + ' is loaded in this prototype.', 'لا يوجد بند بالرقم ' + id + ' في هذا النموذج.'), [], null, true); }
+
+    const isCount = has(n, / how many | number of | count |كم |عدد /);
+    // 2. Greeting or help
+    if (has(n, /^ (hi|hello|hey|help|مرحبا|اهلا|السلام عليكم|مساعده) ?/) && toks(q).length <= 2) return out(D.assistant.hello);
+
+    // 3. Pricing
+    if (has(n, / pric| cost |سعر|اسعار|تكلف|تسعير/)) return out(L('Proposed pricing. Every figure is a proposal for discussion, not a quote.', 'الأسعار المقترحة. كل رقم مقترح للنقاش وليس عرض سعر.'),
+      D.pricing.map(p => ({ en: p.item, ar: p.itemAr, metaEn: p.price + ' · ' + p.unit, metaAr: p.priceAr + ' · ' + p.unitAr, go: 'pricing' })), L('Source: Hawkmatech proposed pricing.', 'المصدر: الأسعار المقترحة من حوكمة.'));
+
+    // 4. AML penalty notices
+    if (has(n, / fine| penalt|غرام|عقوب|تغرم/)) { const P = D.amlPenalties; const total = P.reduce((s, x) => s + (x.amount || 0), 0); const cnt = {}; P.forEach(x => (x.areas || []).forEach(a => { cnt[a] = (cnt[a] || 0) + 1; }));
+      const top = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).slice(0, 5);
+      return out(L(P.length + ' AML/CTF penalty notices published by the Insurance Authority are loaded, with fines totalling ' + sarEn(total) + '. The areas named most often:', 'عدد إعلانات غرامات مكافحة غسل الأموال وتمويل الإرهاب التي نشرتها هيئة التأمين والمحمّلة هنا: ' + P.length + '، بإجمالي ' + sarAr(total) + '. وأكثر المجالات ذكراً فيها:'),
+        top.map(a => ({ en: D.amlAreas[a].en, ar: D.amlAreas[a].ar, metaEn: cnt[a] + ' of ' + P.length + ' notices name this area', metaAr: 'ورد في ' + cnt[a] + ' من أصل ' + P.length, go: 'aml' })),
+        L('Source: Insurance Authority news pages on ia.gov.sa, counted from the notice text. Firms are not named in the notices.', 'المصدر: صفحات الأخبار في موقع هيئة التأمين ia.gov.sa، والعدّ من نص الإعلانات. لا تُسمّى الشركات في الإعلانات.')); }
+
+    // 5. Licence withdrawal grounds
+    if (has(n, / withdraw| revok| 76 | dorman|سحب|الغا الترخيص/)) { const ev = ctx.ev || {};
+      const G = D.art76.grounds; const hit = search(q, ctx, ['g76']); const pick = hit.length && hit[0].s >= 6 && !has(n, / what can | grounds |اسباب/) ? hit.slice(0, 3).map(h => G.find(g => g.k === h.d.ref)) : G;
+      return out(pick.length === G.length ? L('Article 76(1) lists ' + G.length + ' grounds on which the licence can be withdrawn. Hawkmatech watches each one against company signals:', 'عدد أسباب سحب الترخيص في المادة 76(1): ' + G.length + '. وترصد حوكمة كل سبب بمؤشرات من بيانات الشركة:') : L('The closest withdrawal grounds in Article 76(1):', 'أقرب أسباب سحب الترخيص في المادة 76(1):'),
+        pick.map(g => groundItem(g, ev[g.k] && ev[g.k].status)), L('Source: ' + SRC('impl').en + ', Art. 76(1). Status is an early-warning signal from mock company data, not a legal assessment.', 'المصدر: ' + SRC('impl').ar + '، المادة 76(1). الحالة إنذار مبكر من بيانات تجريبية وليست تقييماً قانونياً.')); }
+
+    // 6. Licensed entities
+    const E = D.market.entities;
+    if (has(n, / licen| register |مرخص|ترخيص|السجل|سجل /) || (isCount && has(n, / compan| entit| insurer| reinsurer| broker|شرك|جه|وسيط|وسطا/))) {
+      const typeHit = D.market.types.find(t => { const a = toks(t + ' ' + T(t)); const b = toks(q); return a.some(x => b.indexOf(x) >= 0); });
+      const nameT = toks(q).filter(x => /^[a-z0-9]/.test(x) && !/^(licen|register|compan|entit|valid|expir|statu|insurer|reinsurer|broker|counterpart|check|many|number)/.test(x));
+      const found = nameT.length ? E.filter(e => { const w = toks(e.name + ' ' + (e.legal || '')); return nameT.every(x => w.indexOf(x) >= 0 || (x.length >= 4 && w.some(y => y.indexOf(x) === 0))); }) : [];
+      const src = L('Source: ' + SRC('register').en + ', as published on ia.gov.sa. Confirm with the Authority before relying on it.', 'المصدر: ' + SRC('register').ar + ' كما نُشر في ia.gov.sa. تحقق من الهيئة قبل الاعتماد عليه.');
+      if (found.length) return out(found.length === 1 ? L('Found in the published register:', 'موجودة في السجل المنشور:') : L(found.length + ' entries in the published register match:', 'عدد القيود المطابقة في السجل المنشور: ' + found.length), found.slice(0, 5).map(entItem), src);
+      if (nameT.length && !isCount) return out(L('No entry in the published register matches that name. Names are loaded in English, as in the English register. A missing match is not proof that a company is unlicensed; confirm with the Authority.', 'لا يوجد قيد في السجل المنشور يطابق هذا الاسم. الأسماء محمّلة بالإنجليزية كما في السجل الإنجليزي. وعدم وجود تطابق ليس دليلاً على أن الشركة غير مرخّصة، فتحقق من الهيئة.'), [], src, true);
+      if (isCount || typeHit) { const by = {}; E.forEach(e => { by[e.type] = (by[e.type] || 0) + 1; }); const types = typeHit ? [typeHit] : Object.keys(by).sort((a, b) => by[b] - by[a]);
+        return out(L('The published register loaded here has ' + E.length + ' licensed entities.', 'عدد الجهات المرخّصة في السجل المنشور المحمّل هنا: ' + E.length + '.'), types.map(t => ({ en: t, ar: T(t), metaEn: String(by[t] || 0), metaAr: String(by[t] || 0), go: 'market' })), src); } }
+
+    // 7. Register status, gaps, deadlines, owners (obligation register)
+    const open = obs.filter(o => o.status !== 'Compliant'); const srcReg = L('Source: obligation register, extracted from ' + SRC('rules').en + '.' + mockEn, 'المصدر: سجل الالتزامات، المستخرج من ' + SRC('rules').ar + '.' + mockAr);
+    const regQ = has(n, / gap| missing |فجو|نواقص|ناقص/) || (!has(n, /due diligence/) && has(n, / due | deadline| upcoming| next |موعد|مواعيد|مستحق|قادم|قريب/));
+    if (ctx.mode === 'reinsurer' && regQ) return out(L('The obligation register belongs to the insurer profile. In the reinsurer profile you can ask about a licensed company, the published register, AML fines, the regulations library or pricing.', 'سجل الالتزامات خاص بحساب شركة التأمين. في حساب شركة إعادة التأمين يمكنك السؤال عن شركة مرخّصة أو عن السجل المنشور أو غرامات مكافحة غسل الأموال أو مكتبة الأنظمة أو الأسعار.'), [], null, true);
+    if (ctx.mode === 'licensed' && has(n, / gap| missing |فجو|نواقص|ناقص/)) { const g = D.pdpl.filter(x => x.status === 'Gap'); const m = D.amlMonitors.filter(x => x.status === 'Breach');
+      return out(L('Open gaps for the licensed insurer: ' + g.length + ' in data protection and ' + m.length + ' AML monitors in breach.', 'الفجوات المفتوحة لشركة التأمين المرخّصة: في حماية البيانات الشخصية ' + g.length + '، ومؤشرات مكافحة غسل الأموال المخالِفة ' + m.length + '.'),
+        g.map(pdItem).concat(m.map(x => ({ en: D.amlAreas[x.area].en, ar: D.amlAreas[x.area].ar, metaEn: x.signal, metaAr: x.signalAr || x.signal, go: 'aml' }))), L('Source: data protection and AML screens. Company signals, owners and status are mock.', 'المصدر: شاشتا حماية البيانات ومكافحة غسل الأموال. مؤشرات الشركة والمسؤولون والحالات تجريبية.')); }
+    if (ctx.mode === 'licensed' && regQ) { const r = D.returnsCal.filter(x => x.status !== 'Submitted');
+      return out(L(r.length + ' supervisory returns are not submitted yet:', 'عدد التقارير الرقابية التي لم تُقدَّم بعد: ' + r.length), r.slice(0, 6).map(rtItem), L('Source: returns calendar. Names, owners and dates are mock; no reporting instruction is loaded yet.', 'المصدر: تقويم التقارير الرقابية. الأسماء والمسؤولون والتواريخ تجريبية، ولم تُحمَّل تعليمات التقارير بعد.')); }
+    if (has(n, / gap| missing |فجو|نواقص|ناقص/)) { const g = obs.filter(o => o.status === 'Gap'); const rk = { High: 0, Medium: 1, Low: 2 }; g.sort((a, b) => (rk[a.risk] - rk[b.risk]) || ((dt(a.deadline) || 0) - (dt(b.deadline) || 0)));
+      return out(g.length ? L(g.length + ' obligations are marked as gaps. The highest risk first:', 'عدد الالتزامات المصنّفة كفجوات: ' + g.length + '. الأعلى خطورة أولاً:') : L('No obligation is marked as a gap.', 'لا يوجد التزام مصنّف كفجوة.'), g.slice(0, 5).map(obItem), srcReg); }
+    if (has(n, / return| filing|تقارير رقابي|التقارير|تقرير رقابي/)) { const r = D.returnsCal.filter(x => x.status !== 'Submitted');
+      return out(L(r.length + ' supervisory returns are not submitted yet:', 'عدد التقارير الرقابية التي لم تُقدَّم بعد: ' + r.length), r.slice(0, 6).map(rtItem), L('Source: returns calendar. Names, owners and dates are mock; no reporting instruction is loaded yet.', 'المصدر: تقويم التقارير الرقابية. الأسماء والمسؤولون والتواريخ تجريبية، ولم تُحمَّل تعليمات التقارير بعد.')); }
+    if (!has(n, /due diligence/) && has(n, / due | deadline| upcoming| next |موعد|مواعيد|مستحق|قادم|قريب/)) { const now = dt(D.today) || Date.now(); const u = open.filter(o => dt(o.deadline) != null).sort((a, b) => dt(a.deadline) - dt(b.deadline)).slice(0, 5);
+      return out(L('The next deadlines among obligations that are not yet compliant (today is ' + String(D.today).trim() + '):', 'أقرب المواعيد للالتزامات التي لم تُستوفَ بعد (اليوم ' + dateAr(String(D.today).trim()) + '):'),
+        u.map(o => { const it = obItem(o); const d = Math.round((dt(o.deadline) - now) / 86400000); it.metaEn += d >= 0 ? ' · ' + d + ' days left' : ' · ' + (-d) + ' days late'; it.metaAr += d >= 0 ? ' · المتبقي بالأيام: ' + d : ' · التأخير بالأيام: ' + (-d); return it; }), srcReg); }
+    const who = Object.keys(D.users).find(u => has(n, new RegExp(' ' + u.toLowerCase() + ' ')) || has(n, new RegExp(' ' + norm({ Rand: 'رند', Faisal: 'فيصل', Sara: 'ساره', Omar: 'عمر', Noura: 'نوره' }[u] || '~') + ' ')));
+    if (who) { const mine = open.filter(o => o.owner === who).sort((a, b) => (dt(a.deadline) || 0) - (dt(b.deadline) || 0));
+      return out(L(who + ' owns ' + obs.filter(o => o.owner === who).length + ' obligations, ' + mine.length + ' of them not yet compliant. The nearest deadlines:', 'عدد الالتزامات المسندة إلى ' + who + ': ' + obs.filter(o => o.owner === who).length + '، منها ' + mine.length + ' لم تُستوفَ بعد. أقرب المواعيد:'), mine.slice(0, 5).map(obItem), srcReg); }
+    if (isCount || has(n, / status | summary | progress | readiness| overview |حاله|ملخص|جاهزي|وضع /)) { const c = (s) => obs.filter(o => o.status === s).length;
+      return out(L('The register holds ' + obs.length + ' obligations: ' + c('Compliant') + ' compliant, ' + c('In progress') + ' in progress, ' + c('Gap') + ' gaps' + (c('Pending sign-off') ? ', ' + c('Pending sign-off') + ' pending sign-off' : '') + '. Also loaded: ' + D.art76.grounds.length + ' licence-withdrawal grounds, ' + D.aml.length + ' AML obligations, ' + D.pdpl.length + ' data protection obligations and ' + E.length + ' register entities.',
+        'عدد الالتزامات في السجل: ' + obs.length + ' (' + T('Compliant') + ': ' + c('Compliant') + '، ' + T('In progress') + ': ' + c('In progress') + '، ' + T('Gap') + ': ' + c('Gap') + (c('Pending sign-off') ? '، ' + T('Pending sign-off') + ': ' + c('Pending sign-off') : '') + '). ومحمّل أيضاً: أسباب سحب الترخيص (' + D.art76.grounds.length + ')، والتزامات مكافحة غسل الأموال (' + D.aml.length + ')، والتزامات حماية البيانات الشخصية (' + D.pdpl.length + ')، والجهات في السجل المنشور (' + E.length + ').'), [], srcReg); }
+
+    // 8. Search the loaded texts
+    const kinds = has(n, / fraud|احتيال/) ? ['fraud'] : null;
+    if (kinds) return out(L(D.fraudIndicators.length + ' published fraud indicators are checked. Each flag is for human review, not a fraud verdict:', 'عدد مؤشرات الاحتيال المنشورة التي تُفحص: ' + D.fraudIndicators.length + '. وكل حالة تُحال للمراجعة البشرية وليست حكماً بوجود احتيال:'), D.fraudIndicators.slice(0, 6).map(frItem), L('Source: Table III, Anti Fraud Regulation (SAMA, 2008), as published on ia.gov.sa. The test for each indicator is Hawkmatech\'s design.', 'المصدر: الجدول الثالث من لائحة مكافحة الاحتيال (ساما، 2008) كما نُشرت في ia.gov.sa. والاختبار المطبق على كل مؤشر من تصميم حوكمة.'));
+    const res = search(q, ctx);
+    if (res.length) { const top = res.filter(r => r.s >= res[0].s * 0.6).slice(0, 4);
+      return out(L('The closest matches in the loaded rules. The quoted text is the official wording:', 'أقرب ما يطابق سؤالك في الأنظمة المحمّلة. والنص المقتبس هو النص الرسمي:'), top.map(r => r.d.make(ctx)),
+        L('Source shown under each item. This is retrieval from loaded text, not an interpretation.', 'المصدر مذكور تحت كل بند. هذا استخراج من النص المحمّل وليس تفسيراً له.')); }
+    return out(L('I could not find that in the rules and data loaded in this prototype, so I will not guess. Try an article, an obligation number such as OB-007, or one of the questions below.', 'لم أجد ذلك في الأنظمة والبيانات المحمّلة في هذا النموذج، ولن أخمّن. جرّب رقم مادة أو رقم التزام مثل OB-007 أو أحد الأسئلة أدناه.'), [], null, true);
+  };
+})();
