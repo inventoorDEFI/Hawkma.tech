@@ -21,12 +21,6 @@ whom, and what proves it was done.
 - **Licensing readiness** — every requirement for a licence, with status and attached evidence
 - **Extraction review** — a new circular parsed into candidate obligations; nothing enters the register until a human approves it
 - **Obligation register** — owner, deadline, procedure, evidence and risk on every line
-- **Licensed market**: all 191 entities on the Insurance Authority's licensed companies register (19 November 2026 edition), with licence expiry in Gregorian and Hijri and a computed licence status
-- **Article 76 watch**: the 11 licence-withdrawal grounds of the Implementing Regulations, Art. 76(1), as live monitored conditions with official English and Arabic text
-- **Arabic first**: the interface opens in Arabic with a right-to-left layout and switches to English in one click; dates show Gregorian and Hijri together. Rule text stays in its official English where no official Arabic is loaded
-- **Three sign-in profiles**: Insurer (Nuqta Insurtech, fictional), Reinsurer (Thabat Re, fictional) and Insurance Authority, with demo credentials filled in and one-click switching from the sidebar
-- **Register reconciliation** (Authority profile): defects in the published register file, such as expired licences still listed, Hijri dates in a Gregorian column, unreadable cells and the missing status column, with an offline CSV export
-- **Counterparty check** (Reinsurer profile): cedants, retrocessionaires and reinsurance brokers checked against the register before binding
 
 ## How it works
 
@@ -57,8 +51,9 @@ the layout is unaffected.
 
 | Path | Purpose |
 |---|---|
-| `index.html` | The prototype |
-| `hawkma-data.js` | Obligations from the Insurtech Rules and Implementing Regulations (official text), the IA licensed register, Article 76 grounds, and mock company data |
+| `index.html` | Landing page (header, slogan, regulator logos, Sign in) |
+| `app.html` | The prototype: sign-in with the insurer and reinsurer profiles |
+| `hawkma-data.js` | Sample obligation and rulebook data |
 | `support.js` | Runtime helpers |
 | `_ds/` | Design-system bundle (tokens, styles) |
 
