@@ -1577,7 +1577,7 @@
     { go: null, title: 'Unified contract claims timelines', titleAr: 'مواعيد المطالبات في العقد الموحد', desc: 'Waits for the final version of the consultation draft.', descAr: 'بانتظار النسخة النهائية من مسودة الاستطلاع.', status: 'Planned', src: null },
   ];
   Object.assign(D.tr, {
-    'Supervision Overview': 'نظرة رقابية عامة', 'Returns Calendar': 'تقويم التقارير الرقابية', 'Consultations': 'الاستطلاعات العامة', 'Data Protection (PDPL)': 'حماية البيانات الشخصية', 'Fraud Indicator Checks': 'فحص مؤشرات الاحتيال', 'Pricing': 'الأسعار المقترحة',
+    'Supervision Overview': 'نظرة رقابية عامة', 'Returns Calendar': 'تقويم التقارير الرقابية', 'Consultations': 'الاستطلاعات العامة', 'Data Protection (PDPL)': 'حماية البيانات الشخصية', 'Fraud Indicator Checks': 'فحص مؤشرات الاحتيال', 'Pricing': 'الأسعار',
     'Rawabi Health Cooperative Insurance (fictional)': 'روابي للتأمين الصحي التعاوني (وهمية)', 'Fictional licensed health insurer · all company figures are mock': 'شركة تأمين صحي مرخّصة وهمية · جميع أرقام الشركة تجريبية', 'Chief Compliance Officer': 'رئيس الالتزام',
     'Submitted': 'مُقدَّم', 'In preparation': 'قيد الإعداد', 'Ready for sign-off': 'جاهز للاعتماد', 'Not started': 'لم يبدأ', 'Live': 'متاح', 'Mock': 'بيانات تجريبية', 'Planned': 'مخطط',
     'Data subject rights': 'حقوق صاحب البيانات', 'Privacy policy before collection': 'سياسة الخصوصية قبل الجمع', 'Destroy data no longer needed': 'إتلاف البيانات غير اللازمة', 'Security measures': 'التدابير الأمنية', 'Breach notification': 'الإبلاغ عن التسرب', 'Transfer outside the Kingdom': 'النقل خارج المملكة', 'Records of processing activities': 'سجلات أنشطة المعالجة',
@@ -1673,7 +1673,7 @@
     ],
   };
 
-  // Proposed pricing (per output, not per seat)
+  // Pricing (per output, not per seat)
   D.pricing = [
     { item: 'Library access', itemAr: 'الوصول إلى مكتبة الالتزامات', price: 'SAR 8,000 to 30,000', priceAr: '8,000 إلى 30,000 ريال', unit: 'per entity per year', unitAr: 'لكل جهة سنوياً' },
     { item: 'Completed filing, prepared and evidenced for sign-off', itemAr: 'إقرار مكتمل، مُعدّ وموثّق بالأدلة وجاهز للاعتماد', price: 'SAR 2,000 to 5,000', priceAr: '2,000 إلى 5,000 ريال', unit: 'per filing', unitAr: 'لكل إقرار' },
@@ -1681,7 +1681,7 @@
     { item: 'Counterparty check', itemAr: 'التحقق من الطرف المقابل', price: 'Price to be set', priceAr: 'السعر يُحدد لاحقاً', unit: 'per contract', unitAr: 'لكل عقد' },
     { item: 'Implementation', itemAr: 'التنفيذ والتهيئة', price: 'SAR 10,000 to 50,000', priceAr: '10,000 إلى 50,000 ريال', unit: 'first year only', unitAr: 'السنة الأولى فقط' },
   ];
-  D.usage = { filings: 14, rate: 3500, year: '2026' }; // MOCK: 14 filings at a mock SAR 3,500 within the proposed range
+  D.usage = { filings: 14, rate: 3500, year: '2026' }; // MOCK: 14 filings at a mock SAR 3,500 within the range
 
   // Upload types (Evidence Vault, Counterparty Check). Column names are Hawkmatech's design, not an Authority template.
   D.uploadTypes = [
@@ -1753,7 +1753,7 @@
     chips: {
       applying: [L('What are my open gaps?', 'ما الفجوات المفتوحة لديّ؟'), L('What is due next?', 'ما المواعيد القادمة؟'), L('What can lead to licence withdrawal?', 'ما أسباب سحب الترخيص؟'), L('What do the rules say about complaints?', 'ماذا تقول القواعد عن الشكاوى؟'), L('AML fines published by the Authority', 'غرامات مكافحة غسل الأموال التي نشرتها الهيئة')],
       licensed: [L('What can lead to licence withdrawal?', 'ما أسباب سحب الترخيص؟'), L('Which returns are due?', 'ما التقارير الرقابية المستحقة؟'), L('AML fines published by the Authority', 'غرامات مكافحة غسل الأموال التي نشرتها الهيئة'), L('What must I do after a data breach?', 'ما المطلوب عند تسرب البيانات؟'), L('Which fraud indicators are checked?', 'ما مؤشرات الاحتيال التي تُفحص؟')],
-      reinsurer: [L('Is Saudi Re licensed?', 'هل Saudi Re مرخّصة؟'), L('How many companies are in the register?', 'كم عدد الجهات في السجل؟'), L('What does the Authority fine for in AML?', 'ما المجالات التي تغرّم فيها الهيئة في مكافحة غسل الأموال؟'), L('What does the pricing look like?', 'ما الأسعار المقترحة؟')],
+      reinsurer: [L('Is Saudi Re licensed?', 'هل Saudi Re مرخّصة؟'), L('How many companies are in the register?', 'كم عدد الجهات في السجل؟'), L('What does the Authority fine for in AML?', 'ما المجالات التي تغرّم فيها الهيئة في مكافحة غسل الأموال؟'), L('What does the pricing look like?', 'ما الأسعار؟')],
     },
   };
   const norm = (s) => String(s == null ? '' : s).toLowerCase().replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[^a-z0-9ء-ي\s]/g, ' ');
@@ -1827,8 +1827,8 @@
     if (has(n, /^ (hi|hello|hey|help|مرحبا|اهلا|السلام عليكم|مساعده) ?/) && toks(q).length <= 2) return out(D.assistant.hello);
 
     // 3. Pricing
-    if (has(n, / pric| cost |سعر|اسعار|تكلف|تسعير/)) return out(L('Proposed pricing. Every figure is a proposal for discussion, not a quote.', 'الأسعار المقترحة. كل رقم مقترح للنقاش وليس عرض سعر.'),
-      D.pricing.map(p => ({ en: p.item, ar: p.itemAr, metaEn: p.price + ' · ' + p.unit, metaAr: p.priceAr + ' · ' + p.unitAr, go: 'pricing' })), L('Source: Hawkmatech proposed pricing.', 'المصدر: الأسعار المقترحة من حوكمة.'));
+    if (has(n, / pric| cost |سعر|اسعار|تكلف|تسعير/)) return out(L('Pricing, per completed output:', 'الأسعار، لكل مُخرج مكتمل:'),
+      D.pricing.map(p => ({ en: p.item, ar: p.itemAr, metaEn: p.price + ' · ' + p.unit, metaAr: p.priceAr + ' · ' + p.unitAr, go: 'pricing' })), L('Source: Hawkmatech pricing.', 'المصدر: أسعار حوكمة.'));
 
     // 4. AML penalty notices
     if (has(n, / fine| penalt|غرام|عقوب|تغرم/)) { const P = D.amlPenalties; const total = P.reduce((s, x) => s + (x.amount || 0), 0); const cnt = {}; P.forEach(x => (x.areas || []).forEach(a => { cnt[a] = (cnt[a] || 0) + 1; }));

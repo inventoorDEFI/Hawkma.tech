@@ -10,7 +10,7 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="./vendor/fonts/fonts.css">
-<script src="./hawkma-data.js?v=chat1"></script>
+<script src="./hawkma-data.js?v=price1"></script>
 <style>
   body { margin:0; background:#E9EBED; font-family:'IBM Plex Sans',sans-serif; color:#0B1B2E; }
   a { color:#7A5A12; text-decoration:none; } a:hover { color:#B8862B; }
@@ -1345,21 +1345,20 @@
         </div>
       </sc-if>
 
-      <!-- ================= PRICING (proposed) ================= -->
+      <!-- ================= PRICING ================= -->
       <sc-if value="{{ isPricing }}" hint-placeholder-val="{{ false }}">
         <div data-screen-label="Pricing" style="padding:28px 32px 40px; display:flex; flex-direction:column; gap:20px; max-width:1040px">
           <div style="display:flex; flex-direction:column; gap:6px">
-            <span style="display:flex; align-items:center; gap:10px"><span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">{{ gx.prTitle }}</span><span style="{{ gx.propChip }}">{{ gx.propLabel }}</span></span>
+            <span style="display:flex; align-items:center; gap:10px"><span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">{{ gx.prTitle }}</span></span>
             <span style="font-family:'Outfit',sans-serif; font-size:20px; font-weight:400; color:#7A5A12">{{ gx.prLine }}</span>
             <span style="font-size:12px; color:#5A6A78">{{ gx.prSub }}</span>
           </div>
           <div style="background:#FFFFFF; border:1px solid #E2E6E9">
             <sc-for list="{{ gx.prices }}" as="p" hint-placeholder-count="5">
-              <div style="display:grid; grid-template-columns:1fr 220px 170px 90px; gap:16px; align-items:center; padding:16px 22px; border-bottom:1px solid #EBEFF1">
+              <div style="display:grid; grid-template-columns:1fr 220px 170px; gap:16px; align-items:center; padding:16px 22px; border-bottom:1px solid #EBEFF1">
                 <span style="font-size:15px; font-weight:500">{{ p.item }}</span>
                 <span style="font-family:'Outfit',sans-serif; font-size:17px; font-variant-numeric:tabular-nums">{{ p.price }}</span>
                 <span style="font-size:12px; color:#5A6A78">{{ p.unit }}</span>
-                <span style="{{ gx.propChip }}">{{ gx.propLabel }}</span>
               </div>
             </sc-for>
           </div>
@@ -2128,7 +2127,7 @@ class Component extends DCLogic {
         cardStyle: { background: '#FFFFFF', border: x.status === 'Planned' ? '1px dashed #B8B0A0' : '1px solid #E2E6E9', padding: '18px 20px', display: 'flex', flexDirection: 'column', gap: '10px' } })),
       usageTitle: t('USAGE THIS YEAR', 'الاستخدام هذا العام'), usageFilings: D.usage.filings, usageFilingsLbl: t('completed filings, ' + D.usage.year, 'إقراراً مكتملاً، ' + D.usage.year),
       usageCharge: sar(D.usage.filings * D.usage.rate), usageChargeLbl: t('charge at a mock ' + sar(D.usage.rate) + ' per filing', 'الرسوم بسعر تجريبي ' + sar(D.usage.rate) + ' لكل إقرار'),
-      usageNote: t('You pay for completed work, not for seats. Figures are mock; prices are proposed.', 'تدفع مقابل العمل المنجز، لا مقابل عدد المستخدمين. الأرقام تجريبية والأسعار مقترحة.'), goPricing: () => this.go('pricing'), pricingLink: t('See proposed pricing', 'عرض الأسعار المقترحة'),
+      usageNote: t('You pay for completed work, not for seats. Figures are mock.', 'تدفع مقابل العمل المنجز، لا مقابل عدد المستخدمين. الأرقام تجريبية.'), goPricing: () => this.go('pricing'), pricingLink: t('See pricing', 'عرض الأسعار'),
       retTitle: t('Supervisory returns calendar', 'تقويم التقارير الرقابية'),
       retSub: t('Return names, owners and dates are mock. No reporting instruction is loaded yet, so no return is linked to a source.', 'أسماء التقارير والمسؤولون والتواريخ تجريبية. لم تُحمَّل تعليمات التقارير بعد، لذلك لا يرتبط أي تقرير بمصدر.'),
       retHead: [t('REFERENCE', 'المرجع'), t('RETURN', 'التقرير'), t('FREQUENCY', 'الدورية'), t('DUE (GREGORIAN · HIJRI)', 'الاستحقاق (ميلادي · هجري)'), t('OWNER', 'المسؤول'), t('STATUS', 'الحالة')],
@@ -2298,9 +2297,9 @@ class Component extends DCLogic {
       wlSubmit: () => { if (!/.+@.+\..+/.test(this.state.waitlist.email)) { this.setState({ waitlist: { email: this.state.waitlist.email, done: false, err: true } }); return; } this.setState({ waitlist: { email: '', done: true } }); },
       wlErr: !!WL.err, wlErrLbl: t('Enter a valid email address.', 'أدخل بريداً إلكترونياً صحيحاً.'),
       wlThanks: t('Thanks, we will contact you.', 'شكراً، سنتواصل معك.'), wlNote: t('Nothing is sent or stored in this prototype.', 'لا يُرسل أي شيء ولا يُحفظ في هذا النموذج.'),
-      prTitle: t('Pricing', 'الأسعار'), propLabel: t('Proposed', 'مقترح'), propChip: this.chip('#F3EEE3', '#7A5A12', { border: '1px dashed #B8862B' }),
+      prTitle: t('Pricing', 'الأسعار'),
       prLine: t('You pay for completed work, not for seats.', 'تدفع مقابل العمل المنجز، لا مقابل عدد المستخدمين.'),
-      prSub: t('Priced per output. Every figure on this page is a proposal for discussion, not a quote.', 'التسعير لكل مُخرج. كل رقم في هذه الصفحة مقترح للنقاش وليس عرض سعر.'),
+      prSub: t('Priced per output.', 'التسعير لكل مُخرج.'),
       prices: D.pricing.map(p => ({ item: ar ? p.itemAr : p.item, price: ar ? p.priceAr : p.price, unit: ar ? p.unitAr : p.unit })),
       usageWho: licensed ? t('Rawabi Health (fictional) · mock usage', 'روابي للتأمين الصحي (وهمية) · استخدام تجريبي') : t('Nuqta Insurtech (fictional) · mock usage', 'نقطة للتقنية التأمينية (وهمية) · استخدام تجريبي'),
       prFoot: t('Opens Calendly in a new tab.', 'يفتح Calendly في نافذة جديدة.'),
