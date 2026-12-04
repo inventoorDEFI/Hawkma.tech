@@ -539,11 +539,11 @@
   D.profiles = [
     { key: 'insurer', role: 'Insurer', tag: 'Insurer profile', roleAr: 'شركة تأمين', org: 'Nuqta Insurtech', orgAr: 'نقطة للتقنية التأمينية', orgNote: 'Insurance Authority sandbox participant · applying for an Insurtech Company licence',
       mark: 'N', user: 'Rand Al-Kharashi', userRole: 'Head of Compliance', initials: 'RA', email: 'rand@nuqtainsurtech.sa', home: 'dashboard',
-      nav: [['onboard', 'Company Setup'], ['dashboard', 'Dashboard'], ['register', 'Obligation Register'], ['market', 'Licensed Market'], ['art76', 'Article 76 Watch'], ['aml', 'AML/CTF'], ['readiness', 'Licensing Readiness'], ['updates', 'Regulatory Updates'], ['library', 'Regulations Library'], ['vault', 'Evidence Vault'], ['audit', 'Audit Trail'], ['pricing', 'Pricing'], ['settings', 'Settings']],
+      nav: [['onboard', 'Company Setup'], ['dashboard', 'Dashboard'], ['register', 'Obligation Register'], ['art76', 'Article 76 Watch'], ['aml', 'AML/CTF'], ['readiness', 'Licensing Readiness'], ['updates', 'Regulatory Updates'], ['library', 'Regulations Library'], ['vault', 'Evidence Vault'], ['audit', 'Audit Trail'], ['pricing', 'Pricing'], ['settings', 'Settings']],
       blurb: 'Obligation register, Article 76 watch, licensing readiness and evidence.' },
     { key: 'reinsurer', role: 'Reinsurer', tag: 'Reinsurer profile', roleAr: 'شركة إعادة تأمين', org: 'Thabat Re', orgAr: 'ثبات لإعادة التأمين', orgNote: 'Fictional reinsurer for the demo · counterparty checks against the IA register',
       mark: 'T', user: 'Compliance officer', userRole: 'Thabat Re (fictional)', initials: 'CO', email: 'compliance@thabat-re.demo', home: 'counterparty',
-      nav: [['counterparty', 'Counterparty Check'], ['repo', 'Customer Repository'], ['market', 'Licensed Market'], ['library', 'Regulations Library'], ['audit', 'Audit Trail']],
+      nav: [['counterparty', 'Counterparty Check'], ['repo', 'Customer Repository'], ['library', 'Regulations Library'], ['audit', 'Audit Trail']],
       blurb: 'Check that every cedant, retrocessionaire and reinsurance broker is licensed and in date before binding.' },
   ];
 
@@ -1257,7 +1257,7 @@
     org: 'Rawabi Health Cooperative Insurance (fictional)', orgAr: 'روابي للتأمين الصحي التعاوني (وهمية)', mark: 'R',
     orgNote: 'Fictional licensed health insurer · all company figures are mock',
     user: 'Rand Al-Kharashi', userRole: 'Chief Compliance Officer', initials: 'RA', home: 'supervision',
-    nav: [['onboard', 'Company Setup'], ['supervision', 'Supervision Overview'], ['returns', 'Returns Calendar'], ['art76', 'Article 76 Watch'], ['consult', 'Consultations'], ['library', 'Regulations Library'], ['pdpl', 'Data Protection (PDPL)'], ['aml', 'AML/CTF'], ['fraud', 'Fraud Indicator Checks'], ['repo', 'Customer Repository'], ['vault', 'Evidence Vault'], ['audit', 'Audit Trail'], ['market', 'Licensed Market'], ['pricing', 'Pricing'], ['settings', 'Settings']],
+    nav: [['onboard', 'Company Setup'], ['supervision', 'Supervision Overview'], ['returns', 'Returns Calendar'], ['art76', 'Article 76 Watch'], ['consult', 'Consultations'], ['library', 'Regulations Library'], ['pdpl', 'Data Protection (PDPL)'], ['aml', 'AML/CTF'], ['fraud', 'Fraud Indicator Checks'], ['repo', 'Customer Repository'], ['vault', 'Evidence Vault'], ['audit', 'Audit Trail'], ['pricing', 'Pricing'], ['settings', 'Settings']],
   };
   // ===== AML/CTF (added 4 Dec 2026) =====
   // Rule text: official English from SAMA's rulebook (rulebook.sama.gov.sa). The AML Law and the CTF Law bind every financial
@@ -1789,7 +1789,7 @@
   const rtItem = (r) => ({ en: r.ref + ' · ' + r.name, ar: r.ref + ' · ' + T(r.name), metaEn: r.freq + ' · Due: ' + r.due + ' · Owner: ' + r.owner + ' · ' + r.status + ' · mock', metaAr: T(r.freq) + ' · الاستحقاق: ' + dateAr(r.due) + ' · المسؤول: ' + r.owner + ' · ' + T(r.status) + ' · تجريبي', go: 'returns' });
   const entItem = (e) => { const st = D.market.statusOf(e); const s = st && st.status ? st.status : ''; return { en: e.name + (e.legal && e.legal !== e.name ? ' · ' + e.legal : ''), ar: e.name + (e.legal && e.legal !== e.name ? ' · ' + e.legal : ''),
     metaEn: e.type + ' · Licence ' + (e.licence || '-') + ' · Expiry as printed: ' + (e.expiry || '-') + (s ? ' · ' + s : ''),
-    metaAr: T(e.type) + ' · رقم الترخيص ' + (e.licence || '-') + ' · تاريخ الانتهاء كما ورد: ' + (e.expiry || '-') + (s ? ' · ' + T(s) : ''), go: 'market' }; };
+    metaAr: T(e.type) + ' · رقم الترخيص ' + (e.licence || '-') + ' · تاريخ الانتهاء كما ورد: ' + (e.expiry || '-') + (s ? ' · ' + T(s) : ''), go: 'counterparty' }; };
 
   let corpus = null; let idf = () => 1;
   const SYN = [['outsourc', 'تعهيد', 'استعان', 'خارجي'], ['breach', 'leak', 'تسرب', 'اختراق'], ['cyber', 'سيبراني', 'سيبرانيه'], ['complaint', 'شكوي', 'شكاوي'], ['commission', 'عموله', 'عمولات'], ['privacy', 'خصوصيه'], ['capital', 'راس', 'مال'], ['saudization', 'saudi', 'سعوده', 'توطين'], ['pep', 'politically', 'سياسي'], ['suspiciou', 'مشبوه', 'اشتباه'], ['record', 'سجلات', 'حفظ'], ['beneficial', 'مستفيد'], ['train', 'تدريب'], ['board', 'مجلس'], ['refund', 'استرداد'], ['advert', 'اعلان', 'تسويق'], ['price', 'quote', 'تسعير']];
@@ -1853,7 +1853,7 @@
       if (found.length) return out(found.length === 1 ? L('Found in the published register:', 'موجودة في السجل المنشور:') : L(found.length + ' entries in the published register match:', 'عدد القيود المطابقة في السجل المنشور: ' + found.length), found.slice(0, 5).map(entItem), src);
       if (nameT.length && !isCount) return out(L('No entry in the published register matches that name. Names are loaded in English, as in the English register. A missing match is not proof that a company is unlicensed; confirm with the Authority.', 'لا يوجد قيد في السجل المنشور يطابق هذا الاسم. الأسماء محمّلة بالإنجليزية كما في السجل الإنجليزي. وعدم وجود تطابق ليس دليلاً على أن الشركة غير مرخّصة، فتحقق من الهيئة.'), [], src, true);
       if (isCount || typeHit) { const by = {}; E.forEach(e => { by[e.type] = (by[e.type] || 0) + 1; }); const types = typeHit ? [typeHit] : Object.keys(by).sort((a, b) => by[b] - by[a]);
-        return out(L('The published register loaded here has ' + E.length + ' licensed entities.', 'عدد الجهات المرخّصة في السجل المنشور المحمّل هنا: ' + E.length + '.'), types.map(t => ({ en: t, ar: T(t), metaEn: String(by[t] || 0), metaAr: String(by[t] || 0), go: 'market' })), src); } }
+        return out(L('The published register loaded here has ' + E.length + ' licensed entities.', 'عدد الجهات المرخّصة في السجل المنشور المحمّل هنا: ' + E.length + '.'), types.map(t => ({ en: t, ar: T(t), metaEn: String(by[t] || 0), metaAr: String(by[t] || 0), go: 'counterparty' })), src); } }
 
     // 7. Register status, gaps, deadlines, owners (obligation register)
     const open = obs.filter(o => o.status !== 'Compliant'); const srcReg = L('Source: obligation register, extracted from ' + SRC('rules').en + '.' + mockEn, 'المصدر: سجل الالتزامات، المستخرج من ' + SRC('rules').ar + '.' + mockAr);
