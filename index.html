@@ -10,8 +10,8 @@
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@500;600&display=swap">
-<script src="./hawkma-data.js?v=job4"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<script src="./hawkma-data.js?v=rtl1"></script>
 <style>
   body { margin:0; background:#E9EBED; font-family:'IBM Plex Sans',sans-serif; color:#0B1B2E; }
   a { color:#7A5A12; text-decoration:none; } a:hover { color:#B8862B; }
@@ -21,6 +21,10 @@
   @keyframes hk-spin { to { transform:rotate(360deg); } }
   @keyframes hk-toast { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
   @keyframes hk-pulse { 0%,100% { opacity:1; } 50% { opacity:0.45; } }
+  [dir="rtl"] .hk-flip { transform:scaleX(-1); }
+  [dir="rtl"] span, [dir="rtl"] td, [dir="rtl"] option { unicode-bidi:plaintext; }
+  [lang="ar"] { font-family:'IBM Plex Sans Arabic','IBM Plex Sans',sans-serif; }
+  [lang="ar"] [style*="Outfit"] { font-family:'Outfit','IBM Plex Sans Arabic',sans-serif !important; }
   th { position:sticky; top:0; background:#F6F7F8; z-index:1; }
 </style>
 </helmet>
@@ -43,7 +47,7 @@
   <symbol id="i-doc" viewBox="0 0 24 24"><path d="M5 4h14v16H5z" fill="currentColor" opacity="0.15"></path><path d="M5 4h14v16H5z" fill="none" stroke="currentColor" stroke-width="1.6"></path><path d="M8 9h8M8 12.5h8M8 16h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></symbol>
 </svg>
 
-<div style="position:relative; width:1440px; min-height:900px; margin:0 auto; background:#F6F7F8; display:flex; box-shadow:0 1px 2px rgba(11,27,46,0.09); overflow:hidden">
+<div dir="{{ dir }}" lang="{{ lang }}" style="position:relative; width:1440px; min-height:900px; margin:0 auto; background:#F6F7F8; display:flex; box-shadow:0 1px 2px rgba(11,27,46,0.09); overflow:hidden">
 
   <!-- ================= SIGN IN ================= -->
   <sc-if value="{{ isSignin }}" hint-placeholder-val="{{ true }}">
@@ -52,38 +56,38 @@
         <div style="display:flex; align-items:center; gap:14px">
           <svg viewBox="0 0 64 64" width="40" height="40" style="flex-shrink:0"><use href="#mk-duo"></use></svg>
           <div style="display:flex; flex-direction:column; gap:2px">
-            <span style="font-family:'Outfit',sans-serif; font-size:30px; font-weight:500; letter-spacing:-0.04em; line-height:1">Hawkma</span>
+            <span style="font-family:'Outfit',sans-serif; font-size:30px; font-weight:500; letter-spacing:-0.04em; line-height:1">Hawkmatech</span>
             <span style="font-family:'IBM Plex Sans Arabic',sans-serif; font-size:16px; font-weight:500; color:#D8AC4E; line-height:1.4">حوكمة</span>
           </div>
         </div>
         <div style="display:flex; flex-direction:column; gap:22px; max-width:440px">
-          <span style="font-family:'Outfit',sans-serif; font-size:44px; font-weight:400; letter-spacing:-0.035em; line-height:1.08; text-wrap:pretty">One register. Every rule traced to its source. A person signs off on every line.</span>
-          <span style="font-size:14px; line-height:1.7; color:#93A4B3">Licence application and ongoing compliance against Insurance Authority rules, from a single register.</span>
+          <span style="font-family:'Outfit',sans-serif; font-size:44px; font-weight:400; letter-spacing:-0.035em; line-height:1.08; text-wrap:pretty">{{ L.k001 }}</span>
+          <span style="font-size:14px; line-height:1.7; color:#93A4B3">{{ L.k002 }}</span>
         </div>
         <div style="display:flex; gap:28px; font-size:11px; font-weight:600; letter-spacing:0.14em; color:#93A4B3">
-          <span>HOSTED IN THE KINGDOM OF SAUDI ARABIA</span><span>ANALYSIS, NOT LEGAL ADVICE</span>
+          <span>{{ L.k003 }}</span><span>{{ L.k004 }}</span>
         </div>
       </div>
       <div style="display:flex; align-items:center; justify-content:center; background:#FFFFFF">
         <div style="width:460px; display:flex; flex-direction:column; gap:22px">
           <div style="display:flex; flex-direction:column; gap:6px">
-            <span style="font-family:'Outfit',sans-serif; font-size:28px; font-weight:500; letter-spacing:-0.02em">Sign in</span>
-            <span style="font-size:13px; color:#5A6A78">Choose a profile. Demo credentials are filled in; one click signs you in.</span>
+            <span style="display:flex; align-items:center; justify-content:space-between"><span style="font-family:'Outfit',sans-serif; font-size:28px; font-weight:500; letter-spacing:-0.02em">{{ L.k005 }}</span><button onClick="{{ toggleLang }}" style="font-size:12px; font-weight:600; color:#0B1B2E; background:#FFFFFF; border:1px solid #D6DCE1; padding:6px 12px" style-hover="background:#F6F7F8">{{ langLabel }}</button></span>
+            <span style="font-size:13px; color:#5A6A78">{{ L.k006 }}</span>
           </div>
           <div style="display:flex; flex-direction:column; gap:10px">
             <sc-for list="{{ profileCards }}" as="p" hint-placeholder-count="3">
-              <button onClick="{{ p.signIn }}" style="display:grid; grid-template-columns:40px 1fr auto; gap:14px; align-items:center; text-align:left; padding:14px 16px; background:#FFFFFF; border:1px solid #D6DCE1; color:#0B1B2E; cursor:pointer" style-hover="border-color:#0B1B2E; background:#F6F7F8">
+              <button onClick="{{ p.signIn }}" style="display:grid; grid-template-columns:40px 1fr auto; gap:14px; align-items:center; text-align:start; padding:14px 16px; background:#FFFFFF; border:1px solid #D6DCE1; color:#0B1B2E; cursor:pointer" style-hover="border-color:#0B1B2E; background:#F6F7F8">
                 <span style="width:40px; height:40px; background:#0B1B2E; color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-family:'Outfit',sans-serif; font-size:14px; font-weight:500">{{ p.mark }}</span>
                 <span style="display:flex; flex-direction:column; gap:3px; min-width:0">
-                  <span style="display:flex; align-items:baseline; gap:10px"><span style="font-size:15px; font-weight:600">{{ p.role }}</span><span dir="rtl" lang="ar" style="font-family:'IBM Plex Sans Arabic',sans-serif; font-size:13px; color:#7A5A12">{{ p.roleAr }}</span></span>
+                  <span style="display:flex; align-items:baseline; gap:10px"><span style="font-size:15px; font-weight:600">{{ p.role }}</span><span style="font-size:13px; color:#7A5A12">{{ p.alt }}</span></span>
                   <span style="font-size:12px; color:#4A5A68">{{ p.org }} · {{ p.blurb }}</span>
-                  <span style="font-size:11px; color:#8FA2B0; font-variant-numeric:tabular-nums">{{ p.email }} · password ••••••••</span>
+                  <span style="font-size:11px; color:#8FA2B0; font-variant-numeric:tabular-nums">{{ p.email }} {{ L.k007 }}</span>
                 </span>
-                <span style="font-size:12px; font-weight:600; color:#0B1B2E; background:#B8862B; padding:8px 12px; white-space:nowrap">Sign in</span>
+                <span style="font-size:12px; font-weight:600; color:#0B1B2E; background:#B8862B; padding:8px 12px; white-space:nowrap">{{ L.k005 }}</span>
               </button>
             </sc-for>
           </div>
-          <span style="font-size:12px; color:#8FA2B0; line-height:1.6">Demo profiles only. Nuqta Insurtech and Thabat Re are fictional; the Insurance Authority profile is a mock supervision view of the real published register. Single sign-on and hardware keys are enforced for production tenants.</span>
+          <span style="font-size:12px; color:#8FA2B0; line-height:1.6">{{ L.k008 }}</span>
         </div>
       </div>
     </div>
@@ -95,29 +99,29 @@
     <div style="width:240px; flex-shrink:0; background:#0B1B2E; display:flex; flex-direction:column; padding:22px 0 0; min-height:900px">
       <div style="display:flex; align-items:center; gap:10px; padding:0 22px 22px">
         <svg viewBox="0 0 64 64" width="26" height="26" style="color:#FFFFFF; flex-shrink:0"><use href="#mk-duo"></use></svg>
-        <span style="font-family:'Outfit',sans-serif; font-size:20px; font-weight:500; letter-spacing:-0.04em; color:#FFFFFF">Hawkma</span>
-        <span style="font-family:'IBM Plex Sans Arabic',sans-serif; font-size:13px; font-weight:500; color:#D8AC4E; margin-left:auto">حوكمة</span>
+        <span style="font-family:'Outfit',sans-serif; font-size:20px; font-weight:500; letter-spacing:-0.04em; color:#FFFFFF">Hawkmatech</span>
+        <span style="font-family:'IBM Plex Sans Arabic',sans-serif; font-size:13px; font-weight:500; color:#D8AC4E; margin-inline-start:auto">حوكمة</span>
       </div>
       <div style="position:relative; margin:0 14px 22px">
-        <button onClick="{{ toggleProfileMenu }}" style="width:100%; padding:12px 14px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); display:flex; align-items:center; gap:10px; text-align:left; color:#FFFFFF" style-hover="background:rgba(255,255,255,0.1)">
+        <button onClick="{{ toggleProfileMenu }}" style="width:100%; padding:12px 14px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); display:flex; align-items:center; gap:10px; text-align:start; color:#FFFFFF" style-hover="background:rgba(255,255,255,0.1)">
           <span style="width:30px; height:30px; background:#B8862B; color:#0B1B2E; display:flex; align-items:center; justify-content:center; font-family:'Outfit',sans-serif; font-size:13px; font-weight:500; flex-shrink:0">{{ P.mark }}</span>
           <span style="display:flex; flex-direction:column; gap:1px; min-width:0">
             <span style="font-size:13px; font-weight:500; line-height:1.3">{{ P.org }}</span>
             <span style="font-size:11px; color:#93A4B3; line-height:1.3">{{ P.tag }}</span>
-            <span dir="rtl" lang="ar" style="font-family:'IBM Plex Sans Arabic',sans-serif; font-size:11px; color:#D8AC4E; line-height:1.4; text-align:left">{{ P.roleAr }}</span>
+            <span style="font-size:11px; color:#D8AC4E; line-height:1.4">{{ P.alt }}</span>
           </span>
-          <svg viewBox="0 0 24 24" width="14" height="14" style="margin-left:auto; color:#93A4B3; transform:rotate(90deg); flex-shrink:0"><use href="#i-caret"></use></svg>
+          <svg viewBox="0 0 24 24" width="14" height="14" style="margin-inline-start:auto; color:#93A4B3; transform:rotate(90deg); flex-shrink:0"><use href="#i-caret"></use></svg>
         </button>
         <sc-if value="{{ profileMenu }}">
           <div style="position:absolute; left:0; right:0; top:calc(100% + 4px); z-index:20; background:#FFFFFF; border:1px solid #D6DCE1; box-shadow:0 8px 24px rgba(11,27,46,0.18); display:flex; flex-direction:column">
-            <span style="padding:10px 14px 6px; font-size:10px; font-weight:600; letter-spacing:0.12em; color:#8FA2B0">SWITCH PROFILE</span>
+            <span style="padding:10px 14px 6px; font-size:10px; font-weight:600; letter-spacing:0.12em; color:#8FA2B0">{{ L.k009 }}</span>
             <sc-for list="{{ switchTo }}" as="x">
-              <button onClick="{{ x.signIn }}" style="display:flex; align-items:center; gap:10px; padding:9px 14px; background:#FFFFFF; border:0; text-align:left; color:#0B1B2E" style-hover="background:#F6F7F8">
+              <button onClick="{{ x.signIn }}" style="display:flex; align-items:center; gap:10px; padding:9px 14px; background:#FFFFFF; border:0; text-align:start; color:#0B1B2E" style-hover="background:#F6F7F8">
                 <span style="width:26px; height:26px; background:#0B1B2E; color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; flex-shrink:0">{{ x.mark }}</span>
                 <span style="display:flex; flex-direction:column; gap:1px"><span style="font-size:13px; font-weight:500">{{ x.role }}</span><span style="font-size:11px; color:#5A6A78">{{ x.org }}</span></span>
               </button>
             </sc-for>
-            <button onClick="{{ signOut }}" style="padding:10px 14px; background:#FFFFFF; border:0; border-top:1px solid #E2E6E9; text-align:left; font-size:12px; font-weight:600; color:#7A5A12" style-hover="background:#F6F7F8">Sign out</button>
+            <button onClick="{{ signOut }}" style="padding:10px 14px; background:#FFFFFF; border:0; border-top:1px solid #E2E6E9; text-align:start; font-size:12px; font-weight:600; color:#7A5A12" style-hover="background:#F6F7F8">{{ L.k010 }}</button>
           </div>
         </sc-if>
       </div>
@@ -125,7 +129,7 @@
         <sc-for list="{{ nav }}" as="n" hint-placeholder-count="7">
           <button onClick="{{ n.go }}" style="{{ n.style }}" style-hover="color:#FFFFFF">
             <span>{{ n.label }}</span>
-            <sc-if value="{{ n.badge }}"><span style="margin-left:auto; background:#B8862B; color:#0B1B2E; font-size:10px; font-weight:600; padding:1px 7px">{{ n.badge }}</span></sc-if>
+            <sc-if value="{{ n.badge }}"><span style="margin-inline-start:auto; background:#B8862B; color:#0B1B2E; font-size:10px; font-weight:600; padding:1px 7px">{{ n.badge }}</span></sc-if>
           </button>
         </sc-for>
       </nav>
@@ -141,13 +145,14 @@
       <div style="background:#FFFFFF; border-bottom:1px solid #E2E6E9; padding:14px 32px; display:flex; align-items:center; justify-content:space-between; gap:24px">
         <span style="font-size:12px; color:#5A6A78">{{ P.org }} · {{ P.orgNote }} · {{ todayBoth }}</span>
         <div style="display:flex; align-items:center; gap:14px">
+          <button onClick="{{ toggleLang }}" style="height:36px; font-size:12px; font-weight:600; color:#0B1B2E; background:#FFFFFF; border:1px solid #E2E6E9; padding:0 12px" style-hover="background:#F6F7F8">{{ langLabel }}</button>
           <label style="display:flex; align-items:center; gap:8px; border:1px solid #E2E6E9; padding:8px 12px; min-width:260px; color:#8FA2B0">
             <svg viewBox="0 0 24 24" width="16" height="16"><use href="#i-search"></use></svg>
             <input placeholder="{{ searchHint }}" style="border:0; outline:0; font-size:13px; flex:1; color:#0B1B2E; background:transparent">
           </label>
-          <sc-if value="{{ isInsurer }}"><button onClick="{{ goUpdates }}" title="Notifications" style="position:relative; width:36px; height:36px; border:1px solid #E2E6E9; background:#FFFFFF; display:flex; align-items:center; justify-content:center; color:#12293C" style-hover="background:#F6F7F8">
+          <sc-if value="{{ isInsurer }}"><button onClick="{{ goUpdates }}" title="{{ L.k229 }}" style="position:relative; width:36px; height:36px; border:1px solid #E2E6E9; background:#FFFFFF; display:flex; align-items:center; justify-content:center; color:#12293C" style-hover="background:#F6F7F8">
             <svg viewBox="0 0 24 24" width="18" height="18"><use href="#i-bell"></use></svg>
-            <sc-if value="{{ hasNotif }}"><span style="position:absolute; top:-6px; right:-6px; background:#B42318; color:#FFFFFF; font-size:10px; font-weight:600; min-width:17px; height:17px; padding:0 4px; display:flex; align-items:center; justify-content:center">{{ notif }}</span></sc-if>
+            <sc-if value="{{ hasNotif }}"><span style="position:absolute; top:-6px; inset-inline-end:-6px; background:#B42318; color:#FFFFFF; font-size:10px; font-weight:600; min-width:17px; height:17px; padding:0 4px; display:flex; align-items:center; justify-content:center">{{ notif }}</span></sc-if>
           </button></sc-if>
           <span style="width:36px; height:36px; background:#0B1B2E; color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600">{{ P.initials }}</span>
         </div>
@@ -158,73 +163,73 @@
         <div data-screen-label="Dashboard" style="padding:28px 32px 40px; display:flex; flex-direction:column; gap:22px">
           <div style="display:flex; align-items:flex-end; justify-content:space-between">
             <div style="display:flex; flex-direction:column; gap:3px">
-              <span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">Compliance posture</span>
-              <span style="font-size:12px; color:#5A6A78">Updated today, 09:40 AST</span>
+              <span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">{{ L.k011 }}</span>
+              <span style="font-size:12px; color:#5A6A78">{{ L.k012 }}</span>
             </div>
-            <span style="font-size:12px; color:#5A6A78">Every figure below is traceable to a source rule and a named owner.</span>
+            <span style="font-size:12px; color:#5A6A78">{{ L.k013 }}</span>
           </div>
 
           <div style="background:#0B1B2E; padding:22px 26px; display:flex; align-items:center; justify-content:space-between; gap:32px">
             <div style="display:flex; align-items:center; gap:18px">
               <span style="width:44px; height:44px; background:rgba(255,255,255,0.08); display:flex; align-items:center; justify-content:center; color:#D8AC4E; flex-shrink:0"><svg viewBox="0 0 24 24" width="22" height="22"><use href="#i-doc"></use></svg></span>
               <div style="display:flex; flex-direction:column; gap:4px">
-                <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#D8AC4E">NEW SOURCE ADDED · 02 DEC 2026</span>
-                <span style="font-size:15px; color:#FFFFFF; font-weight:500">Implementing Regulations, Cooperative Insurance Companies Control Law</span>
-                <span style="font-size:13px; color:#93A4B3">Hawkma has extracted 6 new obligations and 2 changes for review. Nothing enters the register until you approve it.</span>
+                <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#D8AC4E">{{ L.k014 }}</span>
+                <span style="font-size:15px; color:#FFFFFF; font-weight:500">{{ L.k015 }}</span>
+                <span style="font-size:13px; color:#93A4B3">{{ L.k016 }}</span>
               </div>
             </div>
-            <button onClick="{{ startExtract }}" style="font-size:13px; font-weight:600; color:#0B1B2E; background:#B8862B; padding:12px 20px; border:0; white-space:nowrap; display:flex; align-items:center; gap:8px" style-hover="background:#C9964A">Review extraction <svg viewBox="0 0 24 24" width="16" height="16"><use href="#i-arrow"></use></svg></button>
+            <button onClick="{{ startExtract }}" style="font-size:13px; font-weight:600; color:#0B1B2E; background:#B8862B; padding:12px 20px; border:0; white-space:nowrap; display:flex; align-items:center; gap:8px" style-hover="background:#C9964A">{{ L.k017 }} <svg viewBox="0 0 24 24" width="16" height="16"><use href="#i-arrow"></use></svg></button>
           </div>
 
           <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px">
             <div style="background:#FFFFFF; border:1px solid #E2E6E9; padding:22px 24px; display:flex; flex-direction:column; gap:14px">
-              <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">LICENSING READINESS</span>
+              <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">{{ L.k018 }}</span>
               <div style="display:flex; align-items:baseline; gap:6px"><span style="font-family:'Outfit',sans-serif; font-size:44px; font-weight:400; letter-spacing:-0.04em; line-height:1">{{ stats.readiness }}</span><span style="font-family:'Outfit',sans-serif; font-size:20px; color:#B8862B">%</span></div>
               <div style="height:6px; background:#EBEFF1"><div style="width:{{ stats.readiness }}%; height:6px; background:#0A9A6A"></div></div>
-              <span style="font-size:12px; color:#5A6A78">Estimated 8 weeks to a complete application at current pace</span>
+              <span style="font-size:12px; color:#5A6A78">{{ L.k019 }}</span>
             </div>
             <div style="background:#FFFFFF; border:1px solid #E2E6E9; padding:22px 24px; display:flex; flex-direction:column; gap:14px">
-              <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">OBLIGATIONS</span>
+              <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">{{ L.k020 }}</span>
               <span style="font-family:'Outfit',sans-serif; font-size:44px; font-weight:400; letter-spacing:-0.04em; line-height:1">{{ stats.total }}</span>
               <div style="display:flex; flex-direction:column; gap:5px; font-size:12px; color:#4A5A68">
-                <span style="display:flex; align-items:center; gap:8px"><span style="width:9px; height:9px; background:#0A9A6A"></span>{{ stats.compliant }} compliant</span>
-                <span style="display:flex; align-items:center; gap:8px"><span style="width:9px; height:9px; background:#8FA2B0"></span>{{ stats.inProgress }} in progress</span>
-                <span style="display:flex; align-items:center; gap:8px"><span style="width:9px; height:9px; background:#B42318"></span>{{ stats.gaps }} gaps</span>
+                <span style="display:flex; align-items:center; gap:8px"><span style="width:9px; height:9px; background:#0A9A6A"></span>{{ stats.compliant }} {{ L.k021 }}</span>
+                <span style="display:flex; align-items:center; gap:8px"><span style="width:9px; height:9px; background:#8FA2B0"></span>{{ stats.inProgress }} {{ L.k022 }}</span>
+                <span style="display:flex; align-items:center; gap:8px"><span style="width:9px; height:9px; background:#B42318"></span>{{ stats.gaps }} {{ L.k023 }}</span>
               </div>
             </div>
             <div style="background:#FFFFFF; border:1px solid #E2E6E9; padding:22px 24px; display:flex; flex-direction:column; gap:14px">
-              <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">DEADLINES, NEXT 30 DAYS</span>
+              <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">{{ L.k024 }}</span>
               <span style="font-family:'Outfit',sans-serif; font-size:44px; font-weight:400; letter-spacing:-0.04em; line-height:1">{{ stats.deadlines30 }}</span>
-              <span style="font-size:12px; color:#5A6A78">{{ stats.dl30High }} high risk · {{ stats.dl30Med }} medium risk</span>
+              <span style="font-size:12px; color:#5A6A78">{{ stats.dl30High }} {{ L.k025 }} {{ stats.dl30Med }} {{ L.k026 }}</span>
             </div>
-            <button onClick="{{ startExtract }}" style="background:#F3EEE3; border:1px solid #E6D8B4; padding:22px 24px; display:flex; flex-direction:column; gap:14px; text-align:left; color:#0B1B2E" style-hover="background:#EFE2C2">
-              <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#7A5A12">REGULATORY UPDATES AWAITING REVIEW</span>
+            <button onClick="{{ startExtract }}" style="background:#F3EEE3; border:1px solid #E6D8B4; padding:22px 24px; display:flex; flex-direction:column; gap:14px; text-align:start; color:#0B1B2E" style-hover="background:#EFE2C2">
+              <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#7A5A12">{{ L.k027 }}</span>
               <span style="font-family:'Outfit',sans-serif; font-size:44px; font-weight:400; letter-spacing:-0.04em; line-height:1">{{ notif }}</span>
-              <span style="font-size:12px; color:#7A5A12; font-weight:600; display:flex; align-items:center; gap:6px">Open review <svg viewBox="0 0 24 24" width="14" height="14"><use href="#i-arrow"></use></svg></span>
+              <span style="font-size:12px; color:#7A5A12; font-weight:600; display:flex; align-items:center; gap:6px">{{ L.k028 }} <svg class="hk-flip" viewBox="0 0 24 24" width="14" height="14"><use href="#i-arrow"></use></svg></span>
             </button>
           </div>
 
           <div style="display:grid; grid-template-columns:1fr 1.4fr; gap:16px">
             <div style="display:flex; flex-direction:column; gap:16px">
               <div style="background:#FFFFFF; border:1px solid #E2E6E9; padding:22px 24px; display:flex; flex-direction:column; gap:16px">
-                <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">OBLIGATIONS BY SOURCE · INSURANCE AUTHORITY</span>
+                <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">{{ L.k029 }}</span>
                 <div style="display:flex; height:14px; gap:2px">
                   <div style="width:{{ srcPct.rules }}%; background:#0B1B2E"></div>
                   <div style="width:{{ srcPct.impl }}%; background:#06694A"></div>
                   <div style="flex:1; background:#FCF1E3; border:1px dashed #B45309"></div>
                 </div>
                 <div style="display:flex; gap:24px; font-size:12px; color:#4A5A68">
-                  <span style="display:flex; align-items:center; gap:8px"><span style="width:9px; height:9px; background:#0B1B2E"></span>Insurtech Rules {{ stats.rules }}</span>
-                  <span style="display:flex; align-items:center; gap:8px"><span style="width:9px; height:9px; background:#06694A"></span>Implementing Regs {{ stats.impl }}</span>
-                  <span style="display:flex; align-items:center; gap:8px; color:#B45309"><span style="width:9px; height:9px; background:#FCF1E3; border:1px dashed #B45309"></span>Awaiting sign-off {{ srcPending }}</span>
+                  <span style="display:flex; align-items:center; gap:8px"><span style="width:9px; height:9px; background:#0B1B2E"></span>{{ L.k030 }} {{ stats.rules }}</span>
+                  <span style="display:flex; align-items:center; gap:8px"><span style="width:9px; height:9px; background:#06694A"></span>{{ L.k031 }} {{ stats.impl }}</span>
+                  <span style="display:flex; align-items:center; gap:8px; color:#B45309"><span style="width:9px; height:9px; background:#FCF1E3; border:1px dashed #B45309"></span>{{ L.k032 }} {{ srcPending }}</span>
                 </div>
               </div>
               <div style="background:#FFFFFF; border:1px solid #E2E6E9; padding:22px 24px; display:flex; flex-direction:column; gap:14px">
-                <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">RISK HEATMAP</span>
+                <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">{{ L.k033 }}</span>
                 <div style="display:grid; grid-template-columns:1fr 64px 64px 64px; gap:3px; font-size:12px">
-                  <span></span><span style="text-align:center; font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">HIGH</span><span style="text-align:center; font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">MED</span><span style="text-align:center; font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">LOW</span>
+                  <span></span><span style="text-align:center; font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">{{ L.k034 }}</span><span style="text-align:center; font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">{{ L.k035 }}</span><span style="text-align:center; font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">{{ L.k036 }}</span>
                   <sc-for list="{{ heat }}" as="h" hint-placeholder-count="7">
-                    <span style="display:flex; align-items:center; color:#4A5A68; padding-right:8px">{{ h.cat }}</span>
+                    <span style="display:flex; align-items:center; color:#4A5A68; padding-inline-end:8px">{{ h.cat }}</span>
                     <span style="{{ h.hs }}">{{ h.h }}</span><span style="{{ h.ms }}">{{ h.m }}</span><span style="{{ h.ls }}">{{ h.l }}</span>
                   </sc-for>
                 </div>
@@ -232,14 +237,14 @@
             </div>
             <div style="background:#FFFFFF; border:1px solid #E2E6E9; display:flex; flex-direction:column">
               <div style="padding:22px 24px 14px; display:flex; align-items:center; justify-content:space-between">
-                <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">UPCOMING DEADLINES</span>
-                <button onClick="{{ goRegister }}" style="font-size:12px; font-weight:600; color:#06694A; background:none; border:0; padding:0">Open register</button>
+                <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">{{ L.k037 }}</span>
+                <button onClick="{{ goRegister }}" style="font-size:12px; font-weight:600; color:#06694A; background:none; border:0; padding:0">{{ L.k038 }}</button>
               </div>
               <sc-for list="{{ upcoming }}" as="u" hint-placeholder-count="5">
-                <button onClick="{{ u.open }}" style="display:grid; grid-template-columns:36px 1fr 90px 80px; gap:14px; align-items:center; padding:14px 24px; border:0; border-top:1px solid #EBEFF1; background:#FFFFFF; text-align:left; color:#0B1B2E; font-size:13px" style-hover="background:#F6F7F8">
+                <button onClick="{{ u.open }}" style="display:grid; grid-template-columns:36px 1fr 90px 80px; gap:14px; align-items:center; padding:14px 24px; border:0; border-top:1px solid #EBEFF1; background:#FFFFFF; text-align:start; color:#0B1B2E; font-size:13px" style-hover="background:#F6F7F8">
                   <span style="width:30px; height:30px; background:#EEF1F4; color:#12293C; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600">{{ u.initials }}</span>
                   <span style="display:flex; flex-direction:column; gap:2px"><span style="font-weight:500">{{ u.title }}</span><span style="font-size:11px; color:#8FA2B0">{{ u.id }} · {{ u.ownerName }}</span></span>
-                  <span style="font-size:12px; color:#4A5A68">{{ u.days }} days left</span>
+                  <span style="font-size:12px; color:#4A5A68">{{ u.days }} {{ L.k039 }}</span>
                   <span style="{{ u.riskStyle }}">{{ u.risk }}</span>
                 </button>
               </sc-for>
@@ -253,32 +258,32 @@
         <div data-screen-label="Obligation Register" style="padding:28px 32px 40px; display:flex; flex-direction:column; gap:18px">
           <div style="display:flex; align-items:flex-end; justify-content:space-between">
             <div style="display:flex; flex-direction:column; gap:3px">
-              <span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">Obligation register</span>
+              <span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">{{ L.k040 }}</span>
               <span style="font-size:12px; color:#5A6A78">{{ summary }}</span>
             </div>
-            <button onClick="{{ startExport }}" style="font-size:13px; font-weight:600; color:#FFFFFF; background:#06694A; padding:10px 16px; border:0" style-hover="background:#0A9A6A">Export inspection pack</button>
+            <button onClick="{{ startExport }}" style="font-size:13px; font-weight:600; color:#FFFFFF; background:#06694A; padding:10px 16px; border:0" style-hover="background:#0A9A6A">{{ L.k041 }}</button>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
-            <label style="display:flex; align-items:center; gap:8px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; height:34px; width:220px; color:#8FA2B0"><svg viewBox="0 0 24 24" width="14" height="14"><use href="#i-search"></use></svg><input value="{{ filters.q }}" onChange="{{ setQ }}" placeholder="Search" style="border:0; outline:0; font-size:13px; flex:1; color:#0B1B2E; background:transparent"></label>
-            <select value="{{ filters.reg }}" onChange="{{ setReg }}" style="height:34px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E"><option value="All">Source: All</option><option value="Insurtech Rules">Insurtech Rules</option><option value="Implementing Regulations">Implementing Regulations</option></select>
-            <select value="{{ filters.stage }}" onChange="{{ setStage }}" style="height:34px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E"><option value="Both">Stage: Both</option><option value="Application">Licence application</option><option value="Ongoing">Ongoing compliance</option></select>
-            <select value="{{ filters.status }}" onChange="{{ setStatus }}" style="height:34px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E"><option value="All">Status: All</option><option value="Compliant">Compliant</option><option value="In progress">In progress</option><option value="Gap">Gap</option><option value="Pending sign-off">Pending sign-off</option></select>
-            <select value="{{ filters.risk }}" onChange="{{ setRisk }}" style="height:34px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E"><option value="All">Risk: All</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select>
-            <select value="{{ filters.owner }}" onChange="{{ setOwnerF }}" style="height:34px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E"><option value="All">Owner: All</option><sc-for list="{{ owners }}" as="u"><option value="{{ u.key }}">{{ u.name }}</option></sc-for></select>
-            <select value="{{ filters.category }}" onChange="{{ setCategory }}" style="height:34px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E"><option value="All">Category: All</option><sc-for list="{{ categories }}" as="c"><option value="{{ c }}">{{ c }}</option></sc-for></select>
-            <sc-if value="{{ filtersActive }}"><button onClick="{{ clearFilters }}" style="height:34px; font-size:12px; font-weight:600; color:#7A5A12; background:none; border:0; padding:0 6px">Clear filters</button></sc-if>
-            <span style="margin-left:auto; font-size:12px; color:#8FA2B0">Showing {{ rowCount }} rows</span>
+            <label style="display:flex; align-items:center; gap:8px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; height:34px; width:220px; color:#8FA2B0"><svg viewBox="0 0 24 24" width="14" height="14"><use href="#i-search"></use></svg><input value="{{ filters.q }}" onChange="{{ setQ }}" placeholder="{{ L.k230 }}" style="border:0; outline:0; font-size:13px; flex:1; color:#0B1B2E; background:transparent"></label>
+            <select value="{{ filters.reg }}" onChange="{{ setReg }}" style="height:34px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E"><option value="All">{{ L.k042 }}</option><option value="Insurtech Rules">{{ L.k030 }}</option><option value="Implementing Regulations">{{ L.k043 }}</option></select>
+            <select value="{{ filters.stage }}" onChange="{{ setStage }}" style="height:34px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E"><option value="Both">{{ L.k044 }}</option><option value="Application">{{ L.k045 }}</option><option value="Ongoing">{{ L.k046 }}</option></select>
+            <select value="{{ filters.status }}" onChange="{{ setStatus }}" style="height:34px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E"><option value="All">{{ L.k047 }}</option><option value="Compliant">{{ L.k048 }}</option><option value="In progress">{{ L.k049 }}</option><option value="Gap">{{ L.k050 }}</option><option value="Pending sign-off">{{ L.k051 }}</option></select>
+            <select value="{{ filters.risk }}" onChange="{{ setRisk }}" style="height:34px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E"><option value="All">{{ L.k052 }}</option><option value="High">{{ L.k053 }}</option><option value="Medium">{{ L.k054 }}</option><option value="Low">{{ L.k055 }}</option></select>
+            <select value="{{ filters.owner }}" onChange="{{ setOwnerF }}" style="height:34px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E"><option value="All">{{ L.k056 }}</option><sc-for list="{{ owners }}" as="u"><option value="{{ u.key }}">{{ u.name }}</option></sc-for></select>
+            <select value="{{ filters.category }}" onChange="{{ setCategory }}" style="height:34px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E"><option value="All">{{ L.k057 }}</option><sc-for list="{{ categories }}" as="c"><option value="{{ c.v }}">{{ c.label }}</option></sc-for></select>
+            <sc-if value="{{ filtersActive }}"><button onClick="{{ clearFilters }}" style="height:34px; font-size:12px; font-weight:600; color:#7A5A12; background:none; border:0; padding:0 6px">{{ L.k058 }}</button></sc-if>
+            <span style="margin-inline-start:auto; font-size:12px; color:#8FA2B0">{{ L.k059 }} {{ rowCount }} {{ L.k060 }}</span>
           </div>
           <div style="background:#FFFFFF; border:1px solid #E2E6E9; max-height:640px; overflow:auto">
             <table style="width:100%; border-collapse:collapse; font-size:13px">
-              <thead><tr style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#5A6A78; text-align:left">
-                <th style="padding:12px 10px 12px 20px; border-bottom:1px solid #E2E6E9">ID</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">OBLIGATION</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">SOURCE</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">CATEGORY</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">STAGE</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">OWNER</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">DEADLINE</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">EVIDENCE</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">RISK</th><th style="padding:12px 20px 12px 10px; border-bottom:1px solid #E2E6E9">STATUS</th>
+              <thead><tr style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#5A6A78; text-align:start">
+                <th style="padding-block:12px; padding-inline:20px 10px; border-bottom:1px solid #E2E6E9">{{ L.k061 }}</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">{{ L.k062 }}</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">{{ L.k063 }}</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">{{ L.k064 }}</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">{{ L.k065 }}</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">{{ L.k066 }}</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">{{ L.k067 }}</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">{{ L.k068 }}</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">{{ L.k069 }}</th><th style="padding-block:12px; padding-inline:10px 20px; border-bottom:1px solid #E2E6E9">{{ L.k070 }}</th>
               </tr></thead>
               <tbody>
                 <sc-for list="{{ rows }}" as="r" hint-placeholder-count="12">
                   <tr onClick="{{ r.open }}" style="cursor:pointer; border-bottom:1px solid #EBEFF1" style-hover="background:#F6F7F8">
-                    <td style="padding:12px 10px 12px 20px; color:#8FA2B0; white-space:nowrap; vertical-align:top">{{ r.id }}</td>
-                    <td style="padding:12px 10px; font-weight:500; max-width:340px; vertical-align:top"><span style="display:flex; gap:8px; align-items:flex-start"><sc-if value="{{ r.isNew }}"><span style="font-size:10px; font-weight:600; color:#7A5A12; background:#F3EEE3; padding:2px 6px; flex-shrink:0; margin-top:1px">NEW</span></sc-if><span>{{ r.title }}</span></span></td>
+                    <td style="padding-block:12px; padding-inline:20px 10px; color:#8FA2B0; white-space:nowrap; vertical-align:top">{{ r.id }}</td>
+                    <td style="padding:12px 10px; font-weight:500; max-width:340px; vertical-align:top"><span style="display:flex; gap:8px; align-items:flex-start"><sc-if value="{{ r.isNew }}"><span style="font-size:10px; font-weight:600; color:#7A5A12; background:#F3EEE3; padding:2px 6px; flex-shrink:0; margin-top:1px">{{ L.k071 }}</span></sc-if><span>{{ r.title }}</span></span></td>
                     <td style="padding:12px 10px; vertical-align:top; min-width:100px"><span style="display:flex; flex-direction:column; align-items:flex-start; gap:4px"><span style="{{ r.regStyle }}">{{ r.reg }}</span><span style="font-size:12px; color:#4A5A68; line-height:1.4">{{ r.ref }}</span></span></td>
                     <td style="padding:12px 10px; color:#4A5A68; vertical-align:top">{{ r.category }}</td>
                     <td style="padding:12px 10px; color:#4A5A68; white-space:nowrap; vertical-align:top">{{ r.stageLabel }}</td>
@@ -286,12 +291,12 @@
                     <td style="padding:12px 10px; color:#4A5A68; vertical-align:top; min-width:86px">{{ r.deadline }}</td>
                     <td style="padding:12px 10px; white-space:nowrap; vertical-align:top"><span style="{{ r.evStyle }}"><svg viewBox="0 0 24 24" width="14" height="14"><use href="#i-file"></use></svg>{{ r.evLabel }}</span></td>
                     <td style="padding:12px 10px; vertical-align:top"><span style="{{ r.riskStyle }}">{{ r.risk }}</span></td>
-                    <td style="padding:12px 20px 12px 10px; vertical-align:top"><span style="{{ r.statusStyle }}">{{ r.status }}</span></td>
+                    <td style="padding-block:12px; padding-inline:10px 20px; vertical-align:top"><span style="{{ r.statusStyle }}">{{ r.status }}</span></td>
                   </tr>
                 </sc-for>
               </tbody>
             </table>
-            <sc-if value="{{ noRows }}"><div style="padding:40px; text-align:center; font-size:13px; color:#8FA2B0">No obligations match these filters.</div></sc-if>
+            <sc-if value="{{ noRows }}"><div style="padding:40px; text-align:center; font-size:13px; color:#8FA2B0">{{ L.k072 }}</div></sc-if>
           </div>
         </div>
       </sc-if>
@@ -302,11 +307,11 @@
           <div style="display:flex; align-items:flex-end; justify-content:space-between">
             <div style="display:flex; flex-direction:column; gap:3px">
               <span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">{{ readinessTitle }}</span>
-              <span style="font-size:12px; color:#5A6A78">Same register, both stages. Toggle to see obligations that continue after the licence is granted.</span>
+              <span style="font-size:12px; color:#5A6A78">{{ L.k073 }}</span>
             </div>
             <div style="display:flex; border:1px solid #E2E6E9; background:#FFFFFF">
-              <button onClick="{{ modeApplication }}" style="{{ appTabStyle }}">Licence application</button>
-              <button onClick="{{ modeOngoing }}" style="{{ ongoingTabStyle }}">Ongoing compliance</button>
+              <button onClick="{{ modeApplication }}" style="{{ appTabStyle }}">{{ L.k045 }}</button>
+              <button onClick="{{ modeOngoing }}" style="{{ ongoingTabStyle }}">{{ L.k046 }}</button>
             </div>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1.5fr; gap:16px">
@@ -319,10 +324,10 @@
             <div style="background:#FFFFFF; border:1px solid #E2E6E9; display:flex; flex-direction:column">
               <span style="padding:22px 24px 12px; font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">{{ gapsTitle }}</span>
               <sc-for list="{{ topGaps }}" as="g" hint-placeholder-count="5">
-                <button onClick="{{ g.open }}" style="display:grid; grid-template-columns:28px 1fr auto; gap:12px; align-items:center; padding:12px 24px; border:0; border-top:1px solid #EBEFF1; background:#FFFFFF; text-align:left; font-size:13px; color:#0B1B2E" style-hover="background:#F6F7F8">
+                <button onClick="{{ g.open }}" style="display:grid; grid-template-columns:28px 1fr auto; gap:12px; align-items:center; padding:12px 24px; border:0; border-top:1px solid #EBEFF1; background:#FFFFFF; text-align:start; font-size:13px; color:#0B1B2E" style-hover="background:#F6F7F8">
                   <span style="font-family:'Outfit',sans-serif; font-size:16px; color:#B42318">{{ g.n }}</span>
                   <span style="display:flex; flex-direction:column; gap:2px"><span style="font-weight:500">{{ g.title }}</span><span style="font-size:11px; color:#8FA2B0">{{ g.id }} · {{ g.ownerName }} · {{ g.deadline }}</span></span>
-                  <svg viewBox="0 0 24 24" width="16" height="16" style="color:#8FA2B0"><use href="#i-caret"></use></svg>
+                  <svg class="hk-flip" viewBox="0 0 24 24" width="16" height="16" style="color:#8FA2B0"><use href="#i-caret"></use></svg>
                 </button>
               </sc-for>
             </div>
@@ -330,16 +335,16 @@
           <div style="background:#FFFFFF; border:1px solid #E2E6E9; display:flex; flex-direction:column">
             <sc-for list="{{ groups }}" as="g" hint-placeholder-count="9">
               <div style="border-top:1px solid #EBEFF1">
-                <button onClick="{{ g.toggle }}" style="width:100%; display:grid; grid-template-columns:18px 1fr 260px 90px; gap:16px; align-items:center; padding:16px 24px; border:0; background:#FFFFFF; text-align:left; color:#0B1B2E" style-hover="background:#F6F7F8">
+                <button onClick="{{ g.toggle }}" style="width:100%; display:grid; grid-template-columns:18px 1fr 260px 90px; gap:16px; align-items:center; padding:16px 24px; border:0; background:#FFFFFF; text-align:start; color:#0B1B2E" style-hover="background:#F6F7F8">
                   <svg viewBox="0 0 24 24" width="16" height="16" style="{{ g.caretStyle }}"><use href="#i-caret"></use></svg>
                   <span style="font-size:14px; font-weight:500">{{ g.name }}</span>
                   <div style="height:6px; background:#EBEFF1"><div style="width:{{ g.pct }}%; height:6px; background:#0A9A6A"></div></div>
-                  <span style="font-size:12px; color:#5A6A78; text-align:right">{{ g.done }} of {{ g.total }}</span>
+                  <span style="font-size:12px; color:#5A6A78; text-align:end">{{ g.done }} {{ L.k074 }} {{ g.total }}</span>
                 </button>
                 <sc-if value="{{ g.open }}">
                   <div style="padding:0 24px 12px 58px; display:flex; flex-direction:column">
                     <sc-for list="{{ g.items }}" as="it">
-                      <button onClick="{{ it.open }}" style="display:grid; grid-template-columns:64px 1fr 130px; gap:14px; align-items:center; padding:10px 12px; border:0; border-top:1px solid #EBEFF1; background:#FFFFFF; text-align:left; font-size:13px; color:#0B1B2E" style-hover="background:#F6F7F8">
+                      <button onClick="{{ it.open }}" style="display:grid; grid-template-columns:64px 1fr 130px; gap:14px; align-items:center; padding:10px 12px; border:0; border-top:1px solid #EBEFF1; background:#FFFFFF; text-align:start; font-size:13px; color:#0B1B2E" style-hover="background:#F6F7F8">
                         <span style="color:#8FA2B0">{{ it.id }}</span><span>{{ it.title }}</span><span style="{{ it.statusStyle }}">{{ it.status }}</span>
                       </button>
                     </sc-for>
@@ -356,20 +361,20 @@
         <div data-screen-label="Regulatory Updates" style="padding:28px 32px 40px; display:flex; flex-direction:column; gap:22px">
           <sc-if value="{{ showUpdatesList }}">
             <div style="display:flex; flex-direction:column; gap:3px">
-              <span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">Regulatory updates</span>
-              <span style="font-size:12px; color:#5A6A78">Incoming circulars, rulebook amendments and guidance. Hawkma extracts and proposes; the compliance officer approves.</span>
+              <span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">{{ L.k075 }}</span>
+              <span style="font-size:12px; color:#5A6A78">{{ L.k076 }}</span>
             </div>
             <div style="border:1px dashed #B8B0A0; background:#FFFFFF; padding:34px; display:flex; align-items:center; justify-content:space-between; gap:24px">
               <div style="display:flex; align-items:center; gap:16px">
                 <span style="width:44px; height:44px; background:#F3EEE3; color:#7A5A12; display:flex; align-items:center; justify-content:center"><svg viewBox="0 0 24 24" width="22" height="22"><use href="#i-upload"></use></svg></span>
-                <div style="display:flex; flex-direction:column; gap:3px"><span style="font-size:15px; font-weight:500">Drop a circular or rulebook PDF here</span><span style="font-size:12px; color:#5A6A78">Up to 200 pages. Processed in-Kingdom. Output is a proposal for your review, never a change to the register.</span></div>
+                <div style="display:flex; flex-direction:column; gap:3px"><span style="font-size:15px; font-weight:500">{{ L.k077 }}</span><span style="font-size:12px; color:#5A6A78">{{ L.k078 }}</span></div>
               </div>
-              <button onClick="{{ startExtract }}" style="font-size:13px; font-weight:600; color:#FFFFFF; background:#06694A; padding:11px 18px; border:0" style-hover="background:#0A9A6A">Upload</button>
+              <button onClick="{{ startExtract }}" style="font-size:13px; font-weight:600; color:#FFFFFF; background:#06694A; padding:11px 18px; border:0" style-hover="background:#0A9A6A">{{ L.k079 }}</button>
             </div>
             <div style="background:#FFFFFF; border:1px solid #E2E6E9">
               <table style="width:100%; border-collapse:collapse; font-size:13px">
-                <thead><tr style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#5A6A78; text-align:left">
-                  <th style="padding:12px 20px; border-bottom:1px solid #E2E6E9">DOCUMENT</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">REGULATOR</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">TYPE</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">RECEIVED</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">STATUS</th><th style="padding:12px 20px; border-bottom:1px solid #E2E6E9; text-align:right">OBLIGATIONS FOUND</th>
+                <thead><tr style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#5A6A78; text-align:start">
+                  <th style="padding:12px 20px; border-bottom:1px solid #E2E6E9">{{ L.k080 }}</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">{{ L.k081 }}</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">{{ L.k082 }}</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">{{ L.k083 }}</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">{{ L.k070 }}</th><th style="padding:12px 20px; border-bottom:1px solid #E2E6E9; text-align:end">{{ L.k084 }}</th>
                 </tr></thead>
                 <tbody>
                   <sc-for list="{{ updates }}" as="u" hint-placeholder-count="4">
@@ -379,7 +384,7 @@
                       <td style="padding:14px 10px; color:#4A5A68">{{ u.type }}</td>
                       <td style="padding:14px 10px; color:#4A5A68; white-space:nowrap">{{ u.received }}</td>
                       <td style="padding:14px 10px"><span style="{{ u.statusStyle }}">{{ u.status }}</span></td>
-                      <td style="padding:14px 20px; text-align:right; font-family:'Outfit',sans-serif; font-size:16px">{{ u.found }}</td>
+                      <td style="padding:14px 20px; text-align:end; font-family:'Outfit',sans-serif; font-size:16px">{{ u.found }}</td>
                     </tr>
                   </sc-for>
                 </tbody>
@@ -391,16 +396,16 @@
           <sc-if value="{{ showResults }}">
             <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:24px">
               <div style="display:flex; flex-direction:column; gap:6px">
-                <button onClick="{{ closeResults }}" style="background:none; border:0; padding:0; font-size:12px; font-weight:600; color:#7A5A12; text-align:left">← Regulatory updates</button>
-                <span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">Extraction review · Implementing Regulations</span>
+                <button onClick="{{ closeResults }}" style="background:none; border:0; padding:0; font-size:12px; font-weight:600; color:#7A5A12; text-align:start">{{ L.k085 }}</button>
+                <span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">{{ L.k086 }}</span>
                 <span style="font-size:13px; color:#4A5A68">{{ ex.summary }}</span>
               </div>
-              <span style="font-size:11px; font-weight:600; color:#06694A; background:#E6F4EE; padding:5px 10px; white-space:nowrap">EXTRACTED 09:12 · ARABIC AND ENGLISH TEXT · NOTHING ADDED YET</span>
+              <span style="font-size:11px; font-weight:600; color:#06694A; background:#E6F4EE; padding:5px 10px; white-space:nowrap">{{ L.k087 }}</span>
             </div>
             <div style="display:flex; gap:4px; border-bottom:1px solid #E2E6E9">
-              <button onClick="{{ ex.tabNew }}" style="{{ ex.tabNewStyle }}">New (6)</button>
-              <button onClick="{{ ex.tabChanged }}" style="{{ ex.tabChangedStyle }}">Changed (2)</button>
-              <button onClick="{{ ex.tabNA }}" style="{{ ex.tabNAStyle }}">Not applicable ({{ ex.naCount }})</button>
+              <button onClick="{{ ex.tabNew }}" style="{{ ex.tabNewStyle }}">{{ L.k088 }}</button>
+              <button onClick="{{ ex.tabChanged }}" style="{{ ex.tabChangedStyle }}">{{ L.k089 }}</button>
+              <button onClick="{{ ex.tabNA }}" style="{{ ex.tabNAStyle }}">{{ L.k090 }}{{ ex.naCount }})</button>
             </div>
 
             <sc-if value="{{ ex.isNew }}">
@@ -408,31 +413,31 @@
                 <sc-for list="{{ ex.cards }}" as="c" hint-placeholder-count="6">
                   <div style="{{ c.cardStyle }}">
                     <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px">
-                      <span style="display:flex; align-items:center; gap:8px; font-size:11px; color:#8FA2B0"><span>{{ c.id }}</span><span style="{{ c.regStyle }}">IA</span><span>{{ c.clause }}</span></span>
+                      <span style="display:flex; align-items:center; gap:8px; font-size:11px; color:#8FA2B0"><span>{{ c.id }}</span><span style="{{ c.regStyle }}">{{ L.k091 }}</span><span>{{ c.clause }}</span></span>
                       <span style="{{ c.stateStyle }}">{{ c.stateLabel }}</span>
                     </div>
                     <span style="font-size:15px; font-weight:500; line-height:1.4">{{ c.title }}</span>
-                    <blockquote style="margin:0; padding:12px 14px; background:#F6F7F8; border-left:3px solid #B8862B; font-size:12.5px; line-height:1.65; color:#4A5A68; font-style:italic">{{ c.excerpt }}</blockquote>
+                    <blockquote style="margin:0; padding:12px 14px; background:#F6F7F8; border-inline-start:3px solid #B8862B; font-size:12.5px; line-height:1.65; color:#4A5A68; font-style:italic">{{ c.excerpt }}</blockquote>
                     <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px; font-size:12px">
-                      <span style="display:flex; flex-direction:column; gap:3px"><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">CATEGORY</span><span>{{ c.category }}</span></span>
-                      <span style="display:flex; flex-direction:column; gap:3px"><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">PROPOSED OWNER</span>
+                      <span style="display:flex; flex-direction:column; gap:3px"><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">{{ L.k064 }}</span><span>{{ c.category }}</span></span>
+                      <span style="display:flex; flex-direction:column; gap:3px"><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">{{ L.k092 }}</span>
                         <sc-if value="{{ c.editing }}"><select value="{{ c.owner }}" onChange="{{ c.setOwner }}" style="height:28px; border:1px solid #E2E6E9; background:#FFFFFF; font-size:12px; padding:0 6px"><sc-for list="{{ owners }}" as="u"><option value="{{ u.key }}">{{ u.name }}</option></sc-for></select></sc-if>
                         <sc-if value="{{ c.notEditing }}"><span>{{ c.ownerName }}</span></sc-if>
                       </span>
-                      <span style="display:flex; flex-direction:column; gap:3px"><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">DEADLINE</span>
+                      <span style="display:flex; flex-direction:column; gap:3px"><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">{{ L.k067 }}</span>
                         <sc-if value="{{ c.editing }}"><input value="{{ c.deadline }}" onChange="{{ c.setDeadline }}" style="height:28px; border:1px solid #E2E6E9; background:#FFFFFF; font-size:12px; padding:0 6px; width:100%"></sc-if>
                         <sc-if value="{{ c.notEditing }}"><span>{{ c.deadline }}</span></sc-if>
                       </span>
-                      <span style="display:flex; flex-direction:column; gap:3px; align-items:flex-start"><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">RISK</span><span style="{{ c.riskStyle }}">{{ c.risk }}</span></span>
+                      <span style="display:flex; flex-direction:column; gap:3px; align-items:flex-start"><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">{{ L.k069 }}</span><span style="{{ c.riskStyle }}">{{ c.risk }}</span></span>
                     </div>
                     <div style="display:flex; flex-direction:column; gap:4px; font-size:12.5px; line-height:1.6; color:#4A5A68">
-                      <span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#7A5A12">WHY THIS APPLIES · HAWKMA ANALYSIS</span>
+                      <span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#7A5A12">{{ L.k093 }}</span>
                       <span>{{ c.why }}</span>
                     </div>
                     <div style="display:flex; gap:8px; margin-top:auto">
                       <button onClick="{{ c.approve }}" style="{{ c.approveStyle }}">{{ c.approveLabel }}</button>
                       <button onClick="{{ c.edit }}" style="font-size:12px; font-weight:600; color:#0B1B2E; background:#FFFFFF; border:1px solid #E2E6E9; padding:8px 14px" style-hover="background:#F6F7F8">{{ c.editLabel }}</button>
-                      <button onClick="{{ c.reject }}" style="font-size:12px; font-weight:600; color:#B42318; background:#FFFFFF; border:1px solid #E2E6E9; padding:8px 14px" style-hover="background:#FBEAE8">Reject</button>
+                      <button onClick="{{ c.reject }}" style="font-size:12px; font-weight:600; color:#B42318; background:#FFFFFF; border:1px solid #E2E6E9; padding:8px 14px" style-hover="background:#FBEAE8">{{ L.k094 }}</button>
                     </div>
                   </div>
                 </sc-for>
@@ -445,11 +450,11 @@
                   <div style="background:#FFFFFF; border:1px solid #E2E6E9; padding:22px 24px; display:flex; flex-direction:column; gap:14px">
                     <div style="display:flex; align-items:center; justify-content:space-between">
                       <span style="display:flex; align-items:center; gap:10px"><span style="font-size:11px; color:#8FA2B0">{{ ch.id }}</span><span style="font-size:15px; font-weight:500">{{ ch.title }}</span></span>
-                      <span style="font-size:11px; font-weight:600; color:#B45309; background:#FCF1E3; padding:3px 8px">{{ ch.field }} changed</span>
+                      <span style="font-size:11px; font-weight:600; color:#B45309; background:#FCF1E3; padding:3px 8px">{{ ch.field }} {{ L.k095 }}</span>
                     </div>
                     <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px">
-                      <div style="display:flex; flex-direction:column; gap:6px"><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">BEFORE · {{ ch.ref }}</span><p style="margin:0; padding:12px 14px; background:#F6F7F8; font-size:12.5px; line-height:1.7; color:#4A5A68"><sc-for list="{{ ch.before }}" as="s"><span style="{{ s.style }}">{{ s.t }}</span></sc-for></p></div>
-                      <div style="display:flex; flex-direction:column; gap:6px"><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#06694A">AFTER · WITH IMPLEMENTING REGULATIONS</span><p style="margin:0; padding:12px 14px; background:#F6F7F8; font-size:12.5px; line-height:1.7; color:#0B1B2E"><sc-for list="{{ ch.after }}" as="s"><span style="{{ s.style }}">{{ s.t }}</span></sc-for></p></div>
+                      <div style="display:flex; flex-direction:column; gap:6px"><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">{{ L.k096 }} {{ ch.ref }}</span><p style="margin:0; padding:12px 14px; background:#F6F7F8; font-size:12.5px; line-height:1.7; color:#4A5A68"><sc-for list="{{ ch.before }}" as="s"><span style="{{ s.style }}">{{ s.t }}</span></sc-for></p></div>
+                      <div style="display:flex; flex-direction:column; gap:6px"><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#06694A">{{ L.k097 }}</span><p style="margin:0; padding:12px 14px; background:#F6F7F8; font-size:12.5px; line-height:1.7; color:#0B1B2E"><sc-for list="{{ ch.after }}" as="s"><span style="{{ s.style }}">{{ s.t }}</span></sc-for></p></div>
                     </div>
                     <span style="font-size:12px; color:#5A6A78">{{ ch.effect }}</span>
                   </div>
@@ -459,7 +464,7 @@
 
             <sc-if value="{{ ex.isNA }}">
               <div style="background:#FFFFFF; border:1px solid #E2E6E9; padding:22px 24px; display:flex; flex-direction:column; gap:14px">
-                <span style="font-size:13px; color:#4A5A68; line-height:1.6">{{ ex.naCount }} provisions govern insurers', reinsurers' and intermediaries' own operations, not an Insurtech Company's licensed activities. They are retained for traceability and will surface automatically if the activity set in Settings changes.</span>
+                <span style="font-size:13px; color:#4A5A68; line-height:1.6">{{ ex.naCount }} {{ L.k098 }}</span>
                 <button onClick="{{ ex.toggleNA }}" style="align-self:flex-start; font-size:12px; font-weight:600; color:#7A5A12; background:none; border:0; padding:0">{{ ex.naLabel }}</button>
                 <sc-if value="{{ ex.naOpen }}">
                   <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px 24px; font-size:12.5px; color:#5A6A78">
@@ -472,8 +477,8 @@
             <div style="position:sticky; bottom:0; background:#FFFFFF; border:1px solid #E2E6E9; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; box-shadow:0 -4px 16px rgba(11,27,46,0.06)">
               <span style="font-size:13px; color:#4A5A68">{{ ex.footer }}</span>
               <div style="display:flex; gap:10px">
-                <button onClick="{{ ex.approveSelected }}" style="font-size:13px; font-weight:600; color:#0B1B2E; background:#FFFFFF; border:1px solid #0B1B2E; padding:11px 18px" style-hover="background:#F6F7F8">Approve selected</button>
-                <button onClick="{{ ex.approveAll }}" style="font-size:13px; font-weight:600; color:#FFFFFF; background:#06694A; padding:11px 18px; border:0" style-hover="background:#0A9A6A">Approve all and add to register</button>
+                <button onClick="{{ ex.approveSelected }}" style="font-size:13px; font-weight:600; color:#0B1B2E; background:#FFFFFF; border:1px solid #0B1B2E; padding:11px 18px" style-hover="background:#F6F7F8">{{ L.k099 }}</button>
+                <button onClick="{{ ex.approveAll }}" style="font-size:13px; font-weight:600; color:#FFFFFF; background:#06694A; padding:11px 18px; border:0" style-hover="background:#0A9A6A">{{ L.k100 }}</button>
               </div>
             </div>
           </sc-if>
@@ -485,31 +490,31 @@
         <div data-screen-label="Article 76 Watch" style="padding:28px 32px 40px; display:flex; flex-direction:column; gap:18px">
           <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px">
             <div style="display:flex; flex-direction:column; gap:3px">
-              <span style="font-size:10px; font-weight:600; letter-spacing:0.12em; color:#7A5A12">IMPLEMENTING REGULATIONS · ART. 76(1)</span>
-              <span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">Licence withdrawal watch</span>
+              <span style="font-size:10px; font-weight:600; letter-spacing:0.12em; color:#7A5A12">{{ L.k101 }}</span>
+              <span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">{{ L.k102 }}</span>
               <span style="font-size:12px; color:#5A6A78">{{ w.summary }}</span>
             </div>
             <div style="display:flex; gap:8px">
               <sc-for list="{{ w.counts }}" as="c"><button onClick="{{ c.pick }}" style="{{ c.style }}"><span style="font-family:'Outfit',sans-serif; font-size:22px; font-weight:500">{{ c.n }}</span><span style="font-size:11px">{{ c.label }}</span></button></sc-for>
             </div>
           </div>
-          <div style="background:#FFFFFF; border:1px solid #E2E6E9; border-left:3px solid #0B1B2E; padding:14px 18px; display:grid; grid-template-columns:1fr 1fr; gap:24px">
+          <div style="background:#FFFFFF; border:1px solid #E2E6E9; border-inline-start:3px solid #0B1B2E; padding:14px 18px; display:grid; grid-template-columns:1fr 1fr; gap:24px">
             <span style="font-size:13px; color:#12293C; line-height:1.6">{{ w.leadEn }}</span>
             <span dir="rtl" lang="ar" style="font-family:'IBM Plex Sans Arabic','IBM Plex Sans',sans-serif; font-size:14px; color:#12293C; line-height:1.7; text-align:right">{{ w.leadAr }}</span>
           </div>
-          <sc-if value="{{ w.filtered }}"><div style="display:flex; align-items:center; gap:10px; font-size:12px; color:#5A6A78">Showing {{ w.shown }} of 11 grounds<button onClick="{{ w.clear }}" style="font-size:12px; font-weight:600; color:#7A5A12; background:none; border:0; padding:0">Show all</button></div></sc-if>
+          <sc-if value="{{ w.filtered }}"><div style="display:flex; align-items:center; gap:10px; font-size:12px; color:#5A6A78">{{ L.k059 }} {{ w.shown }} {{ L.k103 }}<button onClick="{{ w.clear }}" style="font-size:12px; font-weight:600; color:#7A5A12; background:none; border:0; padding:0">{{ L.k104 }}</button></div></sc-if>
           <div style="display:flex; flex-direction:column; gap:10px">
             <sc-for list="{{ w.rows }}" as="g" hint-placeholder-count="11">
               <div style="{{ g.cardStyle }}">
                 <div style="display:grid; grid-template-columns:34px 1fr 150px; gap:16px; align-items:flex-start">
-                  <span style="width:30px; height:30px; display:flex; align-items:center; justify-content:center; background:#0B1B2E; color:#FFFFFF; font-family:'Outfit',sans-serif; font-size:14px">{{ g.k }}</span>
+                  <span style="width:30px; height:30px; display:flex; align-items:center; justify-content:center; background:#0B1B2E; color:#FFFFFF; font-family:'Outfit',sans-serif; font-size:14px">{{ g.badge }}</span>
                   <div style="display:flex; flex-direction:column; gap:6px; min-width:0">
                     <span style="font-size:15px; font-weight:600; color:#0B1B2E">{{ g.title }}</span>
                     <span style="font-size:13px; color:#12293C">{{ g.signal }}</span>
                     <sc-if value="{{ g.hasDetail }}"><div style="display:flex; flex-direction:column; gap:3px"><sc-for list="{{ g.detail }}" as="x"><span style="font-size:12px; color:#5A6A78">· {{ x }}</span></sc-for></div></sc-if>
                     <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center; font-size:11px; color:#8FA2B0; margin-top:2px">
-                      <span>Owner: <span style="color:#4A5A68">{{ g.ownerName }}</span></span>
-                      <span>Hawkma monitor: <span style="color:#4A5A68">{{ g.monitor }}</span></span>
+                      <span>{{ L.k105 }} <span style="color:#4A5A68">{{ g.ownerName }}</span></span>
+                      <span>{{ L.k106 }} <span style="color:#4A5A68">{{ g.monitor }}</span></span>
                     </div>
                     <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center">
                       <sc-for list="{{ g.linked }}" as="l"><button onClick="{{ l.open }}" style="{{ l.style }}">{{ l.label }}</button></sc-for>
@@ -528,7 +533,7 @@
               </div>
             </sc-for>
           </div>
-          <span style="font-size:11px; color:#8FA2B0; line-height:1.6">Ground text is the official English and Arabic of Art. 76(1) of the Implementing Regulations of the Cooperative Insurance Companies Control Law. The monitors and thresholds are Hawkma's design and the company figures are illustrative. Status is an early-warning signal for the compliance officer, not a legal assessment; the decision to request withdrawal rests with the regulator.</span>
+          <span style="font-size:11px; color:#8FA2B0; line-height:1.6">{{ L.k107 }}</span>
         </div>
       </sc-if>
 
@@ -537,8 +542,8 @@
         <div data-screen-label="Counterparty Check" style="padding:28px 32px 40px; display:flex; flex-direction:column; gap:18px">
           <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px">
             <div style="display:flex; flex-direction:column; gap:3px">
-              <span style="font-size:10px; font-weight:600; letter-spacing:0.12em; color:#7A5A12">BEFORE BINDING · IA REGISTER {{ cp.edition }}</span>
-              <span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">Counterparty licence check</span>
+              <span style="font-size:10px; font-weight:600; letter-spacing:0.12em; color:#7A5A12">{{ L.k108 }} {{ cp.edition }}</span>
+              <span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">{{ L.k109 }}</span>
               <span style="font-size:12px; color:#5A6A78">{{ cp.summary }}</span>
             </div>
           </div>
@@ -552,32 +557,32 @@
             </sc-for>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
-            <label style="display:flex; align-items:center; gap:8px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; height:34px; width:240px; color:#8FA2B0"><svg viewBox="0 0 24 24" width="14" height="14"><use href="#i-search"></use></svg><input value="{{ cp.f.q }}" onChange="{{ cp.setQ }}" placeholder="Search name, ID or licence" style="border:0; outline:0; font-size:13px; flex:1; color:#0B1B2E; background:transparent"></label>
-            <select value="{{ cp.f.group }}" onChange="{{ cp.setGroup }}" style="height:34px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E"><option value="All">Counterparty: All</option><option value="Cedant">Cedants (insurers, foreign branches)</option><option value="Retrocessionaire">Retrocessionaires (reinsurers)</option><option value="Reinsurance broker">Reinsurance brokers</option></select>
-            <sc-if value="{{ cp.filtered }}"><button onClick="{{ cp.clear }}" style="height:34px; font-size:12px; font-weight:600; color:#7A5A12; background:none; border:0; padding:0 6px">Clear filters</button></sc-if>
-            <span style="margin-left:auto; font-size:12px; color:#8FA2B0">Showing {{ cp.count }} of {{ cp.total }}</span>
+            <label style="display:flex; align-items:center; gap:8px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; height:34px; width:240px; color:#8FA2B0"><svg viewBox="0 0 24 24" width="14" height="14"><use href="#i-search"></use></svg><input value="{{ cp.f.q }}" onChange="{{ cp.setQ }}" placeholder="{{ L.k231 }}" style="border:0; outline:0; font-size:13px; flex:1; color:#0B1B2E; background:transparent"></label>
+            <select value="{{ cp.f.group }}" onChange="{{ cp.setGroup }}" style="height:34px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E"><option value="All">{{ L.k110 }}</option><option value="Cedant">{{ L.k111 }}</option><option value="Retrocessionaire">{{ L.k112 }}</option><option value="Reinsurance broker">{{ L.k113 }}</option></select>
+            <sc-if value="{{ cp.filtered }}"><button onClick="{{ cp.clear }}" style="height:34px; font-size:12px; font-weight:600; color:#7A5A12; background:none; border:0; padding:0 6px">{{ L.k058 }}</button></sc-if>
+            <span style="margin-inline-start:auto; font-size:12px; color:#8FA2B0">{{ L.k059 }} {{ cp.count }} {{ L.k074 }} {{ cp.total }}</span>
           </div>
           <div style="background:#FFFFFF; border:1px solid #E2E6E9; max-height:620px; overflow:auto">
             <table style="width:100%; border-collapse:collapse; font-size:13px">
-              <thead style="position:sticky; top:0; background:#FFFFFF; z-index:1"><tr style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#5A6A78; text-align:left">
-                <th style="padding:12px 10px 12px 20px; border-bottom:1px solid #E2E6E9">COUNTERPARTY</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">ROLE</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">LICENCE NO.</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">EXPIRY</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">RESULT</th><th style="padding:12px 20px 12px 10px; border-bottom:1px solid #E2E6E9; text-align:right">RECORD</th>
+              <thead style="position:sticky; top:0; background:#FFFFFF; z-index:1"><tr style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#5A6A78; text-align:start">
+                <th style="padding-block:12px; padding-inline:20px 10px; border-bottom:1px solid #E2E6E9">{{ L.k114 }}</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">{{ L.k115 }}</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">{{ L.k116 }}</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">{{ L.k117 }}</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">{{ L.k118 }}</th><th style="padding-block:12px; padding-inline:10px 20px; border-bottom:1px solid #E2E6E9; text-align:end">{{ L.k119 }}</th>
               </tr></thead>
               <tbody>
                 <sc-for list="{{ cp.rows }}" as="e" hint-placeholder-count="12">
                   <tr style="border-bottom:1px solid #EBEFF1; vertical-align:top" style-hover="background:#F6F7F8">
-                    <td style="padding:11px 10px 11px 20px; min-width:200px"><span style="display:flex; flex-direction:column; gap:2px"><span style="font-weight:500; color:#0B1B2E">{{ e.name }}</span><sc-if value="{{ e.legal }}"><span style="font-size:11px; color:#8FA2B0">{{ e.legal }}</span></sc-if><span style="font-size:11px; color:#8FA2B0; font-variant-numeric:tabular-nums">ID {{ e.crn }}</span></span></td>
+                    <td style="padding-block:11px; padding-inline:20px 10px; min-width:200px"><span style="display:flex; flex-direction:column; gap:2px"><span style="font-weight:500; color:#0B1B2E">{{ e.name }}</span><sc-if value="{{ e.legal }}"><span style="font-size:11px; color:#8FA2B0">{{ e.legal }}</span></sc-if><span style="font-size:11px; color:#8FA2B0; font-variant-numeric:tabular-nums">{{ L.k061 }} {{ e.crn }}</span></span></td>
                     <td style="padding:11px 10px; color:#4A5A68; white-space:nowrap">{{ e.cpRole }}</td>
                     <td style="padding:11px 10px; color:#4A5A68; font-variant-numeric:tabular-nums; white-space:nowrap">{{ e.licence }}</td>
                     <td style="padding:11px 10px; white-space:nowrap; font-variant-numeric:tabular-nums"><span style="display:flex; flex-direction:column; gap:2px"><span style="color:#0B1B2E">{{ e.greg }}</span><span style="font-size:11px; color:#8FA2B0">{{ e.hijri }}</span></span></td>
                     <td style="padding:11px 10px"><span style="display:flex; flex-direction:column; gap:4px; align-items:flex-start"><span style="{{ e.resultStyle }}">{{ e.result }}</span><sc-if value="{{ e.note }}"><span style="font-size:11px; color:#5A6A78; max-width:260px">{{ e.note }}</span></sc-if></span></td>
-                    <td style="padding:11px 20px 11px 10px; text-align:right; white-space:nowrap"><sc-if value="{{ e.checked }}"><span style="font-size:11px; color:#06694A">Checked {{ e.checked }}</span></sc-if><sc-if value="{{ e.unchecked }}"><button onClick="{{ e.record }}" style="font-size:12px; font-weight:600; color:#0B1B2E; background:#FFFFFF; border:1px solid #0B1B2E; padding:5px 10px" style-hover="background:#F6F7F8">Record check</button></sc-if></td>
+                    <td style="padding-block:11px; padding-inline:10px 20px; text-align:end; white-space:nowrap"><sc-if value="{{ e.checked }}"><span style="font-size:11px; color:#06694A">{{ L.k120 }} {{ e.checked }}</span></sc-if><sc-if value="{{ e.unchecked }}"><button onClick="{{ e.record }}" style="font-size:12px; font-weight:600; color:#0B1B2E; background:#FFFFFF; border:1px solid #0B1B2E; padding:5px 10px" style-hover="background:#F6F7F8">{{ L.k121 }}</button></sc-if></td>
                   </tr>
                 </sc-for>
               </tbody>
             </table>
-            <sc-if value="{{ cp.none }}"><div style="padding:40px; text-align:center; font-size:13px; color:#8FA2B0">No counterparties match these filters.</div></sc-if>
+            <sc-if value="{{ cp.none }}"><div style="padding:40px; text-align:center; font-size:13px; color:#8FA2B0">{{ L.k122 }}</div></sc-if>
           </div>
-          <span style="font-size:11px; color:#8FA2B0; line-height:1.6">Licence data is the Insurance Authority register PDF ({{ cp.edition }}), as printed. The binding rule (clear, renewal due within 90 days, hold if the date cannot be read, do not bind if expired) is Hawkma's design for the demo, not an Authority rule. Thabat Re is fictional; no business relationship with any listed company is implied.</span>
+          <span style="font-size:11px; color:#8FA2B0; line-height:1.6">{{ L.k123 }}{{ cp.edition }}{{ L.k124 }}</span>
         </div>
       </sc-if>
 
@@ -586,11 +591,11 @@
         <div data-screen-label="Register Reconciliation" style="padding:28px 32px 40px; display:flex; flex-direction:column; gap:18px">
           <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px">
             <div style="display:flex; flex-direction:column; gap:3px">
-              <span style="font-size:10px; font-weight:600; letter-spacing:0.12em; color:#7A5A12">PUBLISHED REGISTER · {{ rc.edition }}</span>
-              <span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">Register reconciliation</span>
+              <span style="font-size:10px; font-weight:600; letter-spacing:0.12em; color:#7A5A12">{{ L.k125 }} {{ rc.edition }}</span>
+              <span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">{{ L.k126 }}</span>
               <span style="font-size:12px; color:#5A6A78">{{ rc.summary }}</span>
             </div>
-            <button onClick="{{ rc.exportCsv }}" style="font-size:13px; font-weight:600; color:#FFFFFF; background:#0B1B2E; border:0; padding:10px 16px" style-hover="background:#12293C">Export reconciled register (CSV)</button>
+            <button onClick="{{ rc.exportCsv }}" style="font-size:13px; font-weight:600; color:#FFFFFF; background:#0B1B2E; border:0; padding:10px 16px" style-hover="background:#12293C">{{ L.k127 }}</button>
           </div>
           <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:12px">
             <sc-for list="{{ rc.tiles }}" as="t">
@@ -608,21 +613,21 @@
                   <div style="display:flex; flex-direction:column; gap:6px; min-width:0">
                     <span style="display:flex; align-items:baseline; gap:12px; flex-wrap:wrap"><span style="font-size:15px; font-weight:600; color:#0B1B2E">{{ c.title }}</span><span dir="rtl" lang="ar" style="font-family:'IBM Plex Sans Arabic',sans-serif; font-size:13px; color:#7A5A12">{{ c.titleAr }}</span></span>
                     <span style="font-size:13px; color:#12293C; line-height:1.55">{{ c.what }}</span>
-                    <span style="font-size:12px; color:#5A6A78; line-height:1.55">Suggested fix: {{ c.fix }}</span>
+                    <span style="font-size:12px; color:#5A6A78; line-height:1.55">{{ L.k128 }} {{ c.fix }}</span>
                     <sc-if value="{{ c.isStatus }}">
                       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:2px"><sc-for list="{{ rc.dist }}" as="d"><span style="{{ d.style }}">{{ d.s }} · {{ d.n }}</span></sc-for></div>
                     </sc-if>
                     <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:2px">
                       <sc-if value="{{ c.hasList }}"><button onClick="{{ c.toggle }}" style="font-size:12px; font-weight:600; color:#7A5A12; background:none; border:0; padding:4px 0">{{ c.toggleLabel }}</button></sc-if>
-                      <sc-if value="{{ c.logged }}"><span style="font-size:12px; color:#06694A">Logged for correction</span></sc-if>
-                      <sc-if value="{{ c.notLogged }}"><button onClick="{{ c.log }}" style="font-size:12px; font-weight:600; color:#FFFFFF; background:#06694A; border:0; padding:6px 12px" style-hover="background:#0A9A6A">Log for correction</button></sc-if>
+                      <sc-if value="{{ c.logged }}"><span style="font-size:12px; color:#06694A">{{ L.k129 }}</span></sc-if>
+                      <sc-if value="{{ c.notLogged }}"><button onClick="{{ c.log }}" style="font-size:12px; font-weight:600; color:#FFFFFF; background:#06694A; border:0; padding:6px 12px" style-hover="background:#0A9A6A">{{ L.k130 }}</button></sc-if>
                     </div>
                     <sc-if value="{{ c.open }}">
                       <table style="width:100%; border-collapse:collapse; font-size:12px; margin-top:4px; background:#F6F7F8">
-                        <thead><tr style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#5A6A78; text-align:left"><th style="padding:8px 12px">ENTITY</th><th style="padding:8px 10px">TYPE</th><th style="padding:8px 10px">LICENCE</th><th style="padding:8px 10px">AS PRINTED</th><th style="padding:8px 12px 8px 10px">READING</th></tr></thead>
+                        <thead><tr style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#5A6A78; text-align:start"><th style="padding:8px 12px">{{ L.k131 }}</th><th style="padding:8px 10px">{{ L.k082 }}</th><th style="padding:8px 10px">{{ L.k132 }}</th><th style="padding:8px 10px">{{ L.k133 }}</th><th style="padding-block:8px; padding-inline:10px 12px">{{ L.k134 }}</th></tr></thead>
                         <tbody>
                           <sc-for list="{{ c.list }}" as="r">
-                            <tr style="border-top:1px solid #E2E6E9; vertical-align:top"><td style="padding:7px 12px; color:#0B1B2E; font-weight:500">{{ r.name }}</td><td style="padding:7px 10px; color:#4A5A68; white-space:nowrap">{{ r.type }}</td><td style="padding:7px 10px; color:#4A5A68; font-variant-numeric:tabular-nums">{{ r.licence }}</td><td style="padding:7px 10px; color:#B45309; font-variant-numeric:tabular-nums; white-space:nowrap"><bdi>{{ r.printed }}</bdi></td><td style="padding:7px 12px 7px 10px; color:#4A5A68">{{ r.reading }}</td></tr>
+                            <tr style="border-top:1px solid #E2E6E9; vertical-align:top"><td style="padding:7px 12px; color:#0B1B2E; font-weight:500">{{ r.name }}</td><td style="padding:7px 10px; color:#4A5A68; white-space:nowrap">{{ r.type }}</td><td style="padding:7px 10px; color:#4A5A68; font-variant-numeric:tabular-nums">{{ r.licence }}</td><td style="padding:7px 10px; color:#B45309; font-variant-numeric:tabular-nums; white-space:nowrap"><bdi>{{ r.printed }}</bdi></td><td style="padding-block:7px; padding-inline:10px 12px; color:#4A5A68">{{ r.reading }}</td></tr>
                           </sc-for>
                         </tbody>
                       </table>
@@ -633,7 +638,7 @@
               </div>
             </sc-for>
           </div>
-          <span style="font-size:11px; color:#8FA2B0; line-height:1.6">Every defect is computed from the register as published ({{ rc.edition }}), read from its PDF text; nothing is corrected in place. Statuses are computed against {{ rc.today }} and Hijri dates converted on the Umm al-Qura calendar. Severity and suggested fixes are Hawkma's view for discussion, not an Authority finding.</span>
+          <span style="font-size:11px; color:#8FA2B0; line-height:1.6">{{ L.k135 }}{{ rc.edition }}{{ L.k136 }} {{ rc.today }} {{ L.k137 }}</span>
         </div>
       </sc-if>
 
@@ -642,10 +647,10 @@
         <div data-screen-label="Licensed Market" style="padding:28px 32px 40px; display:flex; flex-direction:column; gap:18px">
           <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px">
             <div style="display:flex; flex-direction:column; gap:3px">
-              <span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">Licensed market</span>
+              <span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">{{ L.k138 }}</span>
               <span style="font-size:12px; color:#5A6A78">{{ mk.summary }}</span>
             </div>
-            <button onClick="{{ mk.openSource }}" style="font-size:12px; font-weight:600; color:#0B1B2E; background:#FFFFFF; border:1px solid #E2E6E9; padding:9px 14px" style-hover="background:#F6F7F8">Source: IA register, {{ mk.edition }}</button>
+            <button onClick="{{ mk.openSource }}" style="font-size:12px; font-weight:600; color:#0B1B2E; background:#FFFFFF; border:1px solid #E2E6E9; padding:9px 14px" style-hover="background:#F6F7F8">{{ L.k139 }} {{ mk.edition }}</button>
           </div>
           <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:12px">
             <sc-for list="{{ mk.tiles }}" as="t">
@@ -657,34 +662,34 @@
             </sc-for>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
-            <label style="display:flex; align-items:center; gap:8px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; height:34px; width:240px; color:#8FA2B0"><svg viewBox="0 0 24 24" width="14" height="14"><use href="#i-search"></use></svg><input value="{{ mk.f.q }}" onChange="{{ mk.setQ }}" placeholder="Search name, ID or licence" style="border:0; outline:0; font-size:13px; flex:1; color:#0B1B2E; background:transparent"></label>
-            <select value="{{ mk.f.type }}" onChange="{{ mk.setType }}" style="height:34px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E"><option value="All">Type: All</option><sc-for list="{{ mk.typeOpts }}" as="o"><option value="{{ o.v }}">{{ o.label }}</option></sc-for></select>
-            <select value="{{ mk.f.status }}" onChange="{{ mk.setStatus }}" style="height:34px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E"><option value="All">Licence status: All</option><option value="Active">Active</option><option value="Renewal due">Renewal due (90 days)</option><option value="Expired">Expired</option><option value="Date needs review">Date needs review</option></select>
-            <sc-if value="{{ mk.filtered }}"><button onClick="{{ mk.clear }}" style="height:34px; font-size:12px; font-weight:600; color:#7A5A12; background:none; border:0; padding:0 6px">Clear filters</button></sc-if>
-            <span style="margin-left:auto; font-size:12px; color:#8FA2B0">Showing {{ mk.count }} of {{ mk.total }}</span>
+            <label style="display:flex; align-items:center; gap:8px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; height:34px; width:240px; color:#8FA2B0"><svg viewBox="0 0 24 24" width="14" height="14"><use href="#i-search"></use></svg><input value="{{ mk.f.q }}" onChange="{{ mk.setQ }}" placeholder="{{ L.k231 }}" style="border:0; outline:0; font-size:13px; flex:1; color:#0B1B2E; background:transparent"></label>
+            <select value="{{ mk.f.type }}" onChange="{{ mk.setType }}" style="height:34px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E"><option value="All">{{ L.k140 }}</option><sc-for list="{{ mk.typeOpts }}" as="o"><option value="{{ o.v }}">{{ o.label }}</option></sc-for></select>
+            <select value="{{ mk.f.status }}" onChange="{{ mk.setStatus }}" style="height:34px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E"><option value="All">{{ L.k141 }}</option><option value="Active">{{ L.k142 }}</option><option value="Renewal due">{{ L.k143 }}</option><option value="Expired">{{ L.k144 }}</option><option value="Date needs review">{{ L.k145 }}</option></select>
+            <sc-if value="{{ mk.filtered }}"><button onClick="{{ mk.clear }}" style="height:34px; font-size:12px; font-weight:600; color:#7A5A12; background:none; border:0; padding:0 6px">{{ L.k058 }}</button></sc-if>
+            <span style="margin-inline-start:auto; font-size:12px; color:#8FA2B0">{{ L.k059 }} {{ mk.count }} {{ L.k074 }} {{ mk.total }}</span>
           </div>
           <div style="background:#FFFFFF; border:1px solid #E2E6E9; max-height:620px; overflow:auto">
             <table style="width:100%; border-collapse:collapse; font-size:13px">
-              <thead style="position:sticky; top:0; background:#FFFFFF; z-index:1"><tr style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#5A6A78; text-align:left">
-                <th style="padding:12px 10px 12px 20px; border-bottom:1px solid #E2E6E9">ENTITY</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">TYPE</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">ACTIVITY</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">ID NUMBER</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">LICENCE NO.</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">EXPIRY</th><th style="padding:12px 20px 12px 10px; border-bottom:1px solid #E2E6E9">STATUS</th>
+              <thead style="position:sticky; top:0; background:#FFFFFF; z-index:1"><tr style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#5A6A78; text-align:start">
+                <th style="padding-block:12px; padding-inline:20px 10px; border-bottom:1px solid #E2E6E9">{{ L.k131 }}</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">{{ L.k082 }}</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">{{ L.k146 }}</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">{{ L.k147 }}</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">{{ L.k116 }}</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">{{ L.k117 }}</th><th style="padding-block:12px; padding-inline:10px 20px; border-bottom:1px solid #E2E6E9">{{ L.k070 }}</th>
               </tr></thead>
               <tbody>
                 <sc-for list="{{ mk.rows }}" as="e" hint-placeholder-count="12">
                   <tr style="border-bottom:1px solid #EBEFF1; vertical-align:top" style-hover="background:#F6F7F8">
-                    <td style="padding:11px 10px 11px 20px; min-width:200px"><span style="display:flex; flex-direction:column; gap:2px"><span style="font-weight:500; color:#0B1B2E">{{ e.name }}</span><sc-if value="{{ e.legal }}"><span style="font-size:11px; color:#8FA2B0">{{ e.legal }}</span></sc-if><sc-if value="{{ e.flag }}"><span style="font-size:11px; color:#B45309">{{ e.flag }}</span></sc-if></span></td>
+                    <td style="padding-block:11px; padding-inline:20px 10px; min-width:200px"><span style="display:flex; flex-direction:column; gap:2px"><span style="font-weight:500; color:#0B1B2E">{{ e.name }}</span><sc-if value="{{ e.legal }}"><span style="font-size:11px; color:#8FA2B0">{{ e.legal }}</span></sc-if><sc-if value="{{ e.flag }}"><span style="font-size:11px; color:#B45309">{{ e.flag }}</span></sc-if></span></td>
                     <td style="padding:11px 10px; color:#4A5A68; white-space:nowrap">{{ e.type }}</td>
                     <td style="padding:11px 10px; color:#4A5A68; max-width:220px; font-size:12px">{{ e.activity }}</td>
                     <td style="padding:11px 10px; color:#4A5A68; font-variant-numeric:tabular-nums">{{ e.crn }}</td>
                     <td style="padding:11px 10px; color:#4A5A68; font-variant-numeric:tabular-nums; white-space:nowrap">{{ e.licence }}</td>
-                    <td style="padding:11px 10px; white-space:nowrap; font-variant-numeric:tabular-nums"><span style="display:flex; flex-direction:column; gap:2px"><span style="color:#0B1B2E">{{ e.greg }}</span><span style="font-size:11px; color:#8FA2B0">{{ e.hijri }}</span><sc-if value="{{ e.showRaw }}"><span style="font-size:11px; color:#B45309">Printed: <bdi>{{ e.expiry }}</bdi></span></sc-if></span></td>
-                    <td style="padding:11px 20px 11px 10px"><span style="display:flex; flex-direction:column; gap:4px; align-items:flex-start"><span style="{{ e.statusStyle }}">{{ e.status }}</span><sc-if value="{{ e.note }}"><span style="font-size:11px; color:#5A6A78; max-width:170px">{{ e.note }}</span></sc-if></span></td>
+                    <td style="padding:11px 10px; white-space:nowrap; font-variant-numeric:tabular-nums"><span style="display:flex; flex-direction:column; gap:2px"><span style="color:#0B1B2E">{{ e.greg }}</span><span style="font-size:11px; color:#8FA2B0">{{ e.hijri }}</span><sc-if value="{{ e.showRaw }}"><span style="font-size:11px; color:#B45309">{{ L.k148 }} <bdi>{{ e.expiry }}</bdi></span></sc-if></span></td>
+                    <td style="padding-block:11px; padding-inline:10px 20px"><span style="display:flex; flex-direction:column; gap:4px; align-items:flex-start"><span style="{{ e.statusStyle }}">{{ e.status }}</span><sc-if value="{{ e.note }}"><span style="font-size:11px; color:#5A6A78; max-width:170px">{{ e.note }}</span></sc-if></span></td>
                   </tr>
                 </sc-for>
               </tbody>
             </table>
-            <sc-if value="{{ mk.none }}"><div style="padding:40px; text-align:center; font-size:13px; color:#8FA2B0">No entities match these filters.</div></sc-if>
+            <sc-if value="{{ mk.none }}"><div style="padding:40px; text-align:center; font-size:13px; color:#8FA2B0">{{ L.k149 }}</div></sc-if>
           </div>
-          <span style="font-size:11px; color:#8FA2B0; line-height:1.6">Values are as printed in the Insurance Authority register PDF ({{ mk.edition }}). Status is computed from the printed expiry against today ({{ mk.today }}); Hijri dates are converted on the Umm al-Qura calendar. Rows marked in amber were merged or misaligned in the PDF table and need checking against the original.</span>
+          <span style="font-size:11px; color:#8FA2B0; line-height:1.6">{{ L.k150 }}{{ mk.edition }}{{ L.k151 }}{{ mk.today }}{{ L.k152 }}</span>
         </div>
       </sc-if>
 
@@ -693,15 +698,15 @@
         <div data-screen-label="Evidence Vault" style="padding:28px 32px 40px; display:flex; flex-direction:column; gap:18px">
           <div style="display:flex; align-items:flex-end; justify-content:space-between">
             <div style="display:flex; flex-direction:column; gap:3px">
-              <span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">Evidence vault</span>
+              <span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">{{ L.k153 }}</span>
               <span style="font-size:12px; color:#5A6A78">{{ vaultSummary }}</span>
             </div>
-            <button onClick="{{ toastUpload }}" style="font-size:13px; font-weight:600; color:#FFFFFF; background:#06694A; padding:10px 16px; border:0" style-hover="background:#0A9A6A">Upload document</button>
+            <button onClick="{{ toastUpload }}" style="font-size:13px; font-weight:600; color:#FFFFFF; background:#06694A; padding:10px 16px; border:0" style-hover="background:#0A9A6A">{{ L.k154 }}</button>
           </div>
           <div style="background:#FFFFFF; border:1px solid #E2E6E9">
             <table style="width:100%; border-collapse:collapse; font-size:13px">
-              <thead><tr style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#5A6A78; text-align:left">
-                <th style="padding:12px 20px; border-bottom:1px solid #E2E6E9">DOCUMENT</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">TYPE</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">LINKED OBLIGATIONS</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">UPLOADED BY</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">DATE</th><th style="padding:12px 20px; border-bottom:1px solid #E2E6E9">STATUS</th>
+              <thead><tr style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#5A6A78; text-align:start">
+                <th style="padding:12px 20px; border-bottom:1px solid #E2E6E9">{{ L.k080 }}</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">{{ L.k082 }}</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">{{ L.k155 }}</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">{{ L.k156 }}</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">{{ L.k157 }}</th><th style="padding:12px 20px; border-bottom:1px solid #E2E6E9">{{ L.k070 }}</th>
               </tr></thead>
               <tbody>
                 <sc-for list="{{ docs }}" as="d" hint-placeholder-count="10">
@@ -725,18 +730,18 @@
         <div data-screen-label="Audit Trail" style="padding:28px 32px 40px; display:flex; flex-direction:column; gap:18px">
           <div style="display:flex; align-items:flex-end; justify-content:space-between">
             <div style="display:flex; flex-direction:column; gap:3px">
-              <span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">Audit trail</span>
-              <span style="font-size:12px; color:#5A6A78">Every extraction, approval, evidence link and change, in order, with who did it. Read-only.</span>
+              <span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">{{ L.k158 }}</span>
+              <span style="font-size:12px; color:#5A6A78">{{ L.k159 }}</span>
             </div>
-            <button onClick="{{ toastAudit }}" style="font-size:13px; font-weight:600; color:#0B1B2E; background:#FFFFFF; border:1px solid #0B1B2E; padding:10px 16px" style-hover="background:#F6F7F8">Export audit log</button>
+            <button onClick="{{ toastAudit }}" style="font-size:13px; font-weight:600; color:#0B1B2E; background:#FFFFFF; border:1px solid #0B1B2E; padding:10px 16px" style-hover="background:#F6F7F8">{{ L.k160 }}</button>
           </div>
           <div style="display:flex; gap:4px">
             <sc-for list="{{ auditFilters }}" as="f"><button onClick="{{ f.set }}" style="{{ f.style }}">{{ f.label }}</button></sc-for>
           </div>
           <div style="background:#FFFFFF; border:1px solid #E2E6E9">
             <table style="width:100%; border-collapse:collapse; font-size:13px">
-              <thead><tr style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#5A6A78; text-align:left">
-                <th style="padding:12px 20px; border-bottom:1px solid #E2E6E9">TIMESTAMP</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">WHO</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">ACTION</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">OBLIGATION</th><th style="padding:12px 20px; border-bottom:1px solid #E2E6E9">SOURCE</th>
+              <thead><tr style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#5A6A78; text-align:start">
+                <th style="padding:12px 20px; border-bottom:1px solid #E2E6E9">{{ L.k161 }}</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">{{ L.k162 }}</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">{{ L.k163 }}</th><th style="padding:12px 10px; border-bottom:1px solid #E2E6E9">{{ L.k062 }}</th><th style="padding:12px 20px; border-bottom:1px solid #E2E6E9">{{ L.k063 }}</th>
               </tr></thead>
               <tbody>
                 <sc-for list="{{ auditRows }}" as="a" hint-placeholder-count="12">
@@ -758,17 +763,17 @@
       <sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
         <div data-screen-label="Settings" style="padding:28px 32px 40px; display:flex; flex-direction:column; gap:22px; max-width:900px">
           <div style="display:flex; flex-direction:column; gap:3px">
-            <span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">Company profile</span>
-            <span style="font-size:12px; color:#5A6A78">These fields drive which rules Hawkma maps to Nuqta Insurtech. Changing them re-runs the mapping and proposes changes for sign-off.</span>
+            <span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">{{ L.k164 }}</span>
+            <span style="font-size:12px; color:#5A6A78">{{ L.k165 }}</span>
           </div>
           <div style="background:#FFFFFF; border:1px solid #E2E6E9; padding:24px; display:grid; grid-template-columns:1fr 1fr; gap:22px 32px; font-size:13px">
-            <div style="display:flex; flex-direction:column; gap:4px"><span style="font-size:10px; font-weight:600; letter-spacing:0.12em; color:#8FA2B0">LEGAL ENTITY NAME</span><span style="font-size:14px; font-weight:500">Nuqta Insurtech Company (fictional)</span></div>
-            <div style="display:flex; flex-direction:column; gap:4px"><span style="font-size:10px; font-weight:600; letter-spacing:0.12em; color:#8FA2B0">COMMERCIAL REGISTRATION</span><span style="font-size:14px; font-weight:500; font-variant-numeric:tabular-nums">1010 •••• ••41</span></div>
-            <div style="display:flex; flex-direction:column; gap:4px"><span style="font-size:10px; font-weight:600; letter-spacing:0.12em; color:#8FA2B0">LICENCE STATUS</span><span style="font-size:14px; font-weight:500">Insurance Authority sandbox participant</span></div>
-            <div style="display:flex; flex-direction:column; gap:4px"><span style="font-size:10px; font-weight:600; letter-spacing:0.12em; color:#8FA2B0">LICENCE TYPE APPLIED FOR</span><span style="font-size:14px; font-weight:500">Insurtech Company (Insurtech Rules, Art. 5)</span></div>
+            <div style="display:flex; flex-direction:column; gap:4px"><span style="font-size:10px; font-weight:600; letter-spacing:0.12em; color:#8FA2B0">{{ L.k166 }}</span><span style="font-size:14px; font-weight:500">{{ L.k167 }}</span></div>
+            <div style="display:flex; flex-direction:column; gap:4px"><span style="font-size:10px; font-weight:600; letter-spacing:0.12em; color:#8FA2B0">{{ L.k168 }}</span><span style="font-size:14px; font-weight:500; font-variant-numeric:tabular-nums">1010 •••• ••41</span></div>
+            <div style="display:flex; flex-direction:column; gap:4px"><span style="font-size:10px; font-weight:600; letter-spacing:0.12em; color:#8FA2B0">{{ L.k169 }}</span><span style="font-size:14px; font-weight:500">{{ L.k170 }}</span></div>
+            <div style="display:flex; flex-direction:column; gap:4px"><span style="font-size:10px; font-weight:600; letter-spacing:0.12em; color:#8FA2B0">{{ L.k171 }}</span><span style="font-size:14px; font-weight:500">{{ L.k172 }}</span></div>
           </div>
           <div style="background:#FFFFFF; border:1px solid #E2E6E9; padding:24px; display:flex; flex-direction:column; gap:16px">
-            <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">ACTIVITIES</span>
+            <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">{{ L.k173 }}</span>
             <div style="display:flex; gap:10px; flex-wrap:wrap">
               <sc-for list="{{ activities }}" as="a" hint-placeholder-count="5">
                 <button onClick="{{ a.toggle }}" style="{{ a.style }}"><span style="{{ a.boxStyle }}"><sc-if value="{{ a.on }}"><svg viewBox="0 0 24 24" width="12" height="12"><use href="#i-check"></use></svg></sc-if></span>{{ a.name }}</button>
@@ -776,14 +781,14 @@
             </div>
           </div>
           <div style="background:#FFFFFF; border:1px solid #E2E6E9; padding:24px; display:flex; flex-direction:column; gap:16px">
-            <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">REGULATOR AND RULES IN SCOPE</span>
+            <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">{{ L.k174 }}</span>
             <div style="display:flex; flex-direction:column">
-              <div style="display:grid; grid-template-columns:70px 1fr auto; gap:16px; align-items:center; padding:12px 0; border-bottom:1px solid #EBEFF1"><span style="display:inline-flex; align-items:center; font-size:11px; font-weight:600; letter-spacing:0.04em; padding:3px 8px; background:#0B1B2E; color:#FFFFFF; width:fit-content">IA</span><span style="font-size:13px; line-height:1.5">Insurance Authority · primary regulator · {{ stats.total }} obligations in the register</span><span style="font-size:11px; font-weight:600; color:#06694A">ACTIVE</span></div>
-              <div style="display:grid; grid-template-columns:70px 1fr auto; gap:16px; align-items:center; padding:12px 0; border-bottom:1px solid #EBEFF1"><span style="display:inline-flex; align-items:center; font-size:11px; font-weight:600; letter-spacing:0.04em; padding:3px 8px; background:#0B1B2E; color:#FFFFFF; width:fit-content">RULES</span><span style="font-size:13px; line-height:1.5">Insurtech Rules · <bdi>قواعد التقنية المالية التأمينية</bdi> · Articles 1 to 13 · {{ stats.rules }} obligations<br><span style="font-size:11px; color:#8FA2B0">Issued by SAMA, Governor's decision 1/S/445 dated 08/01/1445H · published by the Insurance Authority on ia.gov.sa</span></span><span style="font-size:11px; font-weight:600; color:#06694A">ACTIVE</span></div>
-              <div style="display:grid; grid-template-columns:70px 1fr auto; gap:16px; align-items:center; padding:12px 0"><span style="display:inline-flex; align-items:center; font-size:11px; font-weight:600; letter-spacing:0.04em; padding:3px 8px; background:#0B1B2E; color:#FFFFFF; width:fit-content">REGS</span><span style="font-size:13px; line-height:1.5">Implementing Regulations, Cooperative Insurance Companies Control Law · {{ stats.impl }} obligations<br><span style="font-size:11px; color:#8FA2B0">Minister of Finance resolution 1/596 dated 01/03/1425H · bound in by Insurtech Rules Art. 1</span></span><button onClick="{{ toastIA }}" style="font-size:12px; font-weight:600; color:#7A5A12; background:none; border:1px solid #E2E6E9; padding:6px 12px" style-hover="background:#F6F7F8">Add rules</button></div>
+              <div style="display:grid; grid-template-columns:70px 1fr auto; gap:16px; align-items:center; padding:12px 0; border-bottom:1px solid #EBEFF1"><span style="display:inline-flex; align-items:center; font-size:11px; font-weight:600; letter-spacing:0.04em; padding:3px 8px; background:#0B1B2E; color:#FFFFFF; width:fit-content">{{ L.k091 }}</span><span style="font-size:13px; line-height:1.5">{{ L.k175 }} {{ stats.total }} {{ L.k176 }}</span><span style="font-size:11px; font-weight:600; color:#06694A">{{ L.k177 }}</span></div>
+              <div style="display:grid; grid-template-columns:70px 1fr auto; gap:16px; align-items:center; padding:12px 0; border-bottom:1px solid #EBEFF1"><span style="display:inline-flex; align-items:center; font-size:11px; font-weight:600; letter-spacing:0.04em; padding:3px 8px; background:#0B1B2E; color:#FFFFFF; width:fit-content">{{ L.k178 }}</span><span style="font-size:13px; line-height:1.5">{{ L.k179 }} <bdi>قواعد التقنية المالية التأمينية</bdi> {{ L.k180 }} {{ stats.rules }} {{ L.k181 }}<br><span style="font-size:11px; color:#8FA2B0">{{ L.k182 }}</span></span><span style="font-size:11px; font-weight:600; color:#06694A">{{ L.k177 }}</span></div>
+              <div style="display:grid; grid-template-columns:70px 1fr auto; gap:16px; align-items:center; padding:12px 0"><span style="display:inline-flex; align-items:center; font-size:11px; font-weight:600; letter-spacing:0.04em; padding:3px 8px; background:#0B1B2E; color:#FFFFFF; width:fit-content">{{ L.k183 }}</span><span style="font-size:13px; line-height:1.5">{{ L.k184 }} {{ stats.impl }} {{ L.k181 }}<br><span style="font-size:11px; color:#8FA2B0">{{ L.k185 }}</span></span><button onClick="{{ toastIA }}" style="font-size:12px; font-weight:600; color:#7A5A12; background:none; border:1px solid #E2E6E9; padding:6px 12px" style-hover="background:#F6F7F8">{{ L.k186 }}</button></div>
             </div>
           </div>
-          <div style="background:#F3EEE3; padding:18px 24px; display:flex; align-items:center; gap:14px; font-size:13px; color:#7A5A12"><svg viewBox="0 0 24 24" width="18" height="18"><use href="#i-info"></use></svg><span><strong style="font-weight:600">Data residency.</strong> Hosted in the Kingdom of Saudi Arabia. Documents and extraction outputs do not leave the tenant region.</span></div>
+          <div style="background:#F3EEE3; padding:18px 24px; display:flex; align-items:center; gap:14px; font-size:13px; color:#7A5A12"><svg viewBox="0 0 24 24" width="18" height="18"><use href="#i-info"></use></svg><span><strong style="font-weight:600">{{ L.k187 }}</strong> {{ L.k188 }}</span></div>
         </div>
       </sc-if>
     </div>
@@ -792,48 +797,48 @@
   <!-- ================= OBLIGATION DRAWER ================= -->
   <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeDrawer }}" style="position:absolute; inset:0; background:rgba(11,27,46,0.35); z-index:20"></div>
-    <div data-screen-label="Obligation Detail" style="position:absolute; top:0; right:0; bottom:0; width:680px; background:#FFFFFF; z-index:21; box-shadow:-12px 0 40px rgba(11,27,46,0.18); display:flex; flex-direction:column; overflow:hidden">
+    <div data-screen-label="Obligation Detail" style="position:absolute; top:0; inset-inline-end:0; bottom:0; width:680px; background:#FFFFFF; z-index:21; box-shadow:-12px 0 40px rgba(11,27,46,0.18); display:flex; flex-direction:column; overflow:hidden">
       <div style="padding:22px 28px 18px; border-bottom:1px solid #E2E6E9; display:flex; flex-direction:column; gap:12px">
         <div style="display:flex; align-items:center; justify-content:space-between">
           <span style="display:flex; align-items:center; gap:8px; font-size:12px; color:#8FA2B0"><span>{{ d.id }}</span><span style="{{ d.regStyle }}">{{ d.reg }}</span><span style="{{ d.stageStyle }}">{{ d.stageLabel }}</span></span>
           <button onClick="{{ closeDrawer }}" style="width:32px; height:32px; border:1px solid #E2E6E9; background:#FFFFFF; display:flex; align-items:center; justify-content:center; color:#5A6A78" style-hover="background:#F6F7F8"><svg viewBox="0 0 24 24" width="16" height="16"><use href="#i-x"></use></svg></button>
         </div>
         <span style="font-family:'Outfit',sans-serif; font-size:22px; font-weight:500; letter-spacing:-0.02em; line-height:1.25; text-wrap:pretty">{{ d.title }}</span>
-        <div style="display:flex; gap:8px"><span style="{{ d.statusStyle }}">{{ d.status }}</span><span style="{{ d.riskStyle }}">{{ d.risk }} risk</span></div>
+        <div style="display:flex; gap:8px"><span style="{{ d.statusStyle }}">{{ d.status }}</span><span style="{{ d.riskStyle }}">{{ d.risk }} {{ L.k189 }}</span></div>
       </div>
       <div style="flex:1; overflow:auto; padding:22px 28px 32px; display:flex; flex-direction:column; gap:26px">
         <!-- Source rule -->
         <div style="display:flex; flex-direction:column; gap:10px">
-          <div style="display:flex; align-items:center; justify-content:space-between"><span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">SOURCE RULE</span><a href="#rulebook" onClick="{{ toastRulebook }}" style="font-size:12px; font-weight:600; color:#7A5A12">View in rulebook →</a></div>
-          <blockquote style="margin:0; padding:18px 20px; background:#F3EEE3; border-left:4px solid #B8862B; display:flex; flex-direction:column; gap:10px">
+          <div style="display:flex; align-items:center; justify-content:space-between"><span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">{{ L.k190 }}</span><a href="#rulebook" onClick="{{ toastRulebook }}" style="font-size:12px; font-weight:600; color:#7A5A12">{{ L.k191 }}</a></div>
+          <blockquote style="margin:0; padding:18px 20px; background:#F3EEE3; border-inline-start:4px solid #B8862B; display:flex; flex-direction:column; gap:10px">
             <span style="font-size:14px; line-height:1.75; color:#0B1B2E; font-style:italic">“{{ d.excerpt }}”</span>
             <span style="font-size:12px; font-weight:600; color:#7A5A12">{{ d.reg }} · {{ d.ref }}</span>
           </blockquote>
         </div>
         <!-- Why this applies -->
         <div style="display:flex; flex-direction:column; gap:10px">
-          <div style="display:flex; align-items:center; gap:8px"><span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">WHY THIS APPLIES TO YOU</span><span style="font-size:10px; font-weight:600; color:#06694A; background:#E6F4EE; padding:2px 7px">HAWKMA ANALYSIS</span>
-            <span title="Analysis, not legal advice. Requires compliance officer sign-off." style="position:relative; display:inline-flex; color:#8FA2B0; cursor:help" onMouseEnter="{{ showTip }}" onMouseLeave="{{ hideTip }}"><svg viewBox="0 0 24 24" width="15" height="15"><use href="#i-info"></use></svg>
-              <sc-if value="{{ tip }}"><span style="position:absolute; left:22px; top:-8px; width:250px; background:#0B1B2E; color:#FFFFFF; font-size:12px; line-height:1.5; padding:10px 12px; z-index:5">Analysis, not legal advice. Requires compliance officer sign-off.</span></sc-if>
+          <div style="display:flex; align-items:center; gap:8px"><span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">{{ L.k192 }}</span><span style="font-size:10px; font-weight:600; color:#06694A; background:#E6F4EE; padding:2px 7px">{{ L.k193 }}</span>
+            <span title="{{ L.k194 }}" style="position:relative; display:inline-flex; color:#8FA2B0; cursor:help" onMouseEnter="{{ showTip }}" onMouseLeave="{{ hideTip }}"><svg viewBox="0 0 24 24" width="15" height="15"><use href="#i-info"></use></svg>
+              <sc-if value="{{ tip }}"><span style="position:absolute; inset-inline-start:22px; top:-8px; width:250px; background:#0B1B2E; color:#FFFFFF; font-size:12px; line-height:1.5; padding:10px 12px; z-index:5">{{ L.k194 }}</span></sc-if>
             </span>
           </div>
           <span style="font-size:13.5px; line-height:1.7; color:#4A5A68">{{ d.why }}</span>
         </div>
         <!-- Ownership -->
         <div style="display:flex; flex-direction:column; gap:10px">
-          <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">OWNERSHIP AND TIMING</span>
+          <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">{{ L.k195 }}</span>
           <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px">
-            <label style="display:flex; flex-direction:column; gap:5px"><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">OWNER</span><select value="{{ d.owner }}" onChange="{{ d.setOwner }}" style="height:36px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 8px; font-size:13px; color:#0B1B2E"><sc-for list="{{ owners }}" as="u"><option value="{{ u.key }}">{{ u.name }}</option></sc-for></select></label>
-            <label style="display:flex; flex-direction:column; gap:5px"><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">DEADLINE</span><input value="{{ d.deadline }}" onChange="{{ d.setDeadline }}" style="height:36px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E"></label>
-            <label style="display:flex; flex-direction:column; gap:5px"><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">REVIEW FREQUENCY</span><select value="{{ d.freq }}" onChange="{{ d.setFreq }}" style="height:36px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 8px; font-size:13px; color:#0B1B2E"><option value="Once">Once</option><option value="Monthly">Monthly</option><option value="Quarterly">Quarterly</option><option value="Annually">Annually</option></select></label>
+            <label style="display:flex; flex-direction:column; gap:5px"><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">{{ L.k066 }}</span><select value="{{ d.owner }}" onChange="{{ d.setOwner }}" style="height:36px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 8px; font-size:13px; color:#0B1B2E"><sc-for list="{{ owners }}" as="u"><option value="{{ u.key }}">{{ u.name }}</option></sc-for></select></label>
+            <label style="display:flex; flex-direction:column; gap:5px"><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">{{ L.k067 }}</span><input value="{{ d.deadline }}" onChange="{{ d.setDeadline }}" style="height:36px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E"></label>
+            <label style="display:flex; flex-direction:column; gap:5px"><span style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#8FA2B0">{{ L.k196 }}</span><select value="{{ d.freq }}" onChange="{{ d.setFreq }}" style="height:36px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 8px; font-size:13px; color:#0B1B2E"><option value="Once">{{ L.k197 }}</option><option value="Monthly">{{ L.k198 }}</option><option value="Quarterly">{{ L.k199 }}</option><option value="Annually">{{ L.k200 }}</option></select></label>
           </div>
         </div>
         <!-- Procedure -->
         <div style="display:flex; flex-direction:column; gap:10px">
-          <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">PROCEDURE · {{ d.stepsDone }} OF {{ d.stepsTotal }} COMPLETE</span>
+          <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">{{ L.k201 }} {{ d.stepsDone }} {{ L.k202 }} {{ d.stepsTotal }} {{ L.k203 }}</span>
           <div style="display:flex; flex-direction:column">
             <sc-for list="{{ d.steps }}" as="s">
-              <button onClick="{{ s.toggle }}" style="display:flex; align-items:center; gap:12px; padding:10px 0; border:0; border-bottom:1px solid #EBEFF1; background:none; text-align:left; font-size:13px; color:#0B1B2E">
+              <button onClick="{{ s.toggle }}" style="display:flex; align-items:center; gap:12px; padding:10px 0; border:0; border-bottom:1px solid #EBEFF1; background:none; text-align:start; font-size:13px; color:#0B1B2E">
                 <span style="{{ s.boxStyle }}"><sc-if value="{{ s.done }}"><svg viewBox="0 0 24 24" width="12" height="12"><use href="#i-check"></use></svg></sc-if></span>
                 <span style="{{ s.textStyle }}">{{ s.t }}</span>
               </button>
@@ -842,23 +847,23 @@
         </div>
         <!-- Evidence -->
         <div style="display:flex; flex-direction:column; gap:10px">
-          <div style="display:flex; align-items:center; justify-content:space-between"><span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">EVIDENCE</span><button onClick="{{ openPicker }}" style="font-size:12px; font-weight:600; color:#FFFFFF; background:#06694A; border:0; padding:7px 12px" style-hover="background:#0A9A6A">Link evidence</button></div>
+          <div style="display:flex; align-items:center; justify-content:space-between"><span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">{{ L.k068 }}</span><button onClick="{{ openPicker }}" style="font-size:12px; font-weight:600; color:#FFFFFF; background:#06694A; border:0; padding:7px 12px" style-hover="background:#0A9A6A">{{ L.k204 }}</button></div>
           <sc-if value="{{ d.noEvidence }}">
-            <div style="padding:14px 16px; background:#FBEAE8; border:1px solid #F1C9C4; color:#B42318; font-size:13px; font-weight:500; display:flex; align-items:center; gap:10px"><svg viewBox="0 0 24 24" width="16" height="16"><use href="#i-info"></use></svg>No evidence linked. This obligation will fail inspection.</div>
+            <div style="padding:14px 16px; background:#FBEAE8; border:1px solid #F1C9C4; color:#B42318; font-size:13px; font-weight:500; display:flex; align-items:center; gap:10px"><svg viewBox="0 0 24 24" width="16" height="16"><use href="#i-info"></use></svg>{{ L.k205 }}</div>
           </sc-if>
           <sc-for list="{{ d.evidence }}" as="e">
             <div style="display:grid; grid-template-columns:20px 1fr auto; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid #EBEFF1; font-size:13px">
               <svg viewBox="0 0 24 24" width="18" height="18" style="color:#5A6A78"><use href="#i-file"></use></svg>
-              <span style="display:flex; flex-direction:column; gap:1px"><span style="font-weight:500">{{ e.name }}</span><span style="font-size:11px; color:#8FA2B0">{{ e.type }} · uploaded by {{ e.byName }} · {{ e.date }}</span></span>
+              <span style="display:flex; flex-direction:column; gap:1px"><span style="font-weight:500">{{ e.name }}</span><span style="font-size:11px; color:#8FA2B0">{{ e.type }} {{ L.k206 }} {{ e.byName }} · {{ e.date }}</span></span>
               <span style="{{ e.statusStyle }}">{{ e.status }}</span>
             </div>
           </sc-for>
           <sc-if value="{{ picker }}">
             <div style="border:1px solid #E2E6E9; background:#F6F7F8; padding:14px 16px; display:flex; flex-direction:column; gap:8px">
-              <div style="display:flex; align-items:center; justify-content:space-between"><span style="font-size:11px; font-weight:600; letter-spacing:0.12em; color:#5A6A78">FROM EVIDENCE VAULT</span><button onClick="{{ closePicker }}" style="background:none; border:0; font-size:12px; color:#5A6A78; padding:0">Cancel</button></div>
+              <div style="display:flex; align-items:center; justify-content:space-between"><span style="font-size:11px; font-weight:600; letter-spacing:0.12em; color:#5A6A78">{{ L.k207 }}</span><button onClick="{{ closePicker }}" style="background:none; border:0; font-size:12px; color:#5A6A78; padding:0">{{ L.k208 }}</button></div>
               <div style="display:flex; flex-direction:column; max-height:220px; overflow:auto">
                 <sc-for list="{{ d.pickerDocs }}" as="p">
-                  <button onClick="{{ p.link }}" style="display:grid; grid-template-columns:18px 1fr auto; gap:10px; align-items:center; padding:8px 6px; border:0; background:none; text-align:left; font-size:13px; color:#0B1B2E" style-hover="background:#FFFFFF"><svg viewBox="0 0 24 24" width="16" height="16" style="color:#5A6A78"><use href="#i-file"></use></svg><span>{{ p.name }}</span><span style="font-size:11px; color:#8FA2B0">{{ p.type }} · {{ p.date }}</span></button>
+                  <button onClick="{{ p.link }}" style="display:grid; grid-template-columns:18px 1fr auto; gap:10px; align-items:center; padding:8px 6px; border:0; background:none; text-align:start; font-size:13px; color:#0B1B2E" style-hover="background:#FFFFFF"><svg viewBox="0 0 24 24" width="16" height="16" style="color:#5A6A78"><use href="#i-file"></use></svg><span>{{ p.name }}</span><span style="font-size:11px; color:#8FA2B0">{{ p.type }} · {{ p.date }}</span></button>
                 </sc-for>
               </div>
             </div>
@@ -867,20 +872,20 @@
         <!-- Sign-off -->
         <sc-if value="{{ d.isPending }}">
           <div style="border:1px dashed #B45309; background:#FCF1E3; padding:18px 20px; display:flex; flex-direction:column; gap:12px">
-            <div style="display:flex; flex-direction:column; gap:3px"><span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#B45309">SIGN-OFF REQUIRED</span><span style="font-size:13px; color:#4A5A68; line-height:1.6">Hawkma extracted this obligation. It does not count toward compliance posture until a compliance officer approves it.</span></div>
-            <textarea value="{{ note }}" onChange="{{ setNote }}" placeholder="Note (optional): why you approved or rejected, for the audit trail" style="min-height:64px; border:1px solid #E6D8B4; background:#FFFFFF; padding:10px; font-size:13px; resize:vertical; color:#0B1B2E"></textarea>
+            <div style="display:flex; flex-direction:column; gap:3px"><span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#B45309">{{ L.k209 }}</span><span style="font-size:13px; color:#4A5A68; line-height:1.6">{{ L.k210 }}</span></div>
+            <textarea value="{{ note }}" onChange="{{ setNote }}" placeholder="{{ L.k232 }}" style="min-height:64px; border:1px solid #E6D8B4; background:#FFFFFF; padding:10px; font-size:13px; resize:vertical; color:#0B1B2E"></textarea>
             <div style="display:flex; gap:10px">
-              <button onClick="{{ d.approve }}" style="font-size:13px; font-weight:600; color:#FFFFFF; background:#06694A; border:0; padding:10px 16px" style-hover="background:#0A9A6A">Approve obligation</button>
-              <button onClick="{{ d.reject }}" style="font-size:13px; font-weight:600; color:#B42318; background:#FFFFFF; border:1px solid #E2E6E9; padding:10px 16px" style-hover="background:#FBEAE8">Reject extraction</button>
+              <button onClick="{{ d.approve }}" style="font-size:13px; font-weight:600; color:#FFFFFF; background:#06694A; border:0; padding:10px 16px" style-hover="background:#0A9A6A">{{ L.k211 }}</button>
+              <button onClick="{{ d.reject }}" style="font-size:13px; font-weight:600; color:#B42318; background:#FFFFFF; border:1px solid #E2E6E9; padding:10px 16px" style-hover="background:#FBEAE8">{{ L.k212 }}</button>
             </div>
           </div>
         </sc-if>
         <sc-if value="{{ d.canMarkCompliant }}">
-          <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 16px; background:#F6F7F8; border:1px solid #E2E6E9"><span style="font-size:13px; color:#4A5A68">All steps complete and evidence linked.</span><button onClick="{{ d.markCompliant }}" style="font-size:12px; font-weight:600; color:#06694A; background:#E6F4EE; border:0; padding:8px 12px">Mark compliant</button></div>
+          <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 16px; background:#F6F7F8; border:1px solid #E2E6E9"><span style="font-size:13px; color:#4A5A68">{{ L.k213 }}</span><button onClick="{{ d.markCompliant }}" style="font-size:12px; font-weight:600; color:#06694A; background:#E6F4EE; border:0; padding:8px 12px">{{ L.k214 }}</button></div>
         </sc-if>
         <!-- Activity log -->
         <div style="display:flex; flex-direction:column; gap:10px">
-          <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">ACTIVITY LOG</span>
+          <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">{{ L.k215 }}</span>
           <div style="display:flex; flex-direction:column">
             <sc-for list="{{ d.log }}" as="l">
               <div style="display:grid; grid-template-columns:14px 1fr; gap:12px; padding:0 0 14px">
@@ -897,17 +902,17 @@
   <!-- ================= VAULT DOC PANEL ================= -->
   <sc-if value="{{ vaultDocOpen }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeVaultDoc }}" style="position:absolute; inset:0; background:rgba(11,27,46,0.35); z-index:20"></div>
-    <div style="position:absolute; top:0; right:0; bottom:0; width:520px; background:#FFFFFF; z-index:21; box-shadow:-12px 0 40px rgba(11,27,46,0.18); display:flex; flex-direction:column; padding:24px 28px; gap:22px; overflow:auto">
+    <div style="position:absolute; top:0; inset-inline-end:0; bottom:0; width:520px; background:#FFFFFF; z-index:21; box-shadow:-12px 0 40px rgba(11,27,46,0.18); display:flex; flex-direction:column; padding:24px 28px; gap:22px; overflow:auto">
       <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px">
-        <div style="display:flex; flex-direction:column; gap:6px"><span style="font-size:11px; color:#8FA2B0">{{ vd.type }} · uploaded by {{ vd.byName }} · {{ vd.date }}</span><span style="font-family:'Outfit',sans-serif; font-size:20px; font-weight:500; letter-spacing:-0.02em; line-height:1.25">{{ vd.name }}</span><span style="{{ vd.statusStyle }}">{{ vd.status }}</span></div>
+        <div style="display:flex; flex-direction:column; gap:6px"><span style="font-size:11px; color:#8FA2B0">{{ vd.type }} {{ L.k206 }} {{ vd.byName }} · {{ vd.date }}</span><span style="font-family:'Outfit',sans-serif; font-size:20px; font-weight:500; letter-spacing:-0.02em; line-height:1.25">{{ vd.name }}</span><span style="{{ vd.statusStyle }}">{{ vd.status }}</span></div>
         <button onClick="{{ closeVaultDoc }}" style="width:32px; height:32px; border:1px solid #E2E6E9; background:#FFFFFF; display:flex; align-items:center; justify-content:center; color:#5A6A78; flex-shrink:0"><svg viewBox="0 0 24 24" width="16" height="16"><use href="#i-x"></use></svg></button>
       </div>
-      <div style="height:180px; background:#F6F7F8; border:1px solid #E2E6E9; display:flex; align-items:center; justify-content:center; color:#8FA2B0; font-size:12px; gap:10px"><svg viewBox="0 0 24 24" width="22" height="22"><use href="#i-doc"></use></svg>Document preview</div>
+      <div style="height:180px; background:#F6F7F8; border:1px solid #E2E6E9; display:flex; align-items:center; justify-content:center; color:#8FA2B0; font-size:12px; gap:10px"><svg viewBox="0 0 24 24" width="22" height="22"><use href="#i-doc"></use></svg>{{ L.k216 }}</div>
       <div style="display:flex; flex-direction:column; gap:10px">
-        <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">LINKED OBLIGATIONS · {{ vd.count }}</span>
-        <sc-if value="{{ vd.none }}"><span style="font-size:13px; color:#8FA2B0">Not linked to any obligation yet.</span></sc-if>
+        <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">{{ L.k217 }} {{ vd.count }}</span>
+        <sc-if value="{{ vd.none }}"><span style="font-size:13px; color:#8FA2B0">{{ L.k218 }}</span></sc-if>
         <sc-for list="{{ vd.obs }}" as="o">
-          <button onClick="{{ o.open }}" style="display:grid; grid-template-columns:60px 1fr auto; gap:12px; align-items:center; padding:10px 0; border:0; border-bottom:1px solid #EBEFF1; background:none; text-align:left; font-size:13px; color:#0B1B2E"><span style="color:#8FA2B0">{{ o.id }}</span><span>{{ o.title }}</span><span style="{{ o.statusStyle }}">{{ o.status }}</span></button>
+          <button onClick="{{ o.open }}" style="display:grid; grid-template-columns:60px 1fr auto; gap:12px; align-items:center; padding:10px 0; border:0; border-bottom:1px solid #EBEFF1; background:none; text-align:start; font-size:13px; color:#0B1B2E"><span style="color:#8FA2B0">{{ o.id }}</span><span>{{ o.title }}</span><span style="{{ o.statusStyle }}">{{ o.status }}</span></button>
         </sc-for>
       </div>
     </div>
@@ -919,7 +924,7 @@
       <div style="width:520px; background:#FFFFFF; padding:28px 30px; display:flex; flex-direction:column; gap:22px; box-shadow:0 24px 60px rgba(11,27,46,0.3)">
         <div style="display:flex; align-items:center; gap:14px">
           <span style="width:44px; height:44px; background:#F3EEE3; color:#7A5A12; display:flex; align-items:center; justify-content:center; flex-shrink:0"><svg viewBox="0 0 24 24" width="22" height="22"><use href="#i-doc"></use></svg></span>
-          <div style="display:flex; flex-direction:column; gap:2px"><span style="font-size:14px; font-weight:500">Implementing_Regulations_Cooperative_Insurance_Control_Law.pdf</span><span style="font-size:12px; color:#5A6A78">Arabic and English · Insurance Authority · added 02 Dec 2026</span></div>
+          <div style="display:flex; flex-direction:column; gap:2px"><span style="font-size:14px; font-weight:500">{{ L.k219 }}</span><span style="font-size:12px; color:#5A6A78">{{ L.k220 }}</span></div>
         </div>
         <div style="display:flex; flex-direction:column; gap:12px">
           <sc-for list="{{ ex.steps }}" as="s">
@@ -930,7 +935,7 @@
           </sc-for>
         </div>
         <div style="height:4px; background:#EBEFF1"><div style="width:{{ ex.progress }}%; height:4px; background:#0A9A6A; transition:width 0.6s ease"></div></div>
-        <span style="font-size:12px; color:#8FA2B0; line-height:1.6">Hawkma proposes. Nothing is added to the register until you approve it.</span>
+        <span style="font-size:12px; color:#8FA2B0; line-height:1.6">{{ L.k221 }}</span>
       </div>
     </div>
   </sc-if>
@@ -939,13 +944,13 @@
   <sc-if value="{{ exportOpen }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeExport }}" style="position:absolute; inset:0; background:rgba(11,27,46,0.5); z-index:30"></div>
     <div style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:480px; background:#FFFFFF; padding:28px 30px; display:flex; flex-direction:column; gap:20px; box-shadow:0 24px 60px rgba(11,27,46,0.3); z-index:31">
-      <div style="display:flex; flex-direction:column; gap:4px"><span style="font-family:'Outfit',sans-serif; font-size:22px; font-weight:500; letter-spacing:-0.02em">Inspection pack</span><span style="font-size:13px; color:#5A6A78; line-height:1.6">Register, source excerpts, evidence index, sign-off records and audit trail, for the Insurance Authority, as of today.</span></div>
+      <div style="display:flex; flex-direction:column; gap:4px"><span style="font-family:'Outfit',sans-serif; font-size:22px; font-weight:500; letter-spacing:-0.02em">{{ L.k222 }}</span><span style="font-size:13px; color:#5A6A78; line-height:1.6">{{ L.k223 }}</span></div>
       <sc-if value="{{ exportGenerating }}">
-        <div style="display:flex; align-items:center; gap:14px; padding:16px; background:#F6F7F8; font-size:13px; color:#4A5A68"><span style="width:20px; height:20px; border:2px solid #E2E6E9; border-top-color:#06694A; border-radius:50%; animation:hk-spin 0.9s linear infinite; flex-shrink:0"></span>Generating PDF · {{ exportStatus }}</div>
+        <div style="display:flex; align-items:center; gap:14px; padding:16px; background:#F6F7F8; font-size:13px; color:#4A5A68"><span style="width:20px; height:20px; border:2px solid #E2E6E9; border-top-color:#06694A; border-radius:50%; animation:hk-spin 0.9s linear infinite; flex-shrink:0"></span>{{ L.k224 }} {{ exportStatus }}</div>
       </sc-if>
       <sc-if value="{{ exportReady }}">
-        <div style="display:flex; align-items:center; gap:14px; padding:16px; background:#E6F4EE; font-size:13px; color:#06694A"><span style="width:22px; height:22px; background:#06694A; color:#FFFFFF; display:flex; align-items:center; justify-content:center; flex-shrink:0"><svg viewBox="0 0 24 24" width="14" height="14"><use href="#i-check"></use></svg></span><span style="display:flex; flex-direction:column; gap:1px"><span style="font-weight:600">Download ready</span><span style="color:#4A5A68">Nuqta_Insurtech_Inspection_Pack_2026-12-03.pdf · signed</span></span></div>
-        <div style="display:flex; gap:10px; justify-content:flex-end"><button onClick="{{ closeExport }}" style="font-size:13px; color:#0B1B2E; background:#FFFFFF; border:1px solid #E2E6E9; padding:10px 16px">Close</button><button onClick="{{ downloadExport }}" style="font-size:13px; font-weight:600; color:#FFFFFF; background:#06694A; border:0; padding:10px 16px">Download PDF</button></div>
+        <div style="display:flex; align-items:center; gap:14px; padding:16px; background:#E6F4EE; font-size:13px; color:#06694A"><span style="width:22px; height:22px; background:#06694A; color:#FFFFFF; display:flex; align-items:center; justify-content:center; flex-shrink:0"><svg viewBox="0 0 24 24" width="14" height="14"><use href="#i-check"></use></svg></span><span style="display:flex; flex-direction:column; gap:1px"><span style="font-weight:600">{{ L.k225 }}</span><span style="color:#4A5A68">{{ L.k226 }}</span></span></div>
+        <div style="display:flex; gap:10px; justify-content:flex-end"><button onClick="{{ closeExport }}" style="font-size:13px; color:#0B1B2E; background:#FFFFFF; border:1px solid #E2E6E9; padding:10px 16px">{{ L.k227 }}</button><button onClick="{{ downloadExport }}" style="font-size:13px; font-weight:600; color:#FFFFFF; background:#06694A; border:0; padding:10px 16px">{{ L.k228 }}</button></div>
       </sc-if>
     </div>
   </sc-if>
@@ -972,7 +977,7 @@ class Component extends DCLogic {
       toast: null, readinessMode: 'application', vaultDocId: null, openGroups: { 0: true }, auditFilter: 'All', marketF: { q: '', type: 'All', status: 'All' }, a76: { payments: D ? clone(D.art76.payments) : [], submissions: D ? clone(D.art76.submissions) : [], open: {}, filter: 'All' },
       activities: { 'Online comparison and sale': true, 'Embedded distribution': true, 'Claims digitisation': true, 'Underwriting analytics': false, 'Reinsurance placement': false },
       added: 0, notif: 1,
-      role: null, profileMenu: false, roleAudit: { reinsurer: [], authority: [] },
+      lang: 'ar', role: null, profileMenu: false, roleAudit: { reinsurer: [], authority: [] },
       cp: { q: '', group: 'All', result: 'All', checked: {} }, recon: { open: { noStatus: true }, logged: {} },
     };
   }
@@ -984,7 +989,7 @@ class Component extends DCLogic {
   componentWillUnmount() { clearInterval(this.poll); window.removeEventListener('keydown', this.onKey); this.clearTimers(); }
   clearTimers() { this.timers.forEach(clearTimeout); this.timers = []; clearTimeout(this.toastT); }
   later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
-  reset() { this.clearTimers(); this.setState(this.initial()); }
+  reset() { const lang = this.state.lang; this.clearTimers(); this.setState(Object.assign(this.initial(), { lang })); }
   toast(msg) { clearTimeout(this.toastT); this.setState({ toast: msg }); this.toastT = setTimeout(() => this.setState({ toast: null }), 4000); }
   go(screen) { this.setState({ screen, drawerId: null, picker: false, vaultDocId: null, profileMenu: false }); }
   profile(key) { const P = window.HAWKMA_DATA.profiles; return P.find(x => x.key === (key || this.state.role)) || P[0]; }
@@ -1043,7 +1048,7 @@ class Component extends DCLogic {
       obligations: [...news, ...s.obligations.map(o => {
         const c = changes.find(x => x.id === o.id); if (!c) return o;
         return Object.assign({}, o, { title: c.newTitle || o.title, excerpt: c.newExcerpt, deadline: c.newDeadline || o.deadline, ref: o.ref + ' + Implementing Regs', isChanged: true,
-          log: [...o.log, { when: this.today(), who: 'Hawkma', what: 'Strengthened by the Implementing Regulations: ' + c.field }, { when: this.today(), who: 'Rand Al-Kharashi', what: 'Approved amendment' }] });
+          log: [...o.log, { when: this.today(), who: 'Hawkmatech', what: 'Strengthened by the Implementing Regulations: ' + c.field }, { when: this.today(), who: 'Rand Al-Kharashi', what: 'Approved amendment' }] });
       })],
       audit: [...auditNew, ...s.audit], updates: s.updates.map(u => u.id === 'U1' ? Object.assign({}, u, { status: 'Reviewed' }) : u),
       extract: null, added: s.added + news.length, notif: 0, screen: 'register', filters: this.initial().filters, drawerId: null,
@@ -1057,16 +1062,33 @@ class Component extends DCLogic {
     this.later(() => this.setState({ exportStatus: 'signing audit trail' }), 1700);
     this.later(() => this.setState({ exportState: 'ready' }), 2600);
   }
+  // ---- language: Arabic-first. Translate displayed enum/label strings by exact match; never touch values used for logic or select options.
+  finish(out, ar) {
+    const D = window.HAWKMA_DATA; const T = D.tr || {};
+    const SKIP = { f: 1, filters: 1, v: 1, key: 1, id: 1, owner: 1, deadline: 1, note: 1, L: 1, toast: 1, alt: 1, email: 1 };
+    const walk = (x, k) => {
+      if (typeof x === 'string') return T[x] || x;
+      if (Array.isArray(x)) return x.map(y => walk(y, k));
+      if (x && typeof x === 'object' && Object.getPrototypeOf(x) === Object.prototype) { const o = {}; for (const kk in x) o[kk] = (SKIP[kk] || /style$/i.test(kk)) ? x[kk] : walk(x[kk], kk); return o; }
+      return x;
+    };
+    const res = ar ? walk(out) : out;
+    res.L = ar ? Object.assign({}, D.i18n.en, D.i18n.ar) : D.i18n.en;
+    res.dir = ar ? 'rtl' : 'ltr'; res.lang = ar ? 'ar' : 'en'; res.langLabel = ar ? 'English' : 'العربية';
+    res.toggleLang = () => this.setState(s => ({ lang: s.lang === 'ar' ? 'en' : 'ar' }));
+    return res;
+  }
   // ---- render
   renderVals() {
     const S = this.state; const D = window.HAWKMA_DATA;
-    if (!D) return { isSignin: true, isApp: false };
+    if (!D) return { isSignin: true, isApp: false, L: {}, P: {}, profileCards: [] };
+    const ar = S.lang === 'ar';
     const U = D.users; const ownersList = Object.keys(U).map(k => ({ key: k, name: U[k].name }));
     const stageLabel = (s) => s === 'Application' ? 'Licence application' : 'Ongoing compliance';
     const obById = (id) => S.obligations.find(o => o.id === id);
     const docById = (id) => D.documents.find(d => d.id === id);
     const screen = S.screen;
-    const P = this.profile(); const role = S.role || 'insurer'; const navKeys = P.nav;
+    const P = Object.assign({}, this.profile(), { alt: ar ? this.profile().org : this.profile().roleAr }); const role = S.role || 'insurer'; const navKeys = P.nav;
     // article 76 watch (computed live from the register, audit trail and mock signals)
     const A = D.art76; const AS = S.a76; const today = this.today();
     const ev = A.evaluate({ obligations: S.obligations, audit: S.audit, payments: AS.payments, submissions: AS.submissions, today: D.today });
@@ -1077,24 +1099,24 @@ class Component extends DCLogic {
       if (k === 'i') return AS.payments.filter(p => !p.paid).map(p => ({ label: 'Record payment ' + p.id, run: () => { setA({ payments: AS.payments.map(x => x.id === p.id ? Object.assign({}, x, { paid: D.today }) : x) }); this.setState(s => ({ audit: [this.entry('Payment to client recorded: ' + p.what + ' · ' + p.amount, 'Art. 76(1)(i)'), ...s.audit] })); this.toast('Payment recorded. Ground (i) re-evaluated.'); } }));
       if (k === 'c') return AS.submissions.filter(x => !x.reviewer).map(x => ({ label: 'Assign Rand as reviewer', run: () => { setA({ submissions: AS.submissions.map(y => y.id === x.id ? Object.assign({}, y, { reviewer: 'Rand' }) : y) }); this.setState(s => ({ audit: [this.entry('Second reviewer assigned: ' + x.name, 'Art. 76(1)(c)'), ...s.audit] })); this.toast('Reviewer assigned. Ground (c) re-evaluated.'); } }));
       if (k === 'j' && ev.j.status !== 'Clear') return [{ label: 'Export inspection pack', run: () => this.startExport() }];
-      if (k === 'g') return [{ label: 'Enter prescribed minimum', run: () => this.toast('Entered by the compliance officer once the Authority confirms the minimum for the licence. Hawkma does not assume a figure.') }];
+      if (k === 'g') return [{ label: 'Enter prescribed minimum', run: () => this.toast('Entered by the compliance officer once the Authority confirms the minimum for the licence. Hawkmatech does not assume a figure.') }];
       return [];
     };
     const wAll = A.grounds.map(g => { const r = ev[g.k]; const open = !!AS.open[g.k];
-      return { k: g.k, arLetter: AR_LETTER[g.k], title: g.title, en: g.en, ar: g.ar, monitor: g.monitor, ownerName: U[g.owner].name, status: r.status, statusStyle: a76Style(r.status), signal: r.signal, detail: r.detail, hasDetail: r.detail.length > 0,
-        cardStyle: { background: '#FFFFFF', border: '1px solid #E2E6E9', borderLeft: '3px solid ' + (r.status === 'At risk' ? '#B42318' : r.status === 'Watch' ? '#B45309' : r.status === 'Clear' ? '#06694A' : '#8FA2B0'), padding: '16px 20px' },
+      return { k: g.k, badge: ar ? AR_LETTER[g.k] : g.k, arLetter: AR_LETTER[g.k], title: g.title, en: g.en, ar: g.ar, monitor: g.monitor, ownerName: U[g.owner].name, status: r.status, statusStyle: a76Style(r.status), signal: r.signal, detail: r.detail, hasDetail: r.detail.length > 0,
+        cardStyle: { background: '#FFFFFF', border: '1px solid #E2E6E9', borderInlineStart: '3px solid ' + (r.status === 'At risk' ? '#B42318' : r.status === 'Watch' ? '#B45309' : r.status === 'Clear' ? '#06694A' : '#8FA2B0'), padding: '16px 20px' },
         linked: r.linked.map(l => ({ label: l.inRegister ? l.id + ' · ' + l.status : l.id + ' · not in register yet', style: l.inRegister ? this.chip('#EEF1F4', '#12293C', { cursor: 'pointer' }) : this.chip('#FFFFFF', '#8FA2B0', { border: '1px dashed #B8B0A0', cursor: 'pointer' }),
           open: () => l.inRegister ? this.openDrawer(l.id) : this.toast(l.id + ' comes from the Implementing Regulations extraction. Approve it in Regulatory Updates to link it here.') })),
         actions: actionsFor(g.k), open, toggleLabel: open ? 'Hide source text' : 'Show source text', toggle: () => setA({ open: Object.assign({}, AS.open, { [g.k]: !open }) }) }; });
     const wN = (s) => wAll.filter(g => g.status === s).length;
     const wRows = wAll.filter(g => AS.filter === 'All' || g.status === AS.filter);
     const w = { rows: wRows, shown: wRows.length, filtered: AS.filter !== 'All', clear: () => setA({ filter: 'All' }), atRisk: wN('At risk'), leadEn: A.leadEn, leadAr: A.leadAr,
-      summary: `11 grounds monitored · ${wN('At risk')} at risk · ${wN('Watch')} on watch · ${wN('Clear')} clear · ${wN('Needs input')} need input · evaluated ${today}`,
+      summary: ar ? `11 سبباً مرصوداً · ${wN('At risk')} معرّض للخطر · ${wN('Watch')} تحت المراقبة · ${wN('Clear')} سليم · ${wN('Needs input')} يحتاج مدخلات · تقييم ${today}` : `11 grounds monitored · ${wN('At risk')} at risk · ${wN('Watch')} on watch · ${wN('Clear')} clear · ${wN('Needs input')} need input · evaluated ${today}`,
       counts: ['At risk', 'Watch', 'Clear', 'Needs input'].map(s => ({ n: wN(s), label: s, pick: () => setA({ filter: AS.filter === s ? 'All' : s }),
         style: Object.assign(a76Style(s), { display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '2px', padding: '8px 14px', minWidth: '92px', cursor: 'pointer', letterSpacing: 0, outline: AS.filter === s ? '2px solid #0B1B2E' : 'none' }) })) };
 
     const nav = navKeys.map(([k, label]) => ({ label, go: () => this.go(k), badge: k === 'updates' && S.notif ? String(S.notif) : k === 'art76' && w.atRisk ? String(w.atRisk) : '',
-      style: { display: 'flex', alignItems: 'center', gap: '8px', width: '100%', textAlign: 'left', padding: '11px 22px', fontSize: '14px', border: 0, borderLeft: screen === k ? '3px solid #0A9A6A' : '3px solid transparent', background: screen === k ? 'rgba(255,255,255,0.09)' : 'transparent', color: screen === k ? '#FFFFFF' : '#93A4B3' } }));
+      style: { display: 'flex', alignItems: 'center', gap: '8px', width: '100%', textAlign: 'start', padding: '11px 22px', fontSize: '14px', border: 0, borderInlineStart: screen === k ? '3px solid #0A9A6A' : '3px solid transparent', background: screen === k ? 'rgba(255,255,255,0.09)' : 'transparent', color: screen === k ? '#FFFFFF' : '#93A4B3' } }));
 
     // register
     const f = S.filters; const q = f.q.trim().toLowerCase();
@@ -1107,7 +1129,7 @@ class Component extends DCLogic {
     const ST = D.summarise(S.obligations); const gapsN = ST.gaps; const pendingN = ST.pending;
     const setF = (k) => (e) => this.setState(s => ({ filters: Object.assign({}, s.filters, { [k]: e.target.value }) }));
     const filtersActive = JSON.stringify(f) !== JSON.stringify(this.initial().filters);
-    const categories = [...new Set(D.obligations.map(o => o.category))];
+    const categories = [...new Set(D.obligations.map(o => o.category))].map(c => ({ v: c, label: c }));
 
     // dashboard
     const heatCell = (n, base) => ({ textAlign: 'center', padding: '7px 0', fontSize: '12px', fontWeight: 500, background: base(n), color: n > 8 ? '#FFFFFF' : '#0B1B2E' });
@@ -1129,7 +1151,7 @@ class Component extends DCLogic {
         noEvidence: dob.evidence.length === 0,
         evidence: dob.evidence.map(docById).filter(Boolean).map(x => ({ ...x, byName: U[x.by].name, statusStyle: this.statusStyle(x.status) })),
         pickerDocs: D.documents.filter(x => !dob.evidence.includes(x.id)).map(x => ({ ...x, link: () => { this.updateOb(dob.id, o => Object.assign({}, o, { evidence: [...o.evidence, x.id], log: [...o.log, { when: this.today(), who: 'Rand Al-Kharashi', what: 'Evidence linked: ' + x.name }] }), this.entry('Evidence linked: ' + x.name, dob.id)); this.setState({ picker: false }); this.toast('Evidence linked: ' + x.name); } })),
-        log: [...dob.log].reverse().map(l => ({ ...l, dotStyle: { width: '8px', height: '8px', flexShrink: 0, background: l.who === 'Hawkma' ? '#B8862B' : '#0B1B2E' } })),
+        log: [...dob.log].reverse().map(l => ({ ...l, dotStyle: { width: '8px', height: '8px', flexShrink: 0, background: l.who === 'Hawkmatech' ? '#B8862B' : '#0B1B2E' } })),
         setOwner: (e) => { const v = e.target.value; this.updateOb(dob.id, o => Object.assign({}, o, { owner: v, log: [...o.log, { when: this.today(), who: 'Rand Al-Kharashi', what: 'Owner changed to ' + U[v].name }] }), this.entry(`Owner changed: ${U[dob.owner].name} → ${U[v].name}`, dob.id)); this.toast('Owner assigned: ' + U[v].name + '. Notified.'); },
         setDeadline: (e) => { const v = e.target.value; this.updateOb(dob.id, o => Object.assign({}, o, { deadline: v }), this.entry(`Deadline changed: ${dob.deadline} → ${v}`, dob.id)); },
         setFreq: (e) => { const v = e.target.value; this.updateOb(dob.id, o => Object.assign({}, o, { freq: v }), this.entry('Review frequency set to ' + v, dob.id)); },
@@ -1163,7 +1185,7 @@ class Component extends DCLogic {
         steps: stepLabels.map((label, i) => { const done = i < X.step || X.step === 4; const active = i === X.step && X.step < 4;
           return { label, done, iconStyle: { width: '20px', height: '20px', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: done ? '#06694A' : 'transparent', color: '#FFFFFF', border: done ? '1px solid #06694A' : active ? '2px solid #B8862B' : '1px solid #E2E6E9', borderRadius: active ? '50%' : 0, borderTopColor: active ? 'transparent' : undefined, animation: active ? 'hk-spin 0.9s linear infinite' : 'none' }, textStyle: { color: done ? '#0B1B2E' : active ? '#0B1B2E' : '#8FA2B0', fontWeight: active ? 500 : 400 } }; }),
         progress: Math.min(100, X.step * 25),
-        summary: `6 new obligations, 2 strengthened obligations, ${D.notApplicable.length} provisions not applicable to your licence type. Review each line; approve, edit or reject.`, naCount: D.notApplicable.length,
+        summary: ar ? `6 التزامات جديدة، والتزامان معززان، و${D.notApplicable.length} حكماً لا ينطبق على نوع ترخيصك. راجع كل بند: اعتماد أو تعديل أو رفض.` : `6 new obligations, 2 strengthened obligations, ${D.notApplicable.length} provisions not applicable to your licence type. Review each line; approve, edit or reject.`, naCount: D.notApplicable.length,
         isNew: X.tab === 'new', isChanged: X.tab === 'changed', isNA: X.tab === 'na',
         tabNew: () => this.setState(s => ({ extract: Object.assign({}, s.extract, { tab: 'new' }) })), tabChanged: () => this.setState(s => ({ extract: Object.assign({}, s.extract, { tab: 'changed' }) })), tabNA: () => this.setState(s => ({ extract: Object.assign({}, s.extract, { tab: 'na' }) })),
         tabNewStyle: this.tabStyle(X.tab === 'new'), tabChangedStyle: this.tabStyle(X.tab === 'changed'), tabNAStyle: this.tabStyle(X.tab === 'na'),
@@ -1197,10 +1219,10 @@ class Component extends DCLogic {
 
     // audit
     const AUD = role === 'insurer' ? S.audit : S.roleAudit[role];
-    const auditRows = AUD.filter(a => S.auditFilter === 'All' || a.source === S.auditFilter).map(a => ({ ...a, initials: a.who === 'Hawkma' ? 'H' : a.who === 'System' ? 'S' : a.who.split(/[\s-]/).map(w => w[0]).join('').slice(0, 2).toUpperCase(),
-      avatarStyle: { width: '24px', height: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', fontWeight: 600, background: a.who === 'Hawkma' ? '#B8862B' : a.who === 'System' ? '#E2E6E9' : '#EEF1F4', color: a.who === 'Hawkma' ? '#0B1B2E' : '#12293C' },
+    const auditRows = AUD.filter(a => S.auditFilter === 'All' || a.source === S.auditFilter).map(a => ({ ...a, initials: a.who === 'Hawkmatech' ? 'H' : a.who === 'System' ? 'S' : a.who.split(/[\s-]/).map(w => w[0]).join('').slice(0, 2).toUpperCase(),
+      avatarStyle: { width: '24px', height: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', fontWeight: 600, background: a.who === 'Hawkmatech' ? '#B8862B' : a.who === 'System' ? '#E2E6E9' : '#EEF1F4', color: a.who === 'Hawkmatech' ? '#0B1B2E' : '#12293C' },
       sourceStyle: a.source === 'Extraction' ? this.chip('#F3EEE3', '#7A5A12') : a.source === 'System' ? this.chip('#EEF1F4', '#5A6A78') : this.chip('#E6F4EE', '#06694A') }));
-    const auditFilters = ['All', 'Extraction', 'Manual', 'System'].map(k => ({ label: k === 'Extraction' ? 'Hawkma extraction' : k === 'Manual' ? 'Human actions' : k, set: () => this.setState({ auditFilter: k }), style: { fontSize: '12px', fontWeight: S.auditFilter === k ? 600 : 400, padding: '7px 12px', border: '1px solid ' + (S.auditFilter === k ? '#0B1B2E' : '#E2E6E9'), background: S.auditFilter === k ? '#0B1B2E' : '#FFFFFF', color: S.auditFilter === k ? '#FFFFFF' : '#4A5A68' } }));
+    const auditFilters = ['All', 'Extraction', 'Manual', 'System'].map(k => ({ label: k === 'Extraction' ? 'Hawkmatech extraction' : k === 'Manual' ? 'Human actions' : k, set: () => this.setState({ auditFilter: k }), style: { fontSize: '12px', fontWeight: S.auditFilter === k ? 600 : 400, padding: '7px 12px', border: '1px solid ' + (S.auditFilter === k ? '#0B1B2E' : '#E2E6E9'), background: S.auditFilter === k ? '#0B1B2E' : '#FFFFFF', color: S.auditFilter === k ? '#FFFFFF' : '#4A5A68' } }));
 
     // licensed market (real IA register)
     const MK = D.market; const mf = S.marketF; const mq = mf.q.trim().toLowerCase();
@@ -1210,9 +1232,9 @@ class Component extends DCLogic {
     const mkRows = mkAll.filter(e => inGroup(e, mf.type) && (mf.status === 'All' || e.status === mf.status) && (!mq || (e.name + ' ' + e.legal + ' ' + e.crn + ' ' + e.licence + ' ' + e.type).toLowerCase().includes(mq)));
     const setMF = (k, v) => this.setState(s => ({ marketF: Object.assign({}, s.marketF, { [k]: v }) }));
     const nType = (t) => mkAll.filter(e => inGroup(e, t)).length; const nStat = (s) => mkAll.filter(e => e.status === s).length;
-    const tile = (label, n, sub, on, pick) => ({ label, n, sub, pick, style: { display: 'flex', flexDirection: 'column', gap: '4px', alignItems: 'flex-start', textAlign: 'left', padding: '14px 16px', background: '#FFFFFF', border: on ? '1px solid #0B1B2E' : '1px solid #E2E6E9', cursor: 'pointer' } });
+    const tile = (label, n, sub, on, pick) => ({ label, n, sub, pick, style: { display: 'flex', flexDirection: 'column', gap: '4px', alignItems: 'flex-start', textAlign: 'start', padding: '14px 16px', background: '#FFFFFF', border: on ? '1px solid #0B1B2E' : '1px solid #E2E6E9', cursor: 'pointer' } });
     const mk = {
-      summary: `${mkAll.length} licensed entities · ${nType('Insurer')} insurers, ${nType('Reinsurer')} reinsurers, ${nType('Foreign branch')} foreign branches, ${nType('_services')} insurance services providers`,
+      summary: ar ? `${mkAll.length} جهة مرخصة · ${nType('Insurer')} شركة تأمين، ${nType('Reinsurer')} شركتا إعادة تأمين، ${nType('Foreign branch')} فرعان أجنبيان، ${nType('_services')} من مقدمي خدمات التأمين` : `${mkAll.length} licensed entities · ${nType('Insurer')} insurers, ${nType('Reinsurer')} reinsurers, ${nType('Foreign branch')} foreign branches, ${nType('_services')} insurance services providers`,
       edition: MK.source.edition, today: D.today, total: mkAll.length, count: mkRows.length, none: mkRows.length === 0, f: mf,
       tiles: [
         tile('INSURERS AND REINSURERS', nType('_carriers'), nType('Insurer') + ' insurers · ' + nType('Reinsurer') + ' reinsurers', mf.type === '_carriers', () => this.setState({ marketF: { q: '', type: '_carriers', status: 'All' } })),
@@ -1239,10 +1261,10 @@ class Component extends DCLogic {
     const setCP = (patch) => this.setState(s => ({ cp: Object.assign({}, s.cp, patch) }));
     const cpN = (r) => cpAll.filter(e => e.result === r).length;
     const cp = { edition: D.market.source.edition, total: cpAll.length, count: cpRows.length, none: cpRows.length === 0, f: CPS,
-      summary: `${cpAll.length} possible counterparties in the register · ${cpAll.filter(e => e.cpRole === 'Cedant').length} cedants, ${cpAll.filter(e => e.cpRole === 'Retrocessionaire').length} retrocessionaires, ${cpAll.filter(e => e.cpRole === 'Reinsurance broker').length} reinsurance brokers · checked against ${D.today}`,
+      summary: ar ? `${cpAll.length} طرفاً مقابلاً محتملاً في السجل · ${cpAll.filter(e => e.cpRole === 'Cedant').length} شركة مُسنِدة، ${cpAll.filter(e => e.cpRole === 'Retrocessionaire').length} معيدا إسناد، ${cpAll.filter(e => e.cpRole === 'Reinsurance broker').length} وسيط إعادة تأمين · بتاريخ ${D.today}` : `${cpAll.length} possible counterparties in the register · ${cpAll.filter(e => e.cpRole === 'Cedant').length} cedants, ${cpAll.filter(e => e.cpRole === 'Retrocessionaire').length} retrocessionaires, ${cpAll.filter(e => e.cpRole === 'Reinsurance broker').length} reinsurance brokers · checked against ${D.today}`,
       tiles: ['Clear to bind', 'Bind, renewal due', 'Hold', 'Do not bind'].map(r => ({ label: r, n: cpN(r), chip: cpStyle(r),
         sub: r === 'Clear to bind' ? 'Licence in date' : r === 'Bind, renewal due' ? 'Expires within 90 days' : r === 'Hold' ? 'Expiry not readable' : 'Licence expired', pick: () => setCP({ result: CPS.result === r ? 'All' : r }),
-        style: { display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'flex-start', textAlign: 'left', padding: '14px 16px', background: '#FFFFFF', border: CPS.result === r ? '1px solid #0B1B2E' : '1px solid #E2E6E9', cursor: 'pointer' } })),
+        style: { display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'flex-start', textAlign: 'start', padding: '14px 16px', background: '#FFFFFF', border: CPS.result === r ? '1px solid #0B1B2E' : '1px solid #E2E6E9', cursor: 'pointer' } })),
       setQ: (e) => setCP({ q: e.target.value }), setGroup: (e) => setCP({ group: e.target.value }), filtered: CPS.q !== '' || CPS.group !== 'All' || CPS.result !== 'All', clear: () => setCP({ q: '', group: 'All', result: 'All' }),
       rows: cpRows.map(e => ({ name: e.name, legal: e.legal && e.legal !== e.name ? e.legal : '', crn: e.crn || '—', cpRole: e.cpRole, licence: e.licence || '—', greg: e.greg || '—', hijri: e.hijri, result: e.result, resultStyle: cpStyle(e.result), note: e.note,
         checked: CPS.checked[e.id] || '', unchecked: !CPS.checked[e.id],
@@ -1262,18 +1284,18 @@ class Component extends DCLogic {
       this.log('Exported reconciled register (CSV) · ' + RC.total + ' rows with computed status and defect list', 'Register file'); this.toast('Reconciled register exported: ' + RC.total + ' rows, with a computed status column.');
     };
     const rc = { edition: D.market.source.edition, today: D.today, exportCsv,
-      summary: `${RC.total} licensed entities · ${RC.affected} rows with at least one defect · ${rcClasses.length} defect types · nothing corrected in place`,
+      summary: ar ? `${RC.total} جهة مرخصة · ${RC.affected} صفاً به خلل واحد على الأقل · ${rcClasses.length} أنواع من الخلل · لم يُصحَّح شيء في مكانه` : `${RC.total} licensed entities · ${RC.affected} rows with at least one defect · ${rcClasses.length} defect types · nothing corrected in place`,
       tiles: [{ label: 'ENTITIES IN THE REGISTER', n: RC.total, sub: RC.rows.filter(e => e.sector !== 'Insurance services provider').length + ' insurance and reinsurance, ' + RC.rows.filter(e => e.sector === 'Insurance services provider').length + ' services providers' },
         { label: 'ROWS WITH A DEFECT', n: RC.affected, sub: Math.round(RC.affected / RC.total * 100) + '% of the register' },
         { label: 'EXPIRED BUT LISTED', n: RC.statusDist.find(d => d.s === 'Expired').n, sub: 'Still published as licensed' },
         { label: 'DATES TO CONFIRM', n: RC.statusDist.find(d => d.s === 'Date needs review').n, sub: 'Unreadable, malformed, missing or implausible' }],
       dist: RC.statusDist.map(d => ({ s: d.s, n: d.n, style: d.s === 'Active' ? this.chip('#E6F4EE', '#06694A') : d.s === 'Renewal due' ? this.chip('#FCF1E3', '#B45309') : d.s === 'Expired' ? this.chip('#FBEAE8', '#B42318') : this.chip('#EEF1F4', '#5A6A78', { border: '1px dashed #8FA2B0' }) })),
       classes: rcClasses.map(c => { const open = !!RS.open[c.key] && c.n > 0; const logged = !!RS.logged[c.key];
-        return { title: c.title, titleAr: c.titleAr, what: c.what, fix: c.fix, severity: c.severity, sevStyle: sevStyle(c.severity), isStatus: c.key === 'noStatus',
-          nLabel: c.key === 'noStatus' ? 'All ' + RC.total : c.n + (c.n === 1 ? ' row' : ' rows'), list: c.list, hasList: c.n > 0, open, toggleLabel: open ? 'Hide rows' : 'Show ' + c.n + (c.n === 1 ? ' row' : ' rows'),
+        return { title: ar ? c.titleAr : c.title, titleAr: ar ? c.title : c.titleAr, what: ar ? D.reconAr[c.key][0] : c.what, fix: ar ? D.reconAr[c.key][1] : c.fix, severity: c.severity, sevStyle: sevStyle(c.severity), isStatus: c.key === 'noStatus',
+          nLabel: c.key === 'noStatus' ? (ar ? 'كل الـ' : 'All ') + RC.total : c.n + (ar ? ' صف' : c.n === 1 ? ' row' : ' rows'), list: c.list, hasList: c.n > 0, open, toggleLabel: open ? 'Hide rows' : ar ? 'عرض ' + c.n + ' صف' : 'Show ' + c.n + (c.n === 1 ? ' row' : ' rows'),
           toggle: () => setRC({ open: Object.assign({}, S.recon.open, { [c.key]: !open }) }), logged, notLogged: !logged,
           log: () => { setRC({ logged: Object.assign({}, S.recon.logged, { [c.key]: true }) }); this.log('Register defect logged for correction: ' + c.title + (c.n ? ' (' + c.n + ' rows)' : ''), 'Register file'); this.toast('Logged for correction: ' + c.title + '.'); },
-          cardStyle: { background: '#FFFFFF', border: '1px solid #E2E6E9', borderLeft: '3px solid ' + (c.severity === 'High' ? '#B42318' : c.severity === 'Medium' ? '#B45309' : '#8FA2B0'), padding: '16px 20px' } }; }) };
+          cardStyle: { background: '#FFFFFF', border: '1px solid #E2E6E9', borderInlineStart: '3px solid ' + (c.severity === 'High' ? '#B42318' : c.severity === 'Medium' ? '#B45309' : '#8FA2B0'), padding: '16px 20px' } }; }) };
 
     // settings
     const activities = Object.keys(S.activities).map(name => { const on = S.activities[name]; return { name, on,
@@ -1281,18 +1303,18 @@ class Component extends DCLogic {
       boxStyle: { width: '16px', height: '16px', border: on ? '1px solid #06694A' : '1px solid #B8B0A0', background: on ? '#06694A' : '#FFFFFF', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center' },
       toggle: () => { this.setState(s => ({ activities: Object.assign({}, s.activities, { [name]: !s.activities[name] }) })); this.toast('Re-mapping obligations for updated activities. Changes will be proposed for sign-off.'); } }; });
 
-    return {
+    const OUT = {
       isSignin: screen === 'signin', isApp: screen !== 'signin',
       isDashboard: screen === 'dashboard', isRegister: screen === 'register', isReadiness: screen === 'readiness', isUpdates: screen === 'updates', isVault: screen === 'vault', isAudit: screen === 'audit', isSettings: screen === 'settings', isMarket: screen === 'market', mk, isCounterparty: screen === 'counterparty', cp, isRecon: screen === 'recon', rc, isArt76: screen === 'art76', w,
       P, isInsurer: role === 'insurer', profileMenu: S.profileMenu, toggleProfileMenu: () => this.setState(s => ({ profileMenu: !s.profileMenu })),
-      profileCards: D.profiles.map(x => Object.assign({}, x, { signIn: () => this.signInAs(x.key) })),
+      profileCards: D.profiles.map(x => Object.assign({}, x, { alt: ar ? x.role : x.roleAr, signIn: () => this.signInAs(x.key) })),
       switchTo: D.profiles.filter(x => x.key !== role).map(x => Object.assign({}, x, { signIn: () => this.signInAs(x.key) })),
       signOut: () => { this.log('Signed out', 'Session', 'System'); this.setState({ screen: 'signin', role: null, profileMenu: false, drawerId: null, vaultDocId: null }); },
-      todayBoth: D.today + ' · ' + D.market.gToHijri(Date.parse(D.today + ' UTC')),
+      todayBoth: ar ? (() => { const AM = { Jan: 'يناير', Feb: 'فبراير', Mar: 'مارس', Apr: 'أبريل', May: 'مايو', Jun: 'يونيو', Jul: 'يوليو', Aug: 'أغسطس', Sep: 'سبتمبر', Oct: 'أكتوبر', Nov: 'نوفمبر', Dec: 'ديسمبر' }; const [d, m, y] = D.today.split(' '); return '\u2067' + d + ' ' + AM[m] + ' ' + y + 'م · ' + D.market.gToHijri(Date.parse(D.today + ' UTC')).replace('H', 'هـ') + '\u2069'; })() : D.today + ' · ' + D.market.gToHijri(Date.parse(D.today + ' UTC')),
       searchHint: role === 'insurer' ? 'Search obligations, rules, evidence' : role === 'reinsurer' ? 'Search counterparties' : 'Search licensed entities',
       nav, notif: S.notif, hasNotif: S.notif > 0, goUpdates: () => this.go('updates'), goRegister: () => this.go('register'),
       stats: ST, srcPct: (() => { const pend = S.updates.some(u => u.id === 'U1' && u.status !== 'Reviewed') ? D.extractedNew.length : 0; const t = ST.rules + ST.impl + pend || 1; return { rules: Math.round(ST.rules / t * 100), impl: Math.round(ST.impl / t * 100) }; })(), srcPending: S.updates.some(u => u.id === 'U1' && u.status !== 'Reviewed') ? D.extractedNew.length : 0, heat, upcoming, startExtract: () => this.startExtract(),
-      summary: `${ST.total} obligations · ${gapsN} gaps · ${pendingN} pending sign-off`, rows, rowCount: rows.length, noRows: rows.length === 0, filters: f, owners: ownersList, categories, filtersActive,
+      summary: ar ? `${ST.total} التزاماً · ${gapsN} فجوة · ${pendingN} بانتظار الاعتماد` : `${ST.total} obligations · ${gapsN} gaps · ${pendingN} pending sign-off`, rows, rowCount: rows.length, noRows: rows.length === 0, filters: f, owners: ownersList, categories, filtersActive,
       setQ: setF('q'), setReg: setF('reg'), setStage: setF('stage'), setStatus: setF('status'), setRisk: setF('risk'), setOwnerF: setF('owner'), setCategory: setF('category'), clearFilters: () => this.setState({ filters: this.initial().filters }),
       startExport: () => this.startExport(), exportOpen: !!S.exportState, exportGenerating: S.exportState === 'generating', exportReady: S.exportState === 'ready', exportStatus: S.exportStatus, closeExport: () => this.setState({ exportState: null }),
       downloadExport: () => { this.setState(s => ({ exportState: null, audit: [this.entry('Exported inspection pack (Insurance Authority) · ' + ST.total + ' obligations', 'Register'), ...s.audit] })); this.toast('Inspection pack downloaded. Export recorded in audit trail.'); },
@@ -1302,11 +1324,12 @@ class Component extends DCLogic {
       readinessNote: mode === 'application' ? 'Estimated 8 weeks to a complete application at current pace. The business plan cannot be board-approved until the regulator\'s non-objection is in hand.' : 'Ongoing obligations begin on licensing. The monthly risk report, record retention and the technology risk profile are the largest open items.',
       gapsTitle: mode === 'application' ? 'TOP 5 GAPS BLOCKING SUBMISSION' : 'TOP 5 OPEN ONGOING OBLIGATIONS', topGaps, groups, modeApplication: () => this.setState({ readinessMode: 'application' }), modeOngoing: () => this.setState({ readinessMode: 'ongoing' }), appTabStyle: segStyle(mode === 'application'), ongoingTabStyle: segStyle(mode === 'ongoing'),
       showUpdatesList: !X || X.phase === 'running', showResults: !!X && X.phase === 'results', extractRunning: !!X && X.phase === 'running', ex, closeResults: () => this.setState({ extract: null }), updates,
-      vaultSummary: `${D.documents.length} documents · ${D.documents.filter(x => x.status !== 'Current').length} expiring or expired · ${docs.filter(x => x.linkLabel === 'Unlinked').length} unlinked`, docs, vaultDocOpen: !!vdoc, vd, closeVaultDoc: () => this.setState({ vaultDocId: null }), toastUpload: () => this.toast('Upload is simulated in this prototype.'),
+      vaultSummary: ar ? `${D.documents.length} مستنداً · ${D.documents.filter(x => x.status !== 'Current').length} قاربت الانتهاء أو انتهت · ${docs.filter(x => x.linkLabel === 'Unlinked').length} غير مرتبطة` : `${D.documents.length} documents · ${D.documents.filter(x => x.status !== 'Current').length} expiring or expired · ${docs.filter(x => x.linkLabel === 'Unlinked').length} unlinked`, docs, vaultDocOpen: !!vdoc, vd, closeVaultDoc: () => this.setState({ vaultDocId: null }), toastUpload: () => this.toast('Upload is simulated in this prototype.'),
       auditRows, auditFilters, toastAudit: () => { this.log('Exported audit log (CSV, signed)', role === 'insurer' ? 'Register' : 'Audit'); this.toast('Audit log exported as signed CSV.'); },
       activities, toastIA: () => this.toast('Further Insurance Authority rules and circulars are mapped as they are added. Consultation drafts are tracked, never treated as binding.'),
       toast: S.toast, hasToast: !!S.toast,
     };
+    return this.finish(OUT, ar);
   }
 }
 </script>
