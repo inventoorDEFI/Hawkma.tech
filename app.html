@@ -10,7 +10,7 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="./vendor/fonts/fonts.css">
-<script src="./hawkma-data.js?v=ar1"></script>
+<script src="./hawkma-data.js?v=c1"></script>
 <style>
   body { margin:0; background:#E9EBED; font-family:'IBM Plex Sans',sans-serif; color:#0B1B2E; }
   a { color:#7A5A12; text-decoration:none; } a:hover { color:#B8862B; }
@@ -1086,10 +1086,7 @@
               <a href="{{ c.srcL.href }}" target="_blank" rel="noopener" style="{{ c.srcL.style }}">{{ c.srcL.label }}</a>
             </div>
           </sc-for>
-          <div style="background:#FFFFFF; border:1px dashed #B8B0A0; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px">
-            <span style="display:flex; flex-direction:column; gap:3px"><span style="font-size:14px; font-weight:500">{{ lx.conPlanned }}</span><span style="font-size:12px; color:#5A6A78">{{ lx.conPlannedNote }}</span></span>
-            <span style="{{ lx.plannedStyle }}">{{ lx.plannedLbl }}</span>
-          </div>
+          
         </div>
       </sc-if>
 
@@ -2175,7 +2172,7 @@ class Component extends DCLogic {
       applyLabel: t('Applying for a licence', 'طلب ترخيص'), licLabel: t('Licensed', 'مرخّصة'),
       mockLabel: t('MOCK DATA', 'بيانات تجريبية'), mockChip: this.chip('#FCF1E3', '#B45309', { border: '1px dashed #B45309' }),
       supTitle: t('Supervision overview', 'نظرة رقابية عامة'),
-      supSub: t('Services for a licensed insurer. Live means grounded in a loaded source document; Planned means not yet built or not yet grounded.', 'خدمات لشركة تأمين مرخّصة. «متاح» يعني أنها مستندة إلى وثيقة مصدر محمّلة؛ و«مخطط» يعني أنها لم تُبنَ أو لم تُسند بعد.'),
+      supSub: t('Services for a licensed insurer. Live means grounded in a loaded source document.', 'خدمات لشركة تأمين مرخّصة. «متاح» يعني أنها مستندة إلى وثيقة مصدر محمّلة.'),
       services: D.services.map(x => ({ title: ar ? x.titleAr : x.title, desc: ar ? x.descAr : x.desc, status: x.status, statusStyle: svcStyle(x.status), srcL: x.src ? srcLink(x.src) : { show: false, href: '' }, hasGo: !!x.go, go: () => { if (x.go) this.go(x.go); }, openLabel: t('Open', 'فتح'),
         cardStyle: { background: '#FFFFFF', border: x.status === 'Planned' ? '1px dashed #B8B0A0' : '1px solid #E2E6E9', padding: '18px 20px', display: 'flex', flexDirection: 'column', gap: '10px' } })),
       usageTitle: t('USAGE THIS YEAR', 'الاستخدام هذا العام'), usageFilings: D.usage.filings, usageFilingsLbl: t('completed filings, ' + D.usage.year, 'تقريرًا رقابيًا مكتملًا، ' + D.usage.year),
@@ -2218,7 +2215,7 @@ class Component extends DCLogic {
       noUploadsLbl: t('No files uploaded in this session yet.', 'لم يُرفع أي ملف في هذه الجلسة بعد.'), upHead: [t('FILE', 'الملف'), t('SIZE', 'الحجم'), t('OBLIGATION', 'الالتزام'), t('UPLOADED', 'تاريخ الرفع'), t('BY', 'بواسطة')],
       connTitle: t('CONNECTIONS', 'الربط مع الأنظمة'), connSub: t('No live integration exists in this prototype.', 'لا يوجد ربط فعلي في هذا النموذج.'),
       connections: [[t('Core insurance system', 'نظام التأمين الأساسي'), t('Policies, members and premiums', 'الوثائق والأعضاء والأقساط')], [t('Claims system', 'نظام المطالبات'), t('Claims feed for the fraud indicator checks', 'تغذية المطالبات لفحص مؤشرات الاحتيال')], [t('Document store', 'مستودع المستندات'), t('Evidence files kept by the company', 'ملفات الأدلة المحفوظة لدى الشركة')]]
-        .map(([name, desc]) => ({ name, desc, status: t('Planned, not connected', 'مخطط، غير متصل'), style: this.chip('#FFFFFF', '#5A6A78', { border: '1px dashed #8FA2B0' }) })),
+        .map(([name, desc]) => ({ name, desc, status: t('Not connected', 'غير متصل'), style: this.chip('#FFFFFF', '#5A6A78', { border: '1px dashed #8FA2B0' }) })),
       setSub: licensed ? t('These fields drive which rules Hawkmatech maps to this fictional licensed insurer. Changing them re-runs the mapping and proposes changes for sign-off.', 'تحدد هذه الحقول القواعد التي تربطها حوكمتك بهذه الشركة المرخّصة الافتراضية. تغييرها يعيد الربط ويقترح تغييرات للاعتماد.') : I18.k165,
       setv: licensed ? { name: t('Rawabi Health Cooperative Insurance (fictional)', 'روابي للتأمين الصحي التعاوني (افتراضية)'), status: t('Licensed insurer (fictional, mock data)', 'شركة تأمين مرخّصة (افتراضية، بيانات تجريبية)'), type: t('Health cooperative insurance', 'تأمين صحي تعاوني') } : { name: I18.k167, status: I18.k170, type: I18.k172 },
     };
@@ -2277,7 +2274,7 @@ class Component extends DCLogic {
       pickApply: () => this.setMode('applying'), pickLic: () => this.setMode('licensed'),
       applyStyle: { display: 'flex', flexDirection: 'column', gap: '4px', textAlign: 'start', padding: '14px 16px', cursor: 'pointer', background: licensed ? '#FFFFFF' : '#F3EEE3', border: licensed ? '1px solid #D6DCE1' : '2px solid #B8862B', color: '#0B1B2E' },
       licStyle: { display: 'flex', flexDirection: 'column', gap: '4px', textAlign: 'start', padding: '14px 16px', cursor: 'pointer', background: licensed ? '#F3EEE3' : '#FFFFFF', border: licensed ? '2px solid #B8862B' : '1px solid #D6DCE1', color: '#0B1B2E' },
-      linesLbl: t('LINES OF BUSINESS', 'فروع التأمين'), linesNote: t('Recorded on the profile. Mapping rules by line of business is planned, not built.', 'تُسجَّل في الملف. ربط القواعد حسب فرع التأمين مخطط وغير منفّذ.'),
+      linesLbl: t('LINES OF BUSINESS', 'فروع التأمين'), linesNote: t('Recorded on the company profile.', 'تُسجَّل في ملف الشركة.'),
       lines: D.onboard.lines.map(([k, en, a]) => { const on = CO.lines.includes(k); return { label: ar ? a : en, toggle: () => setCo({ lines: on ? CO.lines.filter(x => x !== k) : CO.lines.concat(k) }),
         style: { fontSize: '13px', padding: '8px 14px', cursor: 'pointer', background: on ? '#0B1B2E' : '#FFFFFF', color: on ? '#FFFFFF' : '#0B1B2E', border: '1px solid ' + (on ? '#0B1B2E' : '#D6DCE1') } }; }),
       next1: () => { if (!String(CO.name).trim()) { this.toast(t('Enter the company name.', 'أدخل اسم الشركة.')); return; } this.log('Company setup confirmed: ' + CO.name, 'Session', 'System', 'insurer'); this.setState({ obStep: 2 }); },

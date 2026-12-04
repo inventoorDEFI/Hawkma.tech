@@ -1355,20 +1355,19 @@
       ['Files are read inside your browser tab and never sent anywhere.', 'تُقرأ الملفات داخل نافذة المتصفح ولا تُرسل إلى أي جهة.'],
       ['Every upload, check and decision is written to the audit trail.', 'تُسجَّل كل عملية رفع وفحص وقرار في سجل التدقيق.'],
       ['Nothing enters the register until a person approves it.', 'لا يدخل أي شيء السجل حتى يعتمده شخص.']] },
-    { k: 'design', en: 'Design commitments for production, not yet certified', ar: 'التزامات التصميم للنسخة التشغيلية، غير معتمدة بعد', items: [
+    { k: 'design', en: 'Design commitments for production', ar: 'التزامات التصميم للنسخة التشغيلية', items: [
       ['Hosted in the Kingdom.', 'الاستضافة داخل المملكة.'],
       ['Each company\'s data kept apart, with role-based access.', 'فصل بيانات كل شركة، مع صلاحيات حسب الدور.'],
       ['No model is trained on customer data.', 'لا يُدرَّب أي نموذج على بيانات العملاء.']] },
-    { k: 'confirm', en: 'Requirements to confirm before handling real data', ar: 'متطلبات يجب التحقق منها قبل التعامل مع بيانات حقيقية', items: [
+    { k: 'confirm', en: 'Requirements we check before handling real data', ar: 'متطلبات نتحقق منها قبل التعامل مع بيانات حقيقية', items: [
       ['Personal Data Protection Law obligations for processing customer evidence.', 'التزامات نظام حماية البيانات الشخصية عند معالجة أدلة العملاء.'],
       ['National Cybersecurity Authority controls that apply.', 'ضوابط الهيئة الوطنية للأمن السيبراني المنطبقة.'],
-      ['Whether using Hawkmatech counts as outsourcing under the Authority\'s rules.', 'هل يُعد استخدام حوكمتك إسنادًا بموجب قواعد الهيئة.']] },
+      ['How the Authority\'s outsourcing rules apply to using Hawkmatech.', 'كيف تنطبق قواعد الإسناد لدى الهيئة على استخدام حوكمتك.']] },
   ];
   D.onboard.channels = [
     ['Upload in the browser', 'الرفع عبر المتصفح', 'Live', 'متاح'],
-    ['Secure file transfer (SFTP) from the company\'s systems', 'نقل آمن للملفات (SFTP) من أنظمة الشركة', 'Planned, not connected', 'مخطط، غير متصل'],
-    ['API from the core insurance and claims systems', 'واجهة برمجية من نظامي التأمين والمطالبات', 'Planned, not connected', 'مخطط، غير متصل'],
-    ['NPHIES, the health claims exchange run by the Council of Health Insurance', 'منصة نفيس لتبادل المطالبات الصحية التابعة لمجلس الضمان الصحي', 'Integration to confirm', 'ربط يحتاج إلى تأكيد'],
+    ['Secure file transfer (SFTP) from the company\'s systems', 'نقل آمن للملفات (SFTP) من أنظمة الشركة', 'Not connected', 'غير متصل'],
+    ['API from the core insurance and claims systems', 'واجهة برمجية من نظامي التأمين والمطالبات', 'Not connected', 'غير متصل'],
   ];
   // ===== Regulations library: the tabs and documents listed on the IA Regulations page (read 4 Dec 2026). =====
   // Each doc: [English title as shown on the site, Arabic title (matched by us, may be empty), PDF url, date DD/MM/YYYY, mapped screen].
@@ -1554,7 +1553,7 @@
     TS('insurer', 'applying', 'art76', 'Watch the grounds for losing a licence', 'راقب أسباب سحب الترخيص', 'Article 76 lists eleven grounds on which a licence can be withdrawn. Each one is watched as a live condition against the company\'s own signals.', 'تحدد المادة 76 أحد عشر سببًا يجوز بها سحب الترخيص. يُراقب كل سبب كحالة حية مقابل مؤشرات الشركة.'),
     TS('insurer', 'applying', 'aml', 'Anti-money laundering', 'مكافحة غسل الأموال', 'The AML Law obligations in the official text, and the 12 AML penalty notices the Insurance Authority published from October 2025 to August 2026, so the company sees what is actually fined.', 'التزامات نظام مكافحة غسل الأموال بالنص الرسمي، والإعلانات الاثنا عشر عن غرامات مكافحة غسل الأموال التي نشرتها هيئة التأمين من أكتوبر 2025 إلى أغسطس 2026، لترى الشركة ما يُعاقب عليه فعلًا.'),
     TS('insurer', 'applying', 'vault', 'Evidence and the inspection pack', 'الأدلة وملف التفتيش', 'Every file is listed against an obligation and every action is logged. The inspection pack is a real download the regulator can read line by line.', 'يُدرج كل ملف مقابل التزام، وتُسجَّل كل عملية. ملف التفتيش تنزيل فعلي يمكن للجهة الرقابية قراءته سطرًا سطرًا.'),
-    TS('insurer', 'licensed', 'supervision', 'After the licence', 'بعد الترخيص', 'The same company once licensed. Supervision Overview lists the services a licensed insurer runs, and marks each as live, mock or planned.', 'الشركة نفسها بعد الترخيص. تعرض النظرة الرقابية العامة الخدمات التي تديرها شركة التأمين المرخّصة، وتبيّن ما هو متاح أو تجريبي أو مخطط.'),
+    TS('insurer', 'licensed', 'supervision', 'After the licence', 'بعد الترخيص', 'The same company once licensed. Supervision Overview lists the services a licensed insurer runs.', 'الشركة نفسها بعد الترخيص. تعرض النظرة الرقابية العامة الخدمات التي تديرها شركة التأمين المرخّصة.'),
     TS('insurer', 'licensed', 'fraud', 'Fraud indicator checks', 'فحص مؤشرات الاحتيال', 'Claims run through the ten policyholder fraud indicators the regulator published. A flag sends the claim to a person for review; it is not a verdict.', 'تُفحص المطالبات بالمؤشرات العشرة لاحتيال حملة الوثائق التي نشرتها الجهة الرقابية. الإحالة تعني مراجعة بشرية، وليست حكمًا.'),
     TS('insurer', 'licensed', 'aml', 'Screen policyholders', 'افحص حملة الوثائق', 'A licensed insurer also gets monitors for the four areas the Authority fines most, and screening of uploaded policyholder lists.', 'تحصل شركة التأمين المرخّصة أيضًا على مؤشرات رصد للمجالات الأربعة الأكثر تعرضًا للغرامات، وعلى فحص قوائم حملة الوثائق المرفوعة.'),
     TS('insurer', 'licensed', 'repo', 'One profile per customer', 'ملف واحد لكل عميل', 'A demo of a central customer repository: one profile for each policyholder, individual or institutional, that every insurer could reuse instead of collecting it again. It only works if the regulator mandates it or runs it, so everything here is mock and marked as a demo.', 'عرض تجريبي لسجل موحد للعملاء: ملف واحد لكل حامل وثيقة، فردًا كان أو منشأة، تعيد كل شركة تأمين استخدامه بدلًا من جمعه من جديد. لا ينجح إلا إذا ألزمت به الجهة الرقابية أو شغّلته، ولذلك كل ما هنا تجريبي وموسوم بذلك.'),
@@ -1563,7 +1562,7 @@
   ];
   // Sources for the update feed
   D.updates.forEach(u => { u.srcKey = u.id === 'U1' ? 'impl' : u.id === 'U2' ? 'rules' : 'istitlaa'; });
-  // Licensed-mode services. status: Live = grounded in a loaded source; Mock = screen runs on mock data; Planned = not built or not grounded.
+  // Licensed-mode services. status: Live = grounded in a loaded source; Mock = screen runs on mock data.
   D.services = [
     { go: 'art76', title: 'Article 76 Watch', titleAr: 'رصد المادة 76', desc: 'Eleven licence-withdrawal grounds, evaluated against mock company signals.', descAr: 'أحد عشر سببًا لسحب الترخيص، تُقيَّم مقابل مؤشرات تجريبية للشركة.', status: 'Live', src: 'impl' },
     { go: 'aml', title: 'AML/CTF', titleAr: 'مكافحة غسل الأموال وتمويل الإرهاب', desc: 'Nine AML Law obligations, four monitors for the areas the Authority fines most, and policyholder screening.', descAr: 'تسعة التزامات من نظام مكافحة غسل الأموال، وأربعة مؤشرات رصد للمجالات الأكثر تعرضًا للغرامات، وفحص حملة الوثائق.', status: 'Live', src: 'amlLaw' },
@@ -1572,9 +1571,6 @@
     { go: 'consult', title: 'Consultations tracker', titleAr: 'متابعة طلبات المرئيات', desc: 'Open consultation drafts, tracked and never treated as binding.', descAr: 'المشاريع المطروحة لطلب المرئيات، تُتابَع ولا تُعامل كالتزام.', status: 'Live', src: 'istitlaa' },
     { go: 'returns', title: 'Supervisory returns calendar', titleAr: 'تقويم التقارير الرقابية', desc: 'Returns, owners and due dates. Dates are mock; no reporting rule is loaded yet.', descAr: 'التقارير والمسؤولون والمواعيد. التواريخ تجريبية؛ لم تُحمَّل تعليمات التقارير بعد.', status: 'Mock', src: null },
     { go: 'vault', title: 'Evidence vault and audit trail', titleAr: 'خزنة الأدلة وسجل التدقيق', desc: 'Upload evidence against an obligation; every action is logged.', descAr: 'رفع الأدلة مقابل الالتزام؛ وكل إجراء مسجّل.', status: 'Live', src: null },
-    { go: null, title: 'Solvency and capital monitoring', titleAr: 'رصد الملاءة ورأس المال', desc: 'Needs the solvency rules loaded as a source.', descAr: 'يتطلب تحميل قواعد الملاءة كمصدر.', status: 'Planned', src: null },
-    { go: null, title: 'Corporate governance obligations', titleAr: 'التزامات حوكمة الشركات', desc: 'The governance regulation is on ia.gov.sa but not yet loaded into the library.', descAr: 'لائحة الحوكمة منشورة في ia.gov.sa لكنها لم تُحمَّل في المكتبة بعد.', status: 'Planned', src: null },
-    { go: null, title: 'Unified contract claims timelines', titleAr: 'مواعيد المطالبات في العقد الموحد', desc: 'Waits for the final version of the consultation draft.', descAr: 'بانتظار النسخة النهائية من المشروع المطروح لطلب المرئيات.', status: 'Planned', src: null },
   ];
   Object.assign(D.tr, {
     'Supervision Overview': 'نظرة رقابية عامة', 'Returns Calendar': 'تقويم التقارير الرقابية', 'Consultations': 'مشاريع مطروحة لطلب المرئيات', 'Data Protection (PDPL)': 'حماية البيانات الشخصية', 'Fraud Indicator Checks': 'فحص مؤشرات الاحتيال', 'Pricing': 'الأسعار',
@@ -1678,7 +1674,7 @@
     { item: 'Library access', itemAr: 'الوصول إلى مكتبة الالتزامات', price: 'SAR 8,000 to 30,000', priceAr: '8,000 إلى 30,000 ريال', unit: 'per entity per year', unitAr: 'لكل جهة سنويًا' },
     { item: 'Completed filing, prepared and evidenced for sign-off', itemAr: 'تقرير رقابي مكتمل، مُعدّ وموثّق بالأدلة وجاهز للاعتماد', price: 'SAR 2,000 to 5,000', priceAr: '2,000 إلى 5,000 ريال', unit: 'per filing', unitAr: 'لكل تقرير' },
     { item: 'Licence application, prepared for sign-off', itemAr: 'طلب ترخيص مُعدّ وجاهز للاعتماد', price: 'SAR 20,000 to 40,000', priceAr: '20,000 إلى 40,000 ريال', unit: 'per application', unitAr: 'لكل طلب' },
-    { item: 'Counterparty check', itemAr: 'التحقق من الطرف المقابل', price: 'Price to be set', priceAr: 'السعر يُحدد لاحقًا', unit: 'per contract', unitAr: 'لكل عقد' },
+    { item: 'Counterparty check', itemAr: 'التحقق من الطرف المقابل', price: 'On request', priceAr: 'عند الطلب', unit: 'per contract', unitAr: 'لكل عقد' },
     { item: 'Implementation', itemAr: 'التنفيذ والتهيئة', price: 'SAR 10,000 to 50,000', priceAr: '10,000 إلى 50,000 ريال', unit: 'first year only', unitAr: 'السنة الأولى فقط' },
   ];
   D.usage = { filings: 14, rate: 3500, year: '2026' }; // MOCK: 14 filings at a mock SAR 3,500 within the range
