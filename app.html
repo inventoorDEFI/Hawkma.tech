@@ -10,7 +10,7 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="./vendor/fonts/fonts.css">
-<script src="./hawkma-data.js?v=nav1"></script>
+<script src="./hawkma-data.js?v=demo1"></script>
 <style>
   body { margin:0; background:#E9EBED; font-family:'IBM Plex Sans',sans-serif; color:#0B1B2E; }
   a { color:#7A5A12; text-decoration:none; } a:hover { color:#B8862B; }
@@ -1614,7 +1614,7 @@ class Component extends DCLogic {
   // write to the audit trail of the signed-in profile (insurer keeps the main register trail)
   log(what, ob, source = 'Manual', role) { const r = role || this.state.role; const e = this.entry(what, ob, source, this.profile(r).user);
     if (r === 'insurer' || !r) this.setState(s => ({ audit: [e, ...s.audit] })); else this.setState(s => ({ roleAudit: Object.assign({}, s.roleAudit, { [r]: [e, ...s.roleAudit[r]] }) })); }
-  signInAs(key) { const P = this.profile(key); this.setState({ role: key, screen: key === 'insurer' ? 'onboard' : P.home, obStep: 1, drawerId: null, picker: false, vaultDocId: null, profileMenu: false, extract: null, exportState: null });
+  signInAs(key, mode) { if (key === 'insurer' && mode) this.setMode(mode); const P = this.profile(key); this.setState({ role: key, screen: key === 'insurer' ? 'onboard' : P.home, obStep: 1, drawerId: null, picker: false, vaultDocId: null, profileMenu: false, extract: null, exportState: null });
     this.log('Signed in as ' + P.role + (P.org !== P.role ? ' (' + P.org + ')' : ''), 'Session', 'System', key); }
   now() { const d = new Date(); return window.HAWKMA_DATA.today + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
   today() { return window.HAWKMA_DATA.today; }
@@ -2382,7 +2382,9 @@ class Component extends DCLogic {
       isDashboard: screen === 'dashboard', isRegister: screen === 'register', isReadiness: screen === 'readiness', isUpdates: screen === 'updates', isVault: screen === 'vault', isAudit: screen === 'audit', isSettings: screen === 'settings', isMarket: screen === 'market', mk, isCounterparty: screen === 'counterparty', cp, isRecon: screen === 'recon', rc, isArt76: screen === 'art76', w,
       lx, gx, up, am, lb, rp, isRepo: screen === 'repo', isLibrary: screen === 'library', isAml: screen === 'aml', isSupervision: screen === 'supervision', isReturns: screen === 'returns', isConsult: screen === 'consult', isPdpl: screen === 'pdpl', isFraud: screen === 'fraud', isPricing: screen === 'pricing',
       P, isInsurer: role === 'insurer', profileMenu: S.profileMenu, toggleProfileMenu: () => this.setState(s => ({ profileMenu: !s.profileMenu })),
-      profileCards: D.profiles.map(x => Object.assign({}, x, { alt: ar ? x.role : x.roleAr, signIn: () => this.signInAs(x.key) })),
+      profileCards: [].concat.apply([], D.profiles.map(x => x.key !== 'insurer' ? [Object.assign({}, x, { alt: ar ? x.role : x.roleAr, signIn: () => this.signInAs(x.key) })] : [
+        Object.assign({}, x, { role: 'Insurer, applying for a licence', alt: '', signIn: () => this.signInAs('insurer', 'applying') }),
+        Object.assign({}, x, { role: 'Insurer, already licensed', alt: '', org: D.licensed.org, mark: D.licensed.mark, email: 'rand@rawabihealth.demo', blurb: 'Supervisory returns, Article 76 watch, data protection, AML and fraud checks.', signIn: () => this.signInAs('insurer', 'licensed') })])),
       switchTo: D.profiles.filter(x => x.key !== role).map(x => Object.assign({}, x, { signIn: () => this.signInAs(x.key) })),
       signOut: () => { this.log('Signed out', 'Session', 'System'); this.setState({ screen: 'signin', role: null, profileMenu: false, drawerId: null, vaultDocId: null }); },
       todayBoth: ar ? (() => { const AM = { Jan: 'يناير', Feb: 'فبراير', Mar: 'مارس', Apr: 'أبريل', May: 'مايو', Jun: 'يونيو', Jul: 'يوليو', Aug: 'أغسطس', Sep: 'سبتمبر', Oct: 'أكتوبر', Nov: 'نوفمبر', Dec: 'ديسمبر' }; const [d, m, y] = D.today.split(' '); return '\u2067' + d + ' ' + AM[m] + ' ' + y + 'م · ' + D.market.gToHijri(Date.parse(D.today + ' UTC')).replace('H', 'هـ') + '\u2069'; })() : D.today + ' · ' + D.market.gToHijri(Date.parse(D.today + ' UTC')),

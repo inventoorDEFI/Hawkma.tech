@@ -595,7 +595,7 @@
     'Clear': 'سليم', 'Watch': 'تحت المراقبة', 'At risk': 'معرّض للخطر', 'Needs input': 'يحتاج مدخلات',
     'Expiry date valid in source register': 'تاريخ الانتهاء ساري في السجل المصدر', 'Expiry within 90 days': 'ينتهي خلال 90 يوماً', 'Expiry date not readable': 'تاريخ الانتهاء غير مقروء', 'Verification required': 'يتطلب التحقق', 'Printed expiry is after today': 'تاريخ الانتهاء المطبوع بعد اليوم', 'Printed expiry has passed': 'تاريخ الانتهاء المطبوع قد مضى', 'Expiry not readable': 'تاريخ الانتهاء غير مقروء', 'Expires within 90 days': 'ينتهي خلال 90 يوماً',
     'Cedant': 'شركة مُسنِدة', 'Retrocessionaire': 'معيد إسناد', 'Reinsurance broker': 'وسيط إعادة تأمين',
-    'Insurer': 'شركة تأمين', 'Reinsurer': 'شركة إعادة تأمين', 'Foreign branch': 'فرع أجنبي', 'Broker': 'وسيط تأمين', 'Digital broker': 'وسيط تأمين رقمي',
+    'Insurer': 'شركة تأمين', 'Reinsurer': 'شركة إعادة تأمين', 'Insurer, applying for a licence': 'شركة تأمين قبل الترخيص', 'Insurer, already licensed': 'شركة تأمين مرخّصة', 'Supervisory returns, Article 76 watch, data protection, AML and fraud checks.': 'التقارير الرقابية، ورصد المادة 76، وحماية البيانات، ومكافحة غسل الأموال، وفحص مؤشرات الاحتيال.', 'Foreign branch': 'فرع أجنبي', 'Broker': 'وسيط تأمين', 'Digital broker': 'وسيط تأمين رقمي',
     'Agency': 'وكالة تأمين', 'Loss adjuster': 'تسوية الخسائر', 'Claims administrator': 'إدارة المطالبات', 'Actuarial': 'خدمات اكتوارية', 'Consultancy': 'استشارات تأمينية',
     'Licensing': 'الترخيص', 'Market Conduct': 'السلوك في السوق', 'Supervision': 'الإشراف', 'Technology Environment': 'البيئة التقنية',
     'Information Accuracy': 'دقة المعلومات', 'Confidentiality': 'السرية', 'Client Rights': 'حقوق العملاء', 'Insurtech Rules': 'قواعد التقنية المالية التأمينية', 'IA': 'الهيئة',
