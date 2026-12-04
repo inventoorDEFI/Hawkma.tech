@@ -19,7 +19,11 @@
    "chunk_id": "ia_implementing_regulations#49",
    "quote": "يجب ألا تتجاوز مدة تسوية مطالبات الأفراد المغطاة خمسة عشر يوماً من تاريخ استلام المطالبة مكتملة المستندات",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "insurer",
+    "lines": null
+   }
   },
   {
    "id": "OB-002",
@@ -38,7 +42,11 @@
    "chunk_id": "ia_implementing_regulations#49",
    "quote": "ويجب ألا تتجاوز مدة تسوية مطالبات الشركات خمسة وأربعين يوماً بعد استلام جميع المستندات اللازمة وتقرير مقدر الخسائر",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "insurer",
+    "lines": null
+   }
   },
   {
    "id": "OB-003",
@@ -57,7 +65,11 @@
    "chunk_id": "ia_implementing_regulations#49",
    "quote": "وإذا زادت مدة تسوية المطالبات عن ذلك يشعر المراقب النظامي مع ذكر مبررات التأخير",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "insurer",
+    "lines": null
+   }
   },
   {
    "id": "OB-004",
@@ -76,7 +88,16 @@
    "chunk_id": "ia_implementing_regulations#48",
    "quote": "على الشركة تكوين إدارة لتسوية المطالبات، ووضع إجراءات محددة لاستقبال مطالبات العملاء ودراستها وإنهائها",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "insurer",
+    "lines": null,
+    "judge": {
+     "when": "outsource",
+     "ar": "تسندون جزءاً من المطالبات لطرف ثالث: هل تكفي إدارة الطرف الثالث لتحقيق شرط «تكوين إدارة لتسوية المطالبات»؟",
+     "en": "You outsource part of claims handling: does the TPA arrangement satisfy the 'claims department' requirement?"
+    }
+   }
   },
   {
    "id": "OB-005",
@@ -95,7 +116,11 @@
    "chunk_id": "ia_market_code_of_conduct#142",
    "quote": "الإقرار للمؤمن له بتلقي المطالبة وإشعار العميل بأية معلومات ومستندات ناقصة خلال سبعة (٧) أيام من تلقي نموذج المطالبة",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "insurer",
+    "lines": null
+   }
   },
   {
    "id": "OB-006",
@@ -114,7 +139,11 @@
    "chunk_id": "ia_market_code_of_conduct#142",
    "quote": "تبليغ المؤمن له بالتقدم الحاصل في المطالبات المستلمة، على الأقل كل خمسة عشر (١٥) يوما",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "insurer",
+    "lines": null
+   }
   },
   {
    "id": "OB-007",
@@ -133,7 +162,11 @@
    "chunk_id": "ia_market_code_of_conduct#142",
    "quote": "تعيين خبير معاينة أو مقدر الخسائر إذا كان ذلك ضرورياً، وإشعار العميل بهذا التعيين خلال ثلاث (٣) أيام عمل",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "insurer",
+    "lines": null
+   }
   },
   {
    "id": "OB-008",
@@ -152,7 +185,11 @@
    "chunk_id": "ia_market_code_of_conduct#142",
    "quote": "إشعار العميل كتابياً بقبول أو رفض المطالبة فوراً بعد استكمال البحث",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "insurer",
+    "lines": null
+   }
   },
   {
    "id": "OB-009",
@@ -171,7 +208,11 @@
    "chunk_id": "ia_market_code_of_conduct#142",
    "quote": "إجراء تحقيق مقبول في المطالبات خلال مدة زمنية لا تتجاوز عشرة (١٠) أيام للأفراد",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "insurer",
+    "lines": null
+   }
   },
   {
    "id": "OB-010",
@@ -190,7 +231,13 @@
    "chunk_id": "ia_motor_compulsory_unified_policy#161",
    "quote": "تلتزم الشركة عند استلام أي مطالبة بأن تزوِّد مقدمها بما يُفيد استلامها للمطالبة، وإعلامه بأي نواقص خلال ثلاثة أيام عمل (للأفراد",
    "source_url": "https://rulebook.sama.gov.sa/ar/الوثيقة-الموحدة-للتأمين-الإلزامي-على-المركبات",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "insurer",
+    "lines": [
+     "motor"
+    ]
+   }
   },
   {
    "id": "OB-011",
@@ -209,7 +256,13 @@
    "chunk_id": "ia_motor_compulsory_unified_policy#161",
    "quote": "تلتزم الشركة بتسوية المطالبات بكل نزاهة وعدالة دون أي مساومة خلال مدة أقصاها خمسة عشر يوم عمل (للأفراد",
    "source_url": "https://rulebook.sama.gov.sa/ar/الوثيقة-الموحدة-للتأمين-الإلزامي-على-المركبات",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "insurer",
+    "lines": [
+     "motor"
+    ]
+   }
   },
   {
    "id": "OB-012",
@@ -228,7 +281,13 @@
    "chunk_id": "ia_motor_compulsory_unified_policy#161",
    "quote": "تلتزم الشركة بإبلاغ مقدم المطالبة بقرار قبول أو رفض المطالبة خلال مدة لا تتجاوز خمسة أيام عمل من تاريخ استلام المطالبة مكتملة المستندات",
    "source_url": "https://rulebook.sama.gov.sa/ar/الوثيقة-الموحدة-للتأمين-الإلزامي-على-المركبات",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "insurer",
+    "lines": [
+     "motor"
+    ]
+   }
   },
   {
    "id": "OB-013",
@@ -247,7 +306,13 @@
    "chunk_id": "ia_motor_compulsory_unified_policy#162",
    "quote": "تزويد مقدم المطالبة بأسباب الرفض الكلي أو الجزئي",
    "source_url": "https://rulebook.sama.gov.sa/ar/الوثيقة-الموحدة-للتأمين-الإلزامي-على-المركبات",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "insurer",
+    "lines": [
+     "motor"
+    ]
+   }
   },
   {
    "id": "OB-014",
@@ -266,7 +331,11 @@
    "chunk_id": "ia_implementing_regulations#50",
    "quote": "يجب على الشركة وأصحاب المهن الحرة الرد على شكاوى العملاء في مدة أقصاها خمسة عشر يوما",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "all",
+    "lines": null
+   }
   },
   {
    "id": "OB-015",
@@ -285,7 +354,11 @@
    "chunk_id": "ia_implementing_regulations#50",
    "quote": "وتعد الشركة تقارير نصف سنوية بالشكاوى المتوقع إحالتها للقضاء، وترفع إلى لجنة المراجعة",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "all",
+    "lines": null
+   }
   },
   {
    "id": "OB-016",
@@ -304,7 +377,11 @@
    "chunk_id": "ia_market_code_of_conduct#147",
    "quote": "تسوية الشكاوي بطريقة سريعة وعادلة خلال (١٠) أيام عمل من تلقي الشكوى",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "all",
+    "lines": null
+   }
   },
   {
    "id": "OB-017",
@@ -323,7 +400,11 @@
    "chunk_id": "ia_market_code_of_conduct#147",
    "quote": "شرح آلية رفع وتقديم الشكوى أو المطالبة إلى اللجان المشكلة بموجب المادة (٢٠) من نظام مراقبة شركات التأمين التعاوني",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "all",
+    "lines": null
+   }
   },
   {
    "id": "OB-018",
@@ -342,7 +423,11 @@
    "chunk_id": "ia_implementing_regulations#57",
    "quote": "يجب أن تكون وثيقة التأمين مكتوبة بخط واضح ولغة يسهل فهمها من عامة الناس",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "insurer",
+    "lines": null
+   }
   },
   {
    "id": "OB-019",
@@ -361,7 +446,11 @@
    "chunk_id": "ia_market_code_of_conduct#110",
    "quote": "أن تكون مكتوبة باللغة العربية مع إمكانية توفيرها باللغة الانكليزية بناءً على طلب العميل",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "insurer",
+    "lines": null
+   }
   },
   {
    "id": "OB-020",
@@ -380,7 +469,11 @@
    "chunk_id": "ia_market_code_of_conduct#126",
    "quote": "قبل قبول طلب الحصول على وثيقة تأمين، يجب أن تزود الشركات العملاء بناءً على طلبهم بالأحكام والشروط الأساسية للمنتج والخدمة التي سيتم شراؤها",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "all",
+    "lines": null
+   }
   },
   {
    "id": "OB-021",
@@ -399,7 +492,11 @@
    "chunk_id": "ia_implementing_regulations#58",
    "quote": "يُزوﱠد العميل بإشعار تغطية مؤقت حتى يتم إصدار الوثيقة ويُزوﱠد العميل بنسخة منها خلال ثلاثين يوماً من تاريخ بداية التغطية",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "insurer",
+    "lines": null
+   }
   },
   {
    "id": "OB-022",
@@ -418,7 +515,11 @@
    "chunk_id": "ia_market_code_of_conduct#150",
    "quote": "يجب على الشركات إشعار العميل بتاريخ تجديد أو انتهاء وثيقة التأمين قبل وقت كافِ ليتمكن العميل من التجديد أو الحصول على تغطية من شركة أخرى",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "insurer",
+    "lines": null
+   }
   },
   {
    "id": "OB-023",
@@ -437,7 +538,13 @@
    "chunk_id": "ia_motor_compulsory_unified_policy#165",
    "quote": "ويجب على الشركة إشعار المؤمَّن له قبل موعد تاريخ انتهاء الوثيقة بعشرين يوم عمل",
    "source_url": "https://rulebook.sama.gov.sa/ar/الوثيقة-الموحدة-للتأمين-الإلزامي-على-المركبات",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "insurer",
+    "lines": [
+     "motor"
+    ]
+   }
   },
   {
    "id": "OB-024",
@@ -456,7 +563,11 @@
    "chunk_id": "ia_implementing_regulations#59",
    "quote": "لا يجوز للشركة إلغاء التأمين ساري المفعول، ما لم تنص وثيقة التأمين على حق الشركة في ذلك",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "insurer",
+    "lines": null
+   }
   },
   {
    "id": "OB-025",
@@ -475,7 +586,11 @@
    "chunk_id": "ia_implementing_regulations#59",
    "quote": "وأن يكون الحد الأدنی للمهلة المعطاة للمؤمَّن له ثلاثين يوما",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "insurer",
+    "lines": null
+   }
   },
   {
    "id": "OB-026",
@@ -494,7 +609,11 @@
    "chunk_id": "ia_market_code_of_conduct#149",
    "quote": "يجب دفع المبالغ المستحقة للعملاء نتيجة لإلغاء وثيقة التأمين بدون تأخير غير مبرر",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "insurer",
+    "lines": null
+   }
   },
   {
    "id": "OB-027",
@@ -513,7 +632,13 @@
    "chunk_id": "ia_motor_compulsory_unified_policy#163",
    "quote": "وذلك خلال ثلاثة أيام عمل من تاريخ علم الشركة بحدوث أي من الحالات المذكورة في مقدمة الفقرة",
    "source_url": "https://rulebook.sama.gov.sa/ar/الوثيقة-الموحدة-للتأمين-الإلزامي-على-المركبات",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "insurer",
+    "lines": [
+     "motor"
+    ]
+   }
   },
   {
    "id": "OB-028",
@@ -532,7 +657,11 @@
    "chunk_id": "ia_implementing_regulations#61",
    "quote": "يجب أن يكون لدى الشركة أسباب مقنعة لعدم قبول التأمين أو إلغائه أو عدم تجديده",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "insurer",
+    "lines": null
+   }
   },
   {
    "id": "OB-029",
@@ -551,7 +680,11 @@
    "chunk_id": "ia_implementing_regulations#54",
    "quote": "فيجب التعامل  مع المطالبة وفقاً للإجراءات الواردة في اللائحة المطبقة على مطالبات العملاء الآخرين وبدون معاملة تفضيلية",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "insurer",
+    "lines": null
+   }
   },
   {
    "id": "OB-030",
@@ -570,7 +703,11 @@
    "chunk_id": "ia_implementing_regulations#39",
    "quote": "تكوين إدارة للرقابة النظامية أو تعيين مراقب نظامي للتحقق من الالتزام بتطبيق الأنظمة والتعليمات",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "insurer",
+    "lines": null
+   }
   },
   {
    "id": "OB-031",
@@ -589,7 +726,11 @@
    "chunk_id": "ia_implementing_regulations#42",
    "quote": "على الشركة وأصحاب المهن الحرة وضع وتطبيق إجراءات مكتوبة للرقابة الداخلية",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "all",
+    "lines": null
+   }
   },
   {
    "id": "OB-032",
@@ -608,7 +749,11 @@
    "chunk_id": "ia_market_code_of_conduct#98",
    "quote": "يجب أن تحتفظ الشركات بسجلات ملائمة لإثبات التزامها بهذه اللائحة",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "all",
+    "lines": null
+   }
   },
   {
    "id": "OB-033",
@@ -627,7 +772,16 @@
    "chunk_id": "ia_market_code_of_conduct#106",
    "quote": "يجب ألا تُفصح لأي طرف ثالث دون تصريح مسبق من المؤسسة",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "all",
+    "lines": null,
+    "judge": {
+     "when": "digital",
+     "ar": "البيع الرقمي يمرّر بيانات العملاء عبر منصات ومزودين: حدّدوا أي مشاركة تحتاج تصريحاً مسبقاً.",
+     "en": "Digital sales pass customer data through platforms and vendors: decide which sharing needs prior approval."
+    }
+   }
   },
   {
    "id": "OB-034",
@@ -646,12 +800,21 @@
    "chunk_id": "ia_implementing_regulations#29",
    "quote": "على وسيط التأمين ووكيل التأمين واستشاري التأمين تقديم المشورة التأمينية السليمة للمؤمَّن لهم",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "all",
+    "lines": null,
+    "judge": {
+     "when": "insurer",
+     "ar": "النص يخاطب الوسيط والوكيل، لكنكم تبيعون عبر وكلاء متعاقدين: قرروا هل تتابعونه تعاقدياً.",
+     "en": "The text addresses brokers and agents, but you sell through contracted agents: decide whether to track it contractually."
+    }
+   }
   },
   {
    "id": "OB-035",
-   "title_ar": "التحقق من إفصاح الوسطاء عن العمولات للعميل عند البيع",
-   "title_en": "Check brokers disclose all commissions at point of sale",
+   "title_ar": "إفصاح الوسيط أو الوكيل للعميل عند البيع عن كافة العمولات",
+   "title_en": "Broker/agent discloses all commissions to the customer at point of sale",
    "cat": "intermediaries",
    "owner": "NA",
    "due": "Continuous",
@@ -665,7 +828,134 @@
    "chunk_id": "ia_market_code_of_conduct#130",
    "quote": "يجب على شركات المهن الحرة التي ترتب عقد التأمين الإفصاح للعميل عند البيع عن كافة العمولات",
    "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
-   "verified": true
+   "verified": true,
+   "applicability": {
+    "addressee": "intermediary",
+    "lines": null
+   }
+  },
+  {
+   "id": "OB-036",
+   "title_ar": "حماية وادخار: مهلة 21 يوماً على الأقل لمراجعة الوثيقة بعد تسليمها",
+   "title_en": "Protection & savings: free-look period of at least 21 days",
+   "cat": "disclosure",
+   "owner": "TQ",
+   "due": "Continuous",
+   "status": "pending",
+   "risk": "High",
+   "beneficiary": true,
+   "evidence": null,
+   "reg_id": "ia_market_code_of_conduct",
+   "reg_title": "اللائحة التنظيمية لسلوكيات سوق التأمين",
+   "article": "الفقرة 26",
+   "chunk_id": "ia_market_code_of_conduct#115",
+   "quote": "يجب أن تنص كل وثيقة تأمين تغطي \"تأمين الحماية والادخار\" على مدة زمنية للنظر في الوثيقة قدرها ٢١ يوماً على الأقل",
+   "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
+   "verified": true,
+   "applicability": {
+    "addressee": "all",
+    "lines": [
+     "pns"
+    ]
+   }
+  },
+  {
+   "id": "OB-037",
+   "title_ar": "حماية وادخار: استكمال نموذج تقصي حقائق العميل وتوقيعه",
+   "title_en": "Protection & savings: complete and sign a customer fact-find",
+   "cat": "fair",
+   "owner": "TQ",
+   "due": "Continuous",
+   "status": "pending",
+   "risk": "Medium",
+   "beneficiary": true,
+   "evidence": null,
+   "reg_id": "ia_market_code_of_conduct",
+   "reg_title": "اللائحة التنظيمية لسلوكيات سوق التأمين",
+   "article": "الفقرة 39",
+   "chunk_id": "ia_market_code_of_conduct#129",
+   "quote": "يجب على الشركات التي تقوم ببيع وثائق تأمين الحماية والادخار أن تستكمل نموذج تقصي حقائق العميل",
+   "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
+   "verified": true,
+   "applicability": {
+    "addressee": "all",
+    "lines": [
+     "pns"
+    ]
+   }
+  },
+  {
+   "id": "OB-038",
+   "title_ar": "حماية وادخار: متخصص مخاطر مستقل لهذا الفرع",
+   "title_en": "Protection & savings: dedicated risk specialist for the line",
+   "cat": "governance",
+   "owner": "NA",
+   "due": "Continuous",
+   "status": "pending",
+   "risk": "Medium",
+   "beneficiary": false,
+   "evidence": null,
+   "reg_id": "ia_implementing_regulations",
+   "reg_title": "اللائحة التنفيذية لنظام مراقبة شركات التأمين التعاوني",
+   "article": "المادة الحادية والعشرون",
+   "chunk_id": "ia_implementing_regulations#26",
+   "quote": "تعيين متخصص في إدارة المخاطر لفرع تأمين الحماية والادخار مستقل عن الفروع الأخرى",
+   "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
+   "verified": true,
+   "applicability": {
+    "addressee": "insurer",
+    "lines": [
+     "pns"
+    ]
+   }
+  },
+  {
+   "id": "OB-039",
+   "title_ar": "حماية وادخار: بيان سنوي لكل عميل",
+   "title_en": "Protection & savings: annual statement to each customer",
+   "cat": "disclosure",
+   "owner": "TQ",
+   "due": "2027-01-31",
+   "status": "pending",
+   "risk": "Medium",
+   "beneficiary": true,
+   "evidence": null,
+   "reg_id": "ia_market_code_of_conduct",
+   "reg_title": "اللائحة التنظيمية لسلوكيات سوق التأمين",
+   "article": "الفقرة 60",
+   "chunk_id": "ia_market_code_of_conduct#151",
+   "quote": "بالنسبة لكافة وثائق تأمين الحماية والادخار، يجب أن تقدم شركات التأمين بياناً سنوياً للعملاء",
+   "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
+   "verified": true,
+   "applicability": {
+    "addressee": "insurer",
+    "lines": [
+     "pns"
+    ]
+   }
+  },
+  {
+   "id": "OB-040",
+   "title_ar": "وسطاء ووكلاء: تقديم البيانات والتقارير نصف السنوية إلى الجهة الرقابية",
+   "title_en": "Brokers/agents: semi-annual statements to the supervisor",
+   "cat": "intermediaries",
+   "owner": "NA",
+   "due": "2026-12-31",
+   "status": "pending",
+   "risk": "Medium",
+   "beneficiary": false,
+   "evidence": null,
+   "reg_id": "ia_implementing_regulations",
+   "reg_title": "اللائحة التنفيذية لنظام مراقبة شركات التأمين التعاوني",
+   "article": "المادة الرابعة والسبعون",
+   "chunk_id": "ia_implementing_regulations#80",
+   "quote": "على وسيط التأمين ووكيل التأمين أن يقدما إلى المؤسسة البيانات والتقارير الآتية",
+   "source_url": "https://rulebook.sama.gov.sa/ar/entiresection/5899",
+   "verified": true,
+   "applicability": {
+    "addressee": "intermediary",
+    "lines": null
+   }
   }
  ]
 }

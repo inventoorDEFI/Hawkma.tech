@@ -1,0 +1,301 @@
+{
+ "_note": "Prepared answers for the front-end 'Know your rights' demo. Every quote is located verbatim in data/corpus and every number in answer_ar is checked against the cited quotes by scripts/build_static.py (build fails otherwise). Answers were taken from the recorded model runs in docs/runs where correct and corrected where wrong (e.g. the recorded answer said 54 days and cited the motor policy for the 15/45-day deadlines; the deadlines come from Implementing Regulations Art. 44).",
+ "items": [
+  {
+   "id": "late-claim",
+   "q_ar": "مطالبتي متأخرة، وش حقوقي؟",
+   "q_en": "My claim is late. What are my rights?",
+   "icon": "clock",
+   "keywords": [
+    "متاخر",
+    "تاخر",
+    "تاخير",
+    "طولت",
+    "تسويه",
+    "مطالبتي",
+    "مطالبه",
+    "تعويض",
+    "late",
+    "delay",
+    "claim"
+   ],
+   "answer_ar": "إذا كنت فرداً، يجب أن تُسوّى مطالبتك خلال 15 يوماً من تاريخ استلام الشركة لها مكتملة المستندات. يجوز للشركة تمديد المدة 15 يوماً أخرى فقط مع إشعار المراقب النظامي (مسؤول الالتزام). مطالبات الشركات حدها 45 يوماً بعد اكتمال المستندات وتقرير مقدر الخسائر.\nوخلال الانتظار يجب أن تبلغك الشركة بتقدم مطالبتك كل 15 يوماً على الأقل.",
+   "answer_en": "If you are an individual, your claim must be settled within 15 days of the insurer receiving it with complete documents. The insurer may extend this by another 15 days only if it notifies its compliance officer. Corporate claims: 45 days after complete documents and the loss adjuster's report.\nWhile you wait, the insurer must update you on your claim at least every 15 days.",
+   "tip_ar": "احسب المدة من تاريخ اكتمال مستنداتك، لا من تاريخ الحادث. اطلب من الشركة تأكيد هذا التاريخ كتابياً.",
+   "tip_en": "The clock starts when your documents are complete, not on the accident date. Ask the insurer to confirm that date in writing.",
+   "sources": [
+    {
+     "reg": "ia_implementing_regulations",
+     "quote": "يجب ألا تتجاوز مدة تسوية مطالبات الأفراد المغطاة خمسة عشر يوماً من تاريخ استلام المطالبة مكتملة المستندات، ويجوز تمديد المدة خمسة عشر يوماً أخرى مع إشعار المراقب النظامي بذلك، ويجب ألا تتجاوز مدة تسوية مطالبات الشركات خمسة وأربعين يوماً بعد استلام جميع المستندات اللازمة وتقرير مقدر الخسائر"
+    },
+    {
+     "reg": "ia_market_code_of_conduct",
+     "quote": "تبليغ المؤمن له بالتقدم الحاصل في المطالبات المستلمة، على الأقل كل خمسة عشر (١٥) يوماً"
+    }
+   ],
+   "complaint": true
+  },
+  {
+   "id": "motor-claim-timeline",
+   "q_ar": "عندي حادث سيارة، متى يردون على مطالبتي؟",
+   "q_en": "I had a car accident. When must they respond to my claim?",
+   "icon": "car",
+   "keywords": [
+    "حادث",
+    "سياره",
+    "سيارتي",
+    "مركبه",
+    "مركبتي",
+    "متي",
+    "يردون",
+    "نواقص",
+    "استلام",
+    "accident",
+    "car",
+    "motor"
+   ],
+   "answer_ar": "في تأمين المركبات الإلزامي تمر مطالبتك بثلاث مدد:\n• خلال 3 أيام عمل: تؤكد الشركة استلام مطالبتك وتبلغك بأي مستندات ناقصة (9 أيام عمل إذا كان مقدم المطالبة شخصاً اعتبارياً).\n• خلال 5 أيام عمل من اكتمال المستندات: تبلغك بقرار القبول أو الرفض.\n• خلال 15 يوم عمل للأفراد (45 يوم عمل للشخص الاعتباري): تُسوّى المطالبة بنزاهة ودون أي مساومة.",
+   "answer_en": "Under compulsory motor insurance your claim has three deadlines:\n• Within 3 working days: the insurer acknowledges your claim and tells you about any missing documents (9 working days for a legal person).\n• Within 5 working days of complete documents: it tells you whether the claim is accepted or rejected.\n• Within 15 working days for individuals (45 for a legal person): the claim is settled fairly and without haggling.",
+   "tip_ar": "«دون أي مساومة» جزء من النص: لا يحق للشركة الضغط عليك لقبول مبلغ أقل.",
+   "tip_en": "\"Without any haggling\" is part of the text: the insurer may not pressure you into accepting less.",
+   "sources": [
+    {
+     "reg": "ia_motor_compulsory_unified_policy",
+     "quote": "تلتزم الشركة عند استلام أي مطالبة بأن تزوِّد مقدمها بما يُفيد استلامها للمطالبة، وإعلامه بأي نواقص خلال ثلاثة أيام عمل (للأفراد) وتسعة أيام عمل (للشخص الاعتباري) من تاريخ استلام المطالبة"
+    },
+    {
+     "reg": "ia_motor_compulsory_unified_policy",
+     "quote": "تلتزم الشركة بإبلاغ مقدم المطالبة بقرار قبول أو رفض المطالبة خلال مدة لا تتجاوز خمسة أيام عمل من تاريخ استلام المطالبة مكتملة المستندات"
+    },
+    {
+     "reg": "ia_motor_compulsory_unified_policy",
+     "quote": "تلتزم الشركة بتسوية المطالبات بكل نزاهة وعدالة دون أي مساومة خلال مدة أقصاها خمسة عشر يوم عمل (للأفراد) وخمسة وأربعين يوم عمل (للشخص الاعتباري) من تاريخ استلام المطالبة مكتملة المستندات"
+    }
+   ],
+   "complaint": true
+  },
+  {
+   "id": "motor-rejected",
+   "q_ar": "رفضوا مطالبة السيارة، لازم يعطوني السبب؟",
+   "q_en": "My car claim was rejected. Do they have to tell me why?",
+   "icon": "x",
+   "keywords": [
+    "رفض",
+    "رفضوا",
+    "مرفوض",
+    "مرفوضه",
+    "السبب",
+    "سبب",
+    "اسباب",
+    "ليش",
+    "rejected",
+    "reason",
+    "denied"
+   ],
+   "answer_ar": "نعم. إذا رُفضت مطالبتك كلياً أو جزئياً فالشركة ملزمة بأن:\n• تعطيك أسباب الرفض.\n• تبلغك بحقك في تقديم شكوى أو رفع دعواك إلى لجان الفصل في المنازعات والمخالفات التأمينية.\n• تعطيك نسخة من المستندات التي بنت عليها قرارها إذا طلبتها.\nوفي كل أنواع التأمين يجب أن يصلك قرار القبول أو الرفض خطياً مع الأسباب.",
+   "answer_en": "Yes. If your claim is rejected fully or partly, the insurer must:\n• give you the reasons for the rejection;\n• tell you that you can complain or take your case to the Insurance Disputes and Violations Committees;\n• give you a copy of the documents behind its decision if you ask.\nFor every line of insurance, acceptance or rejection must reach you in writing with the reasons.",
+   "tip_ar": "اطلب نسخة المستندات المؤيدة للقرار كتابياً، فهي حق لك متى طلبتها.",
+   "tip_en": "Ask in writing for the documents behind the decision; you are entitled to them on request.",
+   "sources": [
+    {
+     "reg": "ia_motor_compulsory_unified_policy",
+     "quote": "أما عند رفض المطالبة جزئياً أو كلياً فإن الشركة تلتزم بالآتي :\nأ. تزويد مقدم المطالبة بأسباب الرفض الكلي أو الجزئي.\nب. إبلاغ مقدم المطالبة بإمكانية تقديم شكوى عن طريق موقع ساما تهتم  (Samacares.sa) أو تقديم دعواه إلى لجان الفصل في المنازعات والمخالفات التأمينية للنّظر فيها من قِبل تلك اللجان.\nج. تزويد مقدم المطالبة بنسخة من الوثائق والمستندات المؤيدة لقرارالشركة في حال طَلبِ مقدم المطالبة ذلك من الشركة."
+    },
+    {
+     "reg": "ia_market_code_of_conduct",
+     "quote": "إشعار العميل، خطياً، ما إذا كانت الشكوى أو المطالبة مقبولة أو مرفوضة، والأسباب الداعية لذلك وأي تعويض معروض على العميل"
+    }
+   ],
+   "complaint": true
+  },
+  {
+   "id": "complaint-no-reply",
+   "q_ar": "اشتكيت على الشركة وما ردّوا علي",
+   "q_en": "I complained to the insurer and got no reply",
+   "icon": "chat",
+   "keywords": [
+    "اشتكيت",
+    "شكوي",
+    "شكوتي",
+    "شكاوي",
+    "ردوا",
+    "يردون",
+    "رد",
+    "complaint",
+    "complained",
+    "reply",
+    "شكو",
+    "ردت",
+    "ماردو",
+    "تجاهل"
+   ],
+   "answer_ar": "يجب على الشركة الرد على شكواك خلال 15 يوماً كحد أقصى، وتسجيلها في سجل خاص بالشكاوى. ولائحة سلوكيات سوق التأمين تطلب أيضاً تسوية الشكوى بطريقة سريعة وعادلة خلال 10 أيام عمل من تلقيها، وإبلاغك كتابياً بقبولها أو رفضها مع الأسباب، وشرح طريقة رفعها إلى اللجان المختصة.",
+   "answer_en": "The insurer must reply to your complaint within 15 days at most and log it in a complaints register. The Market Code of Conduct also requires complaints to be resolved quickly and fairly within 10 working days of receipt, with a written decision and reasons, and an explanation of how to escalate to the competent committees.",
+   "tip_ar": "احتفظ برقم شكواك لدى الشركة؛ نموذج شكوى هيئة التأمين يطلبه.",
+   "tip_en": "Keep your complaint reference number from the insurer; the Insurance Authority complaint form asks for it.",
+   "sources": [
+    {
+     "reg": "ia_implementing_regulations",
+     "quote": "يجب على الشركة وأصحاب المهن الحرة الرد على شكاوى العملاء في مدة أقصاها خمسة عشر يوماً، وتقيد تلك الشكاوى بسجلات خاصة بذلك"
+    },
+    {
+     "reg": "ia_market_code_of_conduct",
+     "quote": "تسوية الشكاوي بطريقة سريعة وعادلة خلال (١٠) أيام عمل من تلقي الشكوى"
+    },
+    {
+     "reg": "ia_market_code_of_conduct",
+     "quote": "شرح آلية رفع وتقديم الشكوى أو المطالبة إلى اللجان المشكلة بموجب المادة (٢٠) من نظام مراقبة شركات التأمين التعاوني"
+    }
+   ],
+   "complaint": true
+  },
+  {
+   "id": "cancelled-policy",
+   "q_ar": "الشركة ألغت وثيقتي بدون إشعار، هل يحق لها؟",
+   "q_en": "The insurer cancelled my policy without notice. Can it do that?",
+   "icon": "ban",
+   "keywords": [
+    "الغت",
+    "الغاء",
+    "الغوا",
+    "ملغيه",
+    "اشعار",
+    "انذار",
+    "cancel",
+    "cancelled",
+    "notice"
+   ],
+   "answer_ar": "لا يجوز للشركة إلغاء تأمين ساري المفعول إلا إذا نصت وثيقتك على حقها في ذلك. وحتى عندها يجب أن تمنحك مهلة 30 يوماً على الأقل، وأن ترد لك الاشتراك المدفوع عن المدة المتبقية. ويجب أن يكون لديها سبب مقنع، ولا يكفي وحده أن شركات أخرى رفضتك.\nوإن كانت وثيقة تأمين مركبات إلزامي فلا يجوز إلغاؤها بعد إصدارها إلا في حالات محددة، مثل انتقال ملكية المركبة.",
+   "answer_en": "An insurer may not cancel in-force cover unless your policy gives it that right. Even then it must give you at least 30 days' notice and refund the premium for the unexpired period. It also needs a sound reason; another insurer's decision alone is not enough.\nCompulsory motor policies cannot be cancelled after issue except in specific cases, such as transfer of the vehicle's ownership.",
+   "tip_ar": "اطلب من الشركة نص البند الذي استندت إليه في الإلغاء، وتاريخ الإشعار الذي أرسلته.",
+   "tip_en": "Ask the insurer for the policy clause it relied on and the date it sent the notice.",
+   "sources": [
+    {
+     "reg": "ia_implementing_regulations",
+     "quote": "لا يجوز للشركة إلغاء التأمين ساري المفعول، ما لم تنص وثيقة التأمين على حق الشركة في ذلك، وعلى الشركة رد الاشتراك المدفوع عن المدة غير المنقضية من التأمين إذا تم إلغاؤها، وأن يكون الحد الأدنی للمهلة المعطاة للمؤمَّن له ثلاثين يوماً"
+    },
+    {
+     "reg": "ia_implementing_regulations",
+     "quote": "يجب أن يكون لدى الشركة أسباب مقنعة لعدم قبول التأمين أو إلغائه أو عدم تجديده، ولا يعد قرار الشركات الأخرى وحده سبباً مقنعاً لذلك"
+    },
+    {
+     "reg": "ia_motor_compulsory_unified_policy",
+     "quote": "لا يحق للشركة ولا للمؤمن له إلغاء هذه الوثيقة بعد إصدارها إلا في الحالات الآتية"
+    }
+   ],
+   "complaint": true
+  },
+  {
+   "id": "sold-car-refund",
+   "q_ar": "بعت سيارتي، كيف أسترجع باقي مبلغ التأمين؟",
+   "q_en": "I sold my car. How do I get the rest of my premium back?",
+   "icon": "refund",
+   "keywords": [
+    "بعت",
+    "بيع",
+    "استرجع",
+    "استرداد",
+    "ارجاع",
+    "باقي",
+    "فلوس",
+    "مبلغ",
+    "قسط",
+    "ايبان",
+    "refund",
+    "sold",
+    "money"
+   ],
+   "answer_ar": "انتقال ملكية المركبة من الحالات التي تُلغى فيها وثيقة المركبات الإلزامية. وعلى الشركة إعادة المبلغ المستحق عن المدة المتبقية إلى حسابك البنكي (الآيبان) خلال 3 أيام عمل من علمها بالحالة.\nيُحسب المبلغ بنسبة الأيام المتبقية من القسط، بعد خصم العمولة ورسوم إدارية لا تتجاوز 30 ريالاً. ولا يلزم الرد إذا وُجدت مطالبة على المركبة نفسها تزيد قيمتها على المبلغ.",
+   "answer_en": "Transfer of the vehicle's ownership is one of the cases in which a compulsory motor policy is cancelled. The insurer must pay the amount for the unexpired period into your bank account (IBAN) within 3 working days of learning about it.\nThe refund is pro-rata on the remaining days, minus commission and an admin fee of at most 30 riyals. No refund is due if a claim on the same vehicle exceeds the amount.",
+   "tip_ar": "تأكد أن رقم الآيبان المسجل لدى الشركة صحيح وباسمك.",
+   "tip_en": "Make sure the IBAN on file with the insurer is correct and in your name.",
+   "sources": [
+    {
+     "reg": "ia_motor_compulsory_unified_policy",
+     "quote": "على أن تقوم الشركة بإعادة المبلغ المستحق عن المدة غير المنقضية من الوثيقة إلى المؤمن له من خلال إيداع المبلغ المُتبقي من الاشتراك في الحساب البنكي الخاص به عن طريق رقم الحساب المصرفي الدولي (IBAN)، وذلك خلال ثلاثة أيام عمل من تاريخ علم الشركة بحدوث أي من الحالات المذكورة في مقدمة الفقرة"
+    },
+    {
+     "reg": "ia_motor_compulsory_unified_policy",
+     "quote": "(365-الأيام المستهلكة) /365 × القسط – خصم العمولة - خصم الرسوم الإدارية (مبلغ 30 ريالاً كحد أقصى) = الاشتراك المتبقي"
+    },
+    {
+     "reg": "ia_motor_compulsory_unified_policy",
+     "quote": "ويستثنى من إلزام الشركة بدفع الاشتراك المتبقي في حال وجود مطالبة -متعلقة بالوثيقة المُزمع إلغاؤها وعلى ذات المركبة-تزيد قيمتها عن قيمة المبلغ المفترض إعادته وفق طريقة الحساب أعلاه"
+    }
+   ],
+   "complaint": false
+  },
+  {
+   "id": "policy-copy",
+   "q_ar": "اشتريت تأمين وما وصلتني الوثيقة، متى لازم توصلني؟",
+   "q_en": "I bought insurance but never received the policy. When must I get it?",
+   "icon": "doc",
+   "keywords": [
+    "نسخه",
+    "وصلتني",
+    "توصلني",
+    "استلمت",
+    "اشتريت",
+    "شروط",
+    "copy",
+    "received"
+   ],
+   "answer_ar": "قبل أن تشتري، يجب أن تطلعك الشركة على شروط الوثيقة وأحكامها واستثناءاتها. وعند قبول التغطية تعطيك إشعار تغطية مؤقتاً، ثم نسخة من الوثيقة خلال 30 يوماً من تاريخ بداية التغطية.\nويجب أن تكون الوثيقة مكتوبة بخط واضح ولغة يفهمها عامة الناس.",
+   "answer_en": "Before you buy, the insurer must show you the policy's terms, conditions and exclusions. Once it accepts the risk it gives you a temporary cover note, then a copy of the policy within 30 days of the cover start date.\nThe policy must be in clear print and plain language.",
+   "tip_ar": "إشعار التغطية المؤقت يثبت أنك مؤمَّن عليك حتى تصلك الوثيقة؛ احتفظ به.",
+   "tip_en": "The temporary cover note proves you are covered until the policy arrives; keep it.",
+   "sources": [
+    {
+     "reg": "ia_implementing_regulations",
+     "quote": "على الشركة إطلاع العميل على شروط وأحكام واستثناءات الوثيقة قبل إبرامها"
+    },
+    {
+     "reg": "ia_implementing_regulations",
+     "quote": "عند قبول الشركة تغطية خطر ما، يُزوﱠد العميل بإشعار تغطية مؤقت حتى يتم إصدار الوثيقة ويُزوﱠد العميل بنسخة منها خلال ثلاثين يوماً من تاريخ بداية التغطية"
+    },
+    {
+     "reg": "ia_implementing_regulations",
+     "quote": "يجب أن تكون وثيقة التأمين مكتوبة بخط واضح ولغة يسهل فهمها من عامة الناس"
+    }
+   ],
+   "complaint": false
+  },
+  {
+   "id": "renewal-notice",
+   "q_ar": "وثيقة سيارتي قربت تنتهي، لازم ينبّهوني؟",
+   "q_en": "My car policy is about to expire. Must they remind me?",
+   "icon": "bell",
+   "keywords": [
+    "تنتهي",
+    "انتهاء",
+    "تجديد",
+    "اجدد",
+    "ينبهوني",
+    "تذكير",
+    "قربت",
+    "expire",
+    "expiry",
+    "renew",
+    "renewal",
+    "تنتهي",
+    "ينتهي",
+    "بتنتهي"
+   ],
+   "answer_ar": "نعم. في تأمين المركبات الإلزامي يجب على الشركة إشعارك قبل تاريخ انتهاء الوثيقة بعشرين يوم عمل، حتى تتمكن من التجديد أو الانتقال إلى شركة أخرى.\nوفي بقية أنواع التأمين يجب إشعارك بتاريخ التجديد أو الانتهاء قبل وقت كافٍ لنفس الغرض.",
+   "answer_en": "Yes. For compulsory motor insurance the insurer must notify you 20 working days before the policy expires, so you can renew or move to another insurer.\nFor other lines it must tell you the renewal or expiry date early enough for the same purpose.",
+   "tip_ar": "قارن العروض قبل التجديد؛ المهلة وُضعت لتمكّنك من الانتقال لشركة أخرى.",
+   "tip_en": "Compare offers before renewing; the notice period exists so you can switch.",
+   "sources": [
+    {
+     "reg": "ia_motor_compulsory_unified_policy",
+     "quote": "ويجب على الشركة إشعار المؤمَّن له قبل موعد تاريخ انتهاء الوثيقة بعشرين يوم عمل ليتمكن من تجديدها أو الحصول على وثيقة من شركة أخرى"
+    },
+    {
+     "reg": "ia_market_code_of_conduct",
+     "quote": "يجب على الشركات إشعار العميل بتاريخ تجديد أو انتهاء وثيقة التأمين قبل وقت كافِ ليتمكن العميل من التجديد أو الحصول على تغطية من شركة أخرى"
+    }
+   ],
+   "complaint": false
+  }
+ ]
+}

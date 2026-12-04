@@ -46,8 +46,36 @@ ROWS = [
  ("OB-032", CODE, "يجب أن تحتفظ الشركات بسجلات ملائمة لإثبات التزامها بهذه اللائحة", "الاحتفاظ بسجلات المطالبات والشكاوى والإلغاء لمدة 10 سنوات", "Keep claims, complaints and cancellation records for 10 years", "governance", "LM", "Continuous", "compliant", "Low", False, "سياسة حفظ السجلات"),
  ("OB-033", CODE, "يجب ألا تُفصح لأي طرف ثالث دون تصريح مسبق من المؤسسة", "عدم الإفصاح عن بيانات العملاء لأي طرف ثالث دون تصريح", "Do not disclose customer data to third parties without approval", "data", "LM", "Continuous", "progress", "High", True, None),
  ("OB-034", IMPL, "على وسيط التأمين ووكيل التأمين واستشاري التأمين تقديم المشورة التأمينية السليمة للمؤمَّن لهم", "إلزام الوسطاء والوكلاء المتعاقد معهم بتقديم مشورة سليمة", "Ensure contracted brokers and agents give sound advice", "intermediaries", "NA", "2026-12-15", "pending", "Medium", True, "ملحق عقود الوكلاء"),
- ("OB-035", CODE, "يجب على شركات المهن الحرة التي ترتب عقد التأمين الإفصاح للعميل عند البيع عن كافة العمولات", "التحقق من إفصاح الوسطاء عن العمولات للعميل عند البيع", "Check brokers disclose all commissions at point of sale", "intermediaries", "NA", "Continuous", "gap", "Medium", True, None),
+ ("OB-035", CODE, "يجب على شركات المهن الحرة التي ترتب عقد التأمين الإفصاح للعميل عند البيع عن كافة العمولات", "إفصاح الوسيط أو الوكيل للعميل عند البيع عن كافة العمولات", "Broker/agent discloses all commissions to the customer at point of sale", "intermediaries", "NA", "Continuous", "gap", "Medium", True, None),
+ # Added for the applicability questionnaire: line- and licence-specific obligations (verbatim, verified like the rest).
+ ("OB-036", CODE, "يجب أن تنص كل وثيقة تأمين تغطي \"تأمين الحماية والادخار\" على مدة زمنية للنظر في الوثيقة قدرها ٢١ يوماً على الأقل", "حماية وادخار: مهلة 21 يوماً على الأقل لمراجعة الوثيقة بعد تسليمها", "Protection & savings: free-look period of at least 21 days", "disclosure", "TQ", "Continuous", "pending", "High", True, None),
+ ("OB-037", CODE, "يجب على الشركات التي تقوم ببيع وثائق تأمين الحماية والادخار أن تستكمل نموذج تقصي حقائق العميل", "حماية وادخار: استكمال نموذج تقصي حقائق العميل وتوقيعه", "Protection & savings: complete and sign a customer fact-find", "fair", "TQ", "Continuous", "pending", "Medium", True, None),
+ ("OB-038", IMPL, "تعيين متخصص في إدارة المخاطر لفرع تأمين الحماية والادخار مستقل عن الفروع الأخرى", "حماية وادخار: متخصص مخاطر مستقل لهذا الفرع", "Protection & savings: dedicated risk specialist for the line", "governance", "NA", "Continuous", "pending", "Medium", False, None),
+ ("OB-039", CODE, "بالنسبة لكافة وثائق تأمين الحماية والادخار، يجب أن تقدم شركات التأمين بياناً سنوياً للعملاء", "حماية وادخار: بيان سنوي لكل عميل", "Protection & savings: annual statement to each customer", "disclosure", "TQ", "2027-01-31", "pending", "Medium", True, None),
+ ("OB-040", IMPL, "على وسيط التأمين ووكيل التأمين أن يقدما إلى المؤسسة البيانات والتقارير الآتية", "وسطاء ووكلاء: تقديم البيانات والتقارير نصف السنوية إلى الجهة الرقابية", "Brokers/agents: semi-annual statements to the supervisor", "intermediaries", "NA", "2026-12-31", "pending", "Medium", False, None),
 ]
+
+# Applicability metadata used by the onboarding questionnaire (front end filters the register with it).
+# addressee: who the text addresses (insurer | intermediary | all). lines: None = every line of business.
+# judge: answers that make the item a judgement call for the compliance officer, with the reason.
+MOTOR_IDS = {"OB-010", "OB-011", "OB-012", "OB-013", "OB-023", "OB-027"}
+PNS_IDS = {"OB-036", "OB-037", "OB-038", "OB-039"}
+INTERMEDIARY_IDS = {"OB-035", "OB-040"}
+INSURER_ONLY = {"OB-001", "OB-002", "OB-003", "OB-004", "OB-005", "OB-006", "OB-007", "OB-008", "OB-009", "OB-018", "OB-019",
+                "OB-021", "OB-022", "OB-024", "OB-025", "OB-026", "OB-028", "OB-029", "OB-030", "OB-038", "OB-039"} | MOTOR_IDS
+JUDGE = {
+    "OB-004": {"when": "outsource", "ar": "تسندون جزءاً من المطالبات لطرف ثالث: هل تكفي إدارة الطرف الثالث لتحقيق شرط «تكوين إدارة لتسوية المطالبات»؟", "en": "You outsource part of claims handling: does the TPA arrangement satisfy the 'claims department' requirement?"},
+    "OB-033": {"when": "digital", "ar": "البيع الرقمي يمرّر بيانات العملاء عبر منصات ومزودين: حدّدوا أي مشاركة تحتاج تصريحاً مسبقاً.", "en": "Digital sales pass customer data through platforms and vendors: decide which sharing needs prior approval."},
+    "OB-034": {"when": "insurer", "ar": "النص يخاطب الوسيط والوكيل، لكنكم تبيعون عبر وكلاء متعاقدين: قرروا هل تتابعونه تعاقدياً.", "en": "The text addresses brokers and agents, but you sell through contracted agents: decide whether to track it contractually."},
+}
+
+
+def applicability(oid):
+    a = {"addressee": "intermediary" if oid in INTERMEDIARY_IDS else ("insurer" if oid in INSURER_ONLY else "all"),
+         "lines": ["motor"] if oid in MOTOR_IDS else (["pns"] if oid in PNS_IDS else None)}
+    if oid in JUDGE:
+        a["judge"] = JUDGE[oid]
+    return a
 
 
 def main():
@@ -67,7 +95,7 @@ def main():
         out.append({"id": oid, "title_ar": tar, "title_en": ten, "cat": cat, "owner": owner, "due": due, "status": status,
                     "risk": risk, "beneficiary": ben, "evidence": ev, "reg_id": reg, "reg_title": c["reg_title"],
                     "article": c["heading"].split(" (جزء")[0], "chunk_id": c["id"], "quote": c["text"][span[0]:span[1]],
-                    "source_url": c["url"], "verified": True})
+                    "source_url": c["url"], "verified": True, "applicability": applicability(oid)})
     if missing:
         print("QUOTES NOT FOUND:", missing); sys.exit(1)
     p = os.path.join(server.DATA, "register_seed.json")
