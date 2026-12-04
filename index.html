@@ -11,7 +11,7 @@
 <helmet>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
-<script src="./hawkma-data.js?v=u4"></script>
+<script src="./hawkma-data.js?v=aml1"></script>
 <style>
   body { margin:0; background:#E9EBED; font-family:'IBM Plex Sans',sans-serif; color:#0B1B2E; }
   a { color:#7A5A12; text-decoration:none; } a:hover { color:#B8862B; }
@@ -939,6 +939,99 @@
         </div>
       </sc-if>
 
+      <!-- ================= AML/CTF ================= -->
+      <sc-if value="{{ isAml }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="AML/CTF" style="padding:28px 32px 40px; display:flex; flex-direction:column; gap:18px">
+          <div style="display:flex; flex-direction:column; gap:6px">
+            <span style="font-family:'Outfit',sans-serif; font-size:26px; font-weight:500; letter-spacing:-0.02em">{{ am.title }}</span>
+            <span style="font-size:12px; color:#5A6A78; max-width:860px; line-height:1.55">{{ am.sub }}</span>
+            <sc-if value="{{ am.notAuth }}"><span style="display:flex; flex-wrap:wrap; gap:6px 18px"><sc-for list="{{ am.srcs }}" as="x"><a href="{{ x.href }}" target="_blank" rel="noopener" style="{{ x.style }}">{{ x.doc }}</a></sc-for></span>
+            <span style="font-size:11px; color:#5A6A78; max-width:860px; line-height:1.5">{{ am.srcNote }}</span></sc-if>
+          </div>
+
+          <sc-if value="{{ am.showMon }}">
+            <div style="background:#FFFFFF; border:1px solid #E2E6E9; padding:18px 22px; display:flex; flex-direction:column; gap:12px">
+              <span style="display:flex; align-items:center; gap:10px"><span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">{{ am.monTitle }}</span><span style="{{ am.mockChip }}">{{ am.mockLabel }}</span></span>
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:12px">
+                <sc-for list="{{ am.mons }}" as="m" hint-placeholder-count="4">
+                  <div style="border:1px solid #E2E6E9; padding:14px 16px; display:flex; flex-direction:column; gap:8px">
+                    <span style="display:flex; justify-content:space-between; align-items:center; gap:8px"><span style="font-size:13px; font-weight:600">{{ m.area }}</span><span style="{{ m.style }}">{{ m.status }}</span></span>
+                    <span style="font-size:12px; color:#0B1B2E; line-height:1.5">{{ m.signal }}</span>
+                    <span style="font-size:11px; color:#5A6A78; line-height:1.45">{{ m.test }} · {{ m.ob }}</span>
+                    <span style="font-size:11px; color:#7A5A12; font-weight:600">{{ m.fined }} {{ m.finedLbl }}</span>
+                  </div>
+                </sc-for>
+              </div>
+              <span style="font-size:11px; color:#5A6A78">{{ am.monNote }}</span>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ am.notAuth }}">
+            <div style="background:#FFFFFF; border:1px solid #E2E6E9">
+              <table style="width:100%; border-collapse:collapse; font-size:13px">
+                <thead><tr style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#5A6A78; text-align:start"><sc-for list="{{ am.head }}" as="h"><th style="padding:12px 16px; border-bottom:1px solid #E2E6E9">{{ h }}</th></sc-for></tr></thead>
+                <tbody>
+                  <sc-for list="{{ am.rows }}" as="o" hint-placeholder-count="9">
+                    <tr style="border-bottom:1px solid #EBEFF1">
+                      <td style="padding:12px 16px; color:#8FA2B0; white-space:nowrap; vertical-align:top">{{ o.id }}</td>
+                      <td style="padding:12px 16px; white-space:nowrap; vertical-align:top; color:#7A5A12; font-weight:600">{{ o.art }}</td>
+                      <td style="padding:12px 16px; vertical-align:top; max-width:520px"><span style="display:flex; flex-direction:column; gap:6px; align-items:flex-start"><span style="font-weight:500">{{ o.title }}</span>
+                        <sc-if value="{{ o.open }}"><span dir="ltr" style="font-size:12px; line-height:1.6; color:#4A5A68; background:#F3EEE3; border-inline-start:3px solid #B8862B; padding:8px 12px; font-style:italic; text-align:left">“{{ o.excerpt }}”</span></sc-if>
+                        <span style="display:flex; gap:14px; align-items:center"><button onClick="{{ o.toggle }}" style="font-size:11px; font-weight:600; color:#0B1B2E; background:none; border:0; padding:0; text-decoration:underline">{{ o.toggleLabel }}</button><a href="{{ o.srcL.href }}" target="_blank" rel="noopener" style="{{ o.srcL.style }}">{{ o.srcL.label }}</a></span></span></td>
+                      <td style="padding:12px 16px; vertical-align:top; font-size:12px; color:#4A5A68">{{ o.area }}</td>
+                      <td style="padding:12px 16px; white-space:nowrap; vertical-align:top"><span style="display:flex; align-items:center; gap:8px"><span style="width:24px; height:24px; background:#EEF1F4; color:#12293C; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:600">{{ o.initials }}</span>{{ o.ownerName }}</span></td>
+                      <td style="padding:12px 16px; white-space:nowrap; vertical-align:top"><span style="{{ o.evStyle }}">{{ o.evLabel }}</span></td>
+                      <td style="padding:12px 16px; vertical-align:top"><span style="{{ o.statusStyle }}">{{ o.status }}</span></td>
+                    </tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ am.showCust }}">
+            <div style="background:#FFFFFF; border:1px solid #E2E6E9; padding:18px 22px; display:flex; flex-direction:column; gap:12px">
+              <span style="display:flex; justify-content:space-between; align-items:center; gap:12px"><span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">{{ am.custTitle }}</span><button onClick="{{ am.goVault }}" style="font-size:12px; font-weight:600; color:#FFFFFF; background:#0B1B2E; border:0; padding:8px 14px">{{ am.goVaultLbl }}</button></span>
+              <span style="font-size:12px; color:#5A6A78; line-height:1.5">{{ am.custNote }}</span>
+              <sc-if value="{{ am.custNone }}"><span style="font-size:13px; color:#8FA2B0">{{ am.custNoneLbl }}</span></sc-if>
+              <sc-if value="{{ am.custHas }}">
+                <table style="width:100%; border-collapse:collapse; font-size:13px">
+                  <thead><tr style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#5A6A78; text-align:start"><sc-for list="{{ am.custHead }}" as="h"><th style="padding:10px 12px; border-bottom:1px solid #E2E6E9">{{ h }}</th></sc-for></tr></thead>
+                  <tbody><sc-for list="{{ am.cust }}" as="c"><tr style="border-bottom:1px solid #EBEFF1">
+                    <td style="padding:10px 12px; white-space:nowrap; font-weight:500">{{ c.id }}</td><td style="padding:10px 12px">{{ c.name }}</td><td style="padding:10px 12px; color:#4A5A68">{{ c.type }}</td><td style="padding:10px 12px; color:#4A5A68">{{ c.country }}</td>
+                    <td style="padding:10px 12px"><span style="display:flex; flex-wrap:wrap; gap:4px"><sc-for list="{{ c.results }}" as="r"><span style="{{ r.style }}">{{ r.label }}</span></sc-for></span></td>
+                  </tr></sc-for></tbody>
+                </table>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <div style="background:#FFFFFF; border:1px solid #E2E6E9; padding:18px 22px; display:flex; flex-direction:column; gap:14px">
+            <span style="display:flex; flex-direction:column; gap:4px"><span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">{{ am.penTitle }}</span><span style="font-size:12px; color:#0B1B2E">{{ am.penSub }}</span></span>
+            <div style="display:flex; flex-direction:column; gap:6px; max-width:620px">
+              <span style="font-size:10px; font-weight:600; letter-spacing:0.12em; color:#5A6A78">{{ am.areaTitle }}</span>
+              <sc-for list="{{ am.areas }}" as="a"><div style="display:grid; grid-template-columns:240px 1fr 24px; gap:10px; align-items:center; font-size:12px"><span>{{ a.label }}</span><span style="background:#F0F2F4; height:8px"><span style="{{ a.bar }}"></span></span><span style="font-weight:600; font-variant-numeric:tabular-nums">{{ a.n }}</span></div></sc-for>
+              <span style="font-size:11px; color:#5A6A78">{{ am.areaNote }}</span>
+            </div>
+            <table style="width:100%; border-collapse:collapse; font-size:12px">
+              <thead><tr style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#5A6A78; text-align:start"><sc-for list="{{ am.penHead }}" as="h"><th style="padding:10px 12px; border-bottom:1px solid #E2E6E9">{{ h }}</th></sc-for></tr></thead>
+              <tbody><sc-for list="{{ am.pens }}" as="p" hint-placeholder-count="12"><tr style="border-bottom:1px solid #EBEFF1">
+                <td style="padding:10px 12px; white-space:nowrap">{{ p.published }}</td><td style="padding:10px 12px; white-space:nowrap; color:#4A5A68">{{ p.decided }}</td><td style="padding:10px 12px; color:#4A5A68">{{ p.firm }}</td>
+                <td style="padding:10px 12px; white-space:nowrap; font-weight:600; font-variant-numeric:tabular-nums">{{ p.amount }}</td>
+                <td style="padding:10px 12px; color:#4A5A68"><span style="display:flex; flex-direction:column; gap:3px"><span>{{ p.areas }}</span><sc-if value="{{ p.hasExtra }}"><span style="color:#B42318; font-weight:500">{{ p.extra }}</span></sc-if></span></td>
+                <td style="padding:10px 12px; color:#4A5A68">{{ p.basis }}</td>
+                <td style="padding:10px 12px; white-space:nowrap"><a href="{{ p.url }}" target="_blank" rel="noopener" style="font-size:11px; font-weight:600; color:#7A5A12; text-decoration:underline">{{ p.link }}</a></td>
+              </tr></sc-for></tbody>
+            </table>
+            <div style="display:flex; flex-direction:column; gap:6px">
+              <span style="font-size:10px; font-weight:600; letter-spacing:0.12em; color:#5A6A78">{{ am.measTitle }}</span>
+              <span dir="ltr" style="font-size:12px; line-height:1.6; color:#4A5A68; background:#F3EEE3; border-inline-start:3px solid #B8862B; padding:8px 12px; font-style:italic; text-align:left">“{{ am.measText }}”</span>
+              <a href="{{ am.measSrc.href }}" target="_blank" rel="noopener" style="{{ am.measSrc.style }}">{{ am.measSrc.label }}</a>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
       <!-- ================= FRAUD INDICATOR CHECKS ================= -->
       <sc-if value="{{ isFraud }}" hint-placeholder-val="{{ false }}">
         <div data-screen-label="Fraud Indicator Checks" style="padding:28px 32px 40px; display:flex; flex-direction:column; gap:18px">
@@ -1244,7 +1337,7 @@ class Component extends DCLogic {
       added: 0, notif: 1,
       lang: 'ar', role: null, profileMenu: false, roleAudit: { reinsurer: [], authority: [] },
       cp: { q: '', group: 'All', result: 'All', checked: {} }, recon: { open: { noStatus: true }, logged: {} },
-      insMode: 'applying', uploads: [], upOb: '', upType: '', upRet: '', upClaims: [], upCp: [], fraud: { open: {}, review: {} }, pdOpen: {}, waitlist: { email: '', done: false },
+      insMode: 'applying', uploads: [], upOb: '', upType: '', upRet: '', upClaims: [], upCp: [], upCust: [], amOpen: {}, fraud: { open: {}, review: {} }, pdOpen: {}, waitlist: { email: '', done: false },
     };
   }
   componentDidMount() {
@@ -1380,6 +1473,22 @@ class Component extends DCLogic {
       const fl = claims.filter(c => D.checkClaim(c).length).length;
       return Object.assign(base, { claims, en: base.en + ' ' + claims.length + ' added to Fraud Indicator Checks, ' + fl + ' flagged.' + (dup ? ' ' + dup + ' skipped (claim ID already listed).' : ''),
         ar: base.ar + ' أُضيف إلى فحص مؤشرات الاحتيال: ' + claims.length + '، المحالة للمراجعة منها: ' + fl + '.' + (dup ? ' تُخطي ' + dup + ' (رقم المطالبة مدرج مسبقاً).' : '') });
+    }
+    if (T.id === 'customers') {
+      const nm = (v) => String(v || '').trim().toLowerCase().replace(/\s+/g, ' '); const yes = (v) => /^(yes|y|true|1)$/i.test(String(v || '').trim());
+      const watch = D.amlWatch.map(nm); const hr = D.amlHighRisk; const known = new Set(this.state.upCust.map(c => c.id)); let dup = 0;
+      const cust = [];
+      P.rows.forEach((r, i) => { if (bad.some(b => b.n === i + 2)) return; if (known.has(r.customer_id)) { dup++; return; } known.add(r.customer_id);
+        const ctry = String(r.residence_country || '').trim().toUpperCase(); const nat = String(r.nationality || '').trim().toUpperCase(); const ent = /entit|compan|corp|org/i.test(r.customer_type || '');
+        const hits = [];
+        if (watch.includes(nm(r.name))) hits.push('watch');
+        if (yes(r.pep_declared)) hits.push('pep');
+        if (hr.includes(ctry) || hr.includes(nat)) hits.push('country');
+        if (ent && !String(r.beneficial_owner || '').trim()) hits.push('bo');
+        cust.push({ id: r.customer_id, name: r.name, type: ent ? 'Entity' : 'Individual', country: ctry || nat, hits }); });
+      const held = cust.filter(c => c.hits.includes('watch')).length; const edd = cust.filter(c => !c.hits.includes('watch') && c.hits.length).length;
+      return Object.assign(base, { cust, en: base.en + ' ' + cust.length + ' screened: ' + held + ' held for a possible list match, ' + edd + ' need enhanced or completed due diligence.' + (dup ? ' ' + dup + ' skipped (customer ID already listed).' : ''),
+        ar: base.ar + ' فُحص: ' + cust.length + '، موقوف لاحتمال تطابق مع القائمة: ' + held + '، يحتاج عناية واجبة معززة أو مكتملة: ' + edd + '.' + (dup ? ' تُخطي ' + dup + ' (رقم العميل مدرج مسبقاً).' : '') });
     }
     if (T.id === 'counterparties') {
       const E = D.market.entities; const dig = (v) => String(v || '').replace(/[^0-9/]/g, ''); const nm = (v) => String(v || '').trim().toLowerCase().replace(/\s+/g, ' ');
@@ -1693,7 +1802,7 @@ class Component extends DCLogic {
         refer: () => decide('Referred to fraud unit', 'Recorded: referred to the fraud unit. Logged in the audit trail.', 'سُجّل: أحيلت إلى وحدة مكافحة الاحتيال، في سجل التدقيق.') }; });
     const flaggedN = claimRows.filter(r => r.flagged).length;
     const upDefault = licensed ? 'PD-04' : (S.obligations[0] || {}).id;
-    const tt = ar && D.trText ? D.trText : (x => x); const obOptions = (licensed ? D.pdpl.map(o => ({ v: o.id, label: o.id + ' · ' + tt(o.title) })) : []).concat(S.obligations.map(o => ({ v: o.id, label: o.id + ' · ' + tt(o.title) })));
+    const tt = ar && D.trText ? D.trText : (x => x); const obOptions = (licensed ? D.pdpl.concat(D.aml).map(o => ({ v: o.id, label: o.id + ' · ' + tt(o.title) })) : []).concat(S.obligations.map(o => ({ v: o.id, label: o.id + ' · ' + tt(o.title) })));
     const upMode = role === 'reinsurer' ? 'reinsurer' : licensed ? 'licensed' : 'applying';
     const upTypes = D.uploadTypes.filter(x => x.for.includes(upMode)); const UT = upTypes.find(x => x.id === S.upType) || upTypes[0] || D.uploadTypes[0];
     const retOptions = D.returnsCal.map(r => ({ v: r.ref, label: r.ref + ' · ' + tt(r.name) }));
@@ -1717,7 +1826,7 @@ class Component extends DCLogic {
       onFile: (e) => { const file = e.target.files && e.target.files[0]; e.target.value = ''; if (!file) return; const T = UT; const link = upLinkOf(); const who = this.profile().user;
         const ext = '.' + (file.name.split('.').pop() || '').toLowerCase(); const add = (res) => {
           this.setState(s => ({ uploads: [{ mode: upMode, type: T.id, name: file.name, size: file.size, link, when: this.now(), who, ok: res.ok, en: res.en, ar: res.ar }, ...s.uploads],
-            upClaims: res.claims ? s.upClaims.concat(res.claims) : s.upClaims, upCp: res.cp ? res.cp : s.upCp }));
+            upClaims: res.claims ? s.upClaims.concat(res.claims) : s.upClaims, upCp: res.cp ? res.cp : s.upCp, upCust: res.cust ? s.upCust.concat(res.cust) : s.upCust }));
           this.log(T.en + ' uploaded: ' + file.name + (res.ok === false ? ' (rejected: ' + res.en + ')' : res.ok ? ' (' + res.en + ')' : '') + ' Held in browser memory only.', link || T.en);
           this.toast(t(file.name + ': ' + (res.en || 'listed' + (link ? ' against ' + link : '') + '.'), file.name + ': ' + (res.ar || 'أُدرج' + (link ? ' مقابل ' + link : '') + '.'))); };
         if (!T.accept.split(',').includes(ext)) return add({ ok: false, en: 'Not accepted for this type. Use ' + T.fmt + '.', ar: 'غير مقبول لهذا النوع. استخدم ' + T.fmtAr + '.' });
@@ -1788,6 +1897,51 @@ class Component extends DCLogic {
       setSub: licensed ? t('These fields drive which rules Hawkmatech maps to this fictional licensed insurer. Changing them re-runs the mapping and proposes changes for sign-off.', 'تحدد هذه الحقول القواعد التي تربطها حوكمة بهذه الشركة المرخّصة الوهمية. تغييرها يعيد الربط ويقترح تغييرات للاعتماد.') : I18.k165,
       setv: licensed ? { name: t('Rawabi Health Cooperative Insurance (fictional)', 'روابي للتأمين الصحي التعاوني (وهمية)'), status: t('Licensed insurer (fictional, mock data)', 'شركة تأمين مرخّصة (وهمية، بيانات تجريبية)'), type: t('Health cooperative insurance', 'تأمين صحي تعاوني') } : { name: I18.k167, status: I18.k170, type: I18.k172 },
     };
+    // ===== AML/CTF screen =====
+    const amAreaLbl = (k) => D.amlAreas[k] ? (ar ? D.amlAreas[k].ar : D.amlAreas[k].en) : '';
+    const amMonStyle = (st) => st === 'OK' ? this.chip('#E6F4EE', '#06694A') : st === 'At risk' ? this.chip('#FCF1E3', '#B45309') : this.chip('#FBEAE8', '#B42318');
+    const amFirm = (f) => f === 'support' ? t('Insurance support services company', 'شركة خدمات مساندة للتأمين') : t('Insurance company', 'شركة تأمين');
+    const amPen = D.amlPenalties; const amTotal = amPen.reduce((a, x) => a + x.amount, 0);
+    const amAreaCount = Object.keys(D.amlAreas).map(k => ({ k, label: amAreaLbl(k), n: amPen.filter(x => x.areas.includes(k)).length })).filter(x => x.n).sort((a, b) => b.n - a.n);
+    const amMax = Math.max(1, ...amAreaCount.map(x => x.n));
+    const amIsAuth = role === 'authority';
+    const custHit = { watch: [t('Hold: possible watchlist match', 'إيقاف: احتمال تطابق مع قائمة الرصد'), '#B42318', '#FBEAE8'], pep: [t('Enhanced due diligence: PEP (Art. 8)', 'عناية معززة: شخص سياسي (المادة 8)'), '#B45309', '#FCF1E3'],
+      country: [t('Enhanced due diligence: high-risk country (Art. 11)', 'عناية معززة: دولة عالية المخاطر (المادة 11)'), '#B45309', '#FCF1E3'], bo: [t('Due diligence incomplete: no beneficial owner (Art. 7)', 'عناية غير مكتملة: لا يوجد مستفيد حقيقي (المادة 7)'), '#B45309', '#FCF1E3'] };
+    const am = {
+      title: amIsAuth ? t('AML/CTF enforcement', 'إنفاذ مكافحة غسل الأموال وتمويل الإرهاب') : t('Anti-money laundering and counter-terrorist financing', 'مكافحة غسل الأموال وتمويل الإرهاب'),
+      sub: amIsAuth ? t('Every AML/CTF penalty notice the Insurance Authority has published, and the areas each one names. Firms are not named in the notices.', 'كل إعلانات الغرامات المتعلقة بمكافحة غسل الأموال وتمويل الإرهاب التي نشرتها هيئة التأمين، والمجالات التي يذكرها كل إعلان. لا تُسمّى الشركات في الإعلانات.')
+        : t('Obligations from the Anti-Money Laundering Law, quoted in the official English text published on SAMA\'s rulebook. The Insurance Authority supervises insurers for AML/CTF and fines under Article 25 of this Law and Article 83 of the Counter-Terrorism Financing Law. Owners, status and evidence are mock.', 'التزامات نظام مكافحة غسل الأموال، بالنص الإنجليزي الرسمي المنشور في دليل أنظمة البنك المركزي. تشرف هيئة التأمين على شركات التأمين في مكافحة غسل الأموال وتمويل الإرهاب، وتفرض الغرامات بموجب المادة 25 من هذا النظام والمادة 83 من نظام مكافحة جرائم الإرهاب وتمويله. المسؤولون والحالة والأدلة تجريبية.'),
+      isAuth: amIsAuth, notAuth: !amIsAuth, showMon: licensed, showCust: licensed,
+      srcs: ['amlLaw', 'ctfLaw', 'amlGuide'].map(k => srcLink(k)),
+      srcNote: t('SAMA\'s AML/CTF Guide replaced its 2012 AML rules for insurance and reinsurance companies (circular 18318/486, 17 Nov 2019). It is the Guide named in Article 1 of the Insurtech Rules.', 'حلّ دليل مكافحة غسل الأموال وتمويل الإرهاب الصادر عن البنك المركزي محل قواعده لعام 2012 الخاصة بشركات التأمين وإعادة التأمين (التعميم 18318/486، 17 نوفمبر 2019). وهو الدليل المذكور في المادة الأولى من قواعد التقنية المالية التأمينية.'),
+      head: [t('ID', 'المعرّف'), t('ARTICLE', 'المادة'), t('OBLIGATION', 'الالتزام'), t('AREA', 'المجال'), t('OWNER', 'المسؤول'), t('EVIDENCE', 'الأدلة'), t('STATUS', 'الحالة')],
+      rows: D.aml.map(o => { const open = !!S.amOpen[o.id]; return { id: o.id, art: o.art, title: o.title, excerpt: o.excerpt, area: amAreaLbl(o.area), ownerName: U[o.owner].name, initials: U[o.owner].initials, status: o.status, statusStyle: this.statusStyle(o.status),
+        evLabel: o.evidence ? (ar ? o.evidence + ' دليل' : o.evidence + (o.evidence > 1 ? ' items' : ' item')) : t('No evidence', 'لا يوجد دليل'), evStyle: { fontSize: '12px', color: o.evidence ? '#0B1B2E' : '#B42318', fontWeight: o.evidence ? 400 : 600 },
+        open, toggle: () => this.setState(s => ({ amOpen: Object.assign({}, s.amOpen, { [o.id]: !open }) })), toggleLabel: open ? t('Hide text', 'إخفاء النص') : t('Show text', 'عرض النص'), srcL: srcLink(o.src) }; }),
+      monTitle: t('MONITORS FOR THE AREAS THE AUTHORITY FINES MOST', 'مؤشرات رصد للمجالات الأكثر تعرضاً للغرامات'),
+      monNote: t('Company signals are mock. Each test is Hawkmatech\'s design, tied to the article shown.', 'مؤشرات الشركة تجريبية. كل اختبار من تصميم حوكمة، ومرتبط بالمادة المذكورة.'),
+      mons: D.amlMonitors.map(m => ({ area: amAreaLbl(m.area), status: t(m.status, ({ OK: 'سليم', 'At risk': 'معرّض للمخالفة', Breach: 'مخالفة' })[m.status]), style: amMonStyle(m.status), signal: ar ? m.signalAr : m.signal, test: ar ? m.testAr : m.test, ob: m.ob,
+        fined: amPen.filter(x => x.areas.includes(m.area)).length, finedLbl: t('notices name this area', 'إعلانات تذكر هذا المجال') })),
+      mockLabel: t('MOCK DATA', 'بيانات تجريبية'), mockChip: this.chip('#FCF1E3', '#B45309', { border: '1px dashed #B45309' }),
+      custTitle: t('POLICYHOLDER AND PAYEE SCREENING', 'فحص حملة الوثائق والمستفيدين'),
+      custNote: t('Upload a policyholder and payee list (CSV) in the Evidence Vault. The watchlist and the high-risk country list used here are mock: XA, XB and XC are ISO user-assigned codes, not real countries. A hit is a prompt for review, not a finding.', 'ارفع قائمة حملة الوثائق والمستفيدين (CSV) في خزنة الأدلة. قائمة الرصد وقائمة الدول عالية المخاطر هنا تجريبيتان: الرموز XA وXB وXC رموز مخصصة للمستخدم في معيار ISO وليست دولاً حقيقية. التطابق دعوة للمراجعة وليس نتيجة نهائية.'),
+      goVault: () => { this.setState({ upType: 'customers' }); this.go('vault'); }, goVaultLbl: t('Upload a list', 'رفع قائمة'),
+      custNone: S.upCust.length === 0, custHas: S.upCust.length > 0, custNoneLbl: t('No list uploaded in this session yet.', 'لم تُرفع أي قائمة في هذه الجلسة بعد.'),
+      custHead: [t('CUSTOMER', 'العميل'), t('NAME', 'الاسم'), t('TYPE', 'النوع'), t('COUNTRY', 'البلد'), t('RESULT', 'النتيجة')],
+      cust: S.upCust.map(c => ({ id: c.id, name: c.name, type: c.type === 'Entity' ? t('Entity', 'منشأة') : t('Individual', 'فرد'), country: c.country || '-',
+        results: c.hits.length ? c.hits.map(h => ({ label: custHit[h][0], style: this.chip(custHit[h][2], custHit[h][1]) })) : [{ label: t('Clear', 'سليم'), style: this.chip('#E6F4EE', '#06694A') }] })),
+      penTitle: t('AML/CTF PENALTY NOTICES PUBLISHED BY THE INSURANCE AUTHORITY', 'إعلانات غرامات مكافحة غسل الأموال الصادرة عن هيئة التأمين'),
+      penSub: ar ? `${amPen.length} إعلاناً من أكتوبر 2025 إلى أغسطس 2026 · إجمالي الغرامات ${sar(amTotal)} · المصدر: ia.gov.sa` : `${amPen.length} notices, October 2025 to August 2026 · ${sar(amTotal)} in total · Source: ia.gov.sa`,
+      areaTitle: t('AREAS NAMED IN THE NOTICES', 'المجالات المذكورة في الإعلانات'),
+      areas: amAreaCount.map(x => ({ label: x.label, n: x.n, bar: { width: Math.round(100 * x.n / amMax) + '%', height: '8px', background: '#B8862B', display: 'block' } })),
+      areaNote: t('Counted from the notice text. The October 2025 notice names no area.', 'محسوبة من نص الإعلانات. إعلان أكتوبر 2025 لا يذكر مجالاً.'),
+      penHead: [t('PUBLISHED', 'تاريخ النشر'), t('DECISION', 'تاريخ القرار'), t('FIRM', 'الجهة'), t('AMOUNT', 'المبلغ'), t('AREAS NAMED', 'المجالات المذكورة'), t('LEGAL BASIS', 'السند النظامي'), t('NOTICE', 'الإعلان')],
+      pens: amPen.map(x => ({ published: x.published, decided: x.decided, firm: amFirm(x.firm), amount: sar(x.amount), url: x.url, link: t('ia.gov.sa news ' + x.n, 'أخبار الهيئة ' + x.n),
+        areas: x.areas.length ? x.areas.map(amAreaLbl).join(' · ') : t('Not specified in the notice', 'غير محدد في الإعلان'), extra: x.extra ? (ar ? x.extra.ar : x.extra.en) : '', hasExtra: !!x.extra,
+        basis: x.ctf ? t('AML Law Art. 25; CTF Law Art. 83', 'نظام مكافحة غسل الأموال م25؛ نظام مكافحة الإرهاب م83') : t('AML Law Art. 25', 'نظام مكافحة غسل الأموال م25') })),
+      measTitle: t('WHAT THE SUPERVISOR MAY IMPOSE · AML LAW ARTICLE 25', 'ما يجوز للجهة الرقابية فرضه · المادة 25 من نظام مكافحة غسل الأموال'),
+      measText: D.amlMeasures.excerpt, measSrc: srcLink('amlLaw'),
+    };
     const WL = S.waitlist;
     const gx = {
       demoLabel: t('Book a demo', 'احجز عرضاً توضيحياً'), wlTitle: t('PILOT WAITLIST', 'قائمة انتظار التجربة'), wlHint: t('Work email', 'البريد الإلكتروني للعمل'), wlBtn: t('Join', 'انضم'),
@@ -1805,7 +1959,7 @@ class Component extends DCLogic {
     const OUT = {
       isSignin: screen === 'signin', isApp: screen !== 'signin',
       isDashboard: screen === 'dashboard', isRegister: screen === 'register', isReadiness: screen === 'readiness', isUpdates: screen === 'updates', isVault: screen === 'vault', isAudit: screen === 'audit', isSettings: screen === 'settings', isMarket: screen === 'market', mk, isCounterparty: screen === 'counterparty', cp, isRecon: screen === 'recon', rc, isArt76: screen === 'art76', w,
-      lx, gx, up, isSupervision: screen === 'supervision', isReturns: screen === 'returns', isConsult: screen === 'consult', isPdpl: screen === 'pdpl', isFraud: screen === 'fraud', isPricing: screen === 'pricing',
+      lx, gx, up, am, isAml: screen === 'aml', isSupervision: screen === 'supervision', isReturns: screen === 'returns', isConsult: screen === 'consult', isPdpl: screen === 'pdpl', isFraud: screen === 'fraud', isPricing: screen === 'pricing',
       P, isInsurer: role === 'insurer', profileMenu: S.profileMenu, toggleProfileMenu: () => this.setState(s => ({ profileMenu: !s.profileMenu })),
       profileCards: D.profiles.map(x => Object.assign({}, x, { alt: ar ? x.role : x.roleAr, signIn: () => this.signInAs(x.key) })),
       switchTo: D.profiles.filter(x => x.key !== role).map(x => Object.assign({}, x, { signIn: () => this.signInAs(x.key) })),

@@ -539,7 +539,7 @@
   D.profiles = [
     { key: 'insurer', role: 'Insurer', tag: 'Insurer profile', roleAr: 'شركة تأمين', org: 'Nuqta Insurtech', orgAr: 'نقطة للتقنية التأمينية', orgNote: 'Insurance Authority sandbox participant · applying for an Insurtech Company licence',
       mark: 'N', user: 'Rand Al-Kharashi', userRole: 'Head of Compliance', initials: 'RA', email: 'rand@nuqtainsurtech.sa', home: 'dashboard',
-      nav: [['dashboard', 'Dashboard'], ['register', 'Obligation Register'], ['market', 'Licensed Market'], ['art76', 'Article 76 Watch'], ['readiness', 'Licensing Readiness'], ['updates', 'Regulatory Updates'], ['vault', 'Evidence Vault'], ['audit', 'Audit Trail'], ['pricing', 'Pricing'], ['settings', 'Settings']],
+      nav: [['dashboard', 'Dashboard'], ['register', 'Obligation Register'], ['market', 'Licensed Market'], ['art76', 'Article 76 Watch'], ['aml', 'AML/CTF'], ['readiness', 'Licensing Readiness'], ['updates', 'Regulatory Updates'], ['vault', 'Evidence Vault'], ['audit', 'Audit Trail'], ['pricing', 'Pricing'], ['settings', 'Settings']],
       blurb: 'Obligation register, Article 76 watch, licensing readiness and evidence.' },
     { key: 'reinsurer', role: 'Reinsurer', tag: 'Reinsurer profile', roleAr: 'شركة إعادة تأمين', org: 'Thabat Re', orgAr: 'ثبات لإعادة التأمين', orgNote: 'Fictional reinsurer for the demo · counterparty checks against the IA register',
       mark: 'T', user: 'Compliance officer', userRole: 'Thabat Re (fictional)', initials: 'CO', email: 'compliance@thabat-re.demo', home: 'counterparty',
@@ -547,7 +547,7 @@
       blurb: 'Check that every cedant, retrocessionaire and reinsurance broker is licensed and in date before binding.' },
     { key: 'authority', role: 'Insurance Authority', tag: 'Simulated regulator view', roleAr: 'هيئة التأمين', org: 'Insurance Authority', orgAr: 'هيئة التأمين', orgNote: 'Simulated supervisory view. Not an official Insurance Authority system.',
       mark: 'IA', user: 'Supervision analyst', userRole: 'Demo profile', initials: 'SA', email: 'supervision@ia-demo.test', home: 'recon',
-      nav: [['recon', 'Register Reconciliation'], ['market', 'Licensed Market'], ['audit', 'Audit Trail']],
+      nav: [['recon', 'Register Reconciliation'], ['aml', 'AML/CTF Enforcement'], ['market', 'Licensed Market'], ['audit', 'Audit Trail']],
       blurb: 'Simulated supervisory view. Not an official Insurance Authority system. Reads the published register of 191 licensed entities.' },
   ];
 
@@ -1251,6 +1251,9 @@
     register: { title: 'Licensed Companies register (19 November 2026)', titleAr: 'سجل الشركات المرخصة', onIA: true, url: 'https://www.ia.gov.sa/Licenses/Licensed%20Companies%2019November.pdf' },
     pdpl: { title: 'Personal Data Protection Law', titleAr: 'نظام حماية البيانات الشخصية', onIA: false, origin: 'SDAIA (sdaia.gov.sa)', originAr: 'سدايا (sdaia.gov.sa)', url: 'https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf' },
     antifraud: { title: 'Anti Fraud Regulation (SAMA, 18 December 2008)', titleAr: 'لائحة مكافحة الاحتيال في شركات التأمين وشركات المهن الحرة (2008)', onIA: true, url: 'https://www.ia.gov.sa/Regulations/' + encodeURI('لائحة مكافحة الاحتيال في شركات التأمين وشركات المهن الحرة في المملكة العربية السعودية') + '.pdf' },
+    amlLaw: { title: 'Anti-Money Laundering Law (Royal Decree M/20, 05/02/1439H)', titleAr: 'نظام مكافحة غسل الأموال (المرسوم الملكي م/20 بتاريخ 1439/02/05هـ)', onIA: false, origin: 'SAMA Rulebook (rulebook.sama.gov.sa)', originAr: 'دليل أنظمة البنك المركزي (rulebook.sama.gov.sa)', url: 'https://rulebook.sama.gov.sa/en/anti-money-laundering-law' },
+    ctfLaw: { title: 'Law on Combating Terrorism Crimes and its Financing (Royal Decree M/21, 12/02/1439H)', titleAr: 'نظام مكافحة جرائم الإرهاب وتمويله (المرسوم الملكي م/21 بتاريخ 1439/02/12هـ)', onIA: false, origin: 'SAMA Rulebook (rulebook.sama.gov.sa)', originAr: 'دليل أنظمة البنك المركزي (rulebook.sama.gov.sa)', url: 'https://rulebook.sama.gov.sa/en/law-combating-financing-terrorism' },
+    amlGuide: { title: 'SAMA AML/CTF Guide (circular 18318/486, 17 Nov 2019)', titleAr: 'دليل مكافحة غسل الأموال وتمويل الإرهاب الصادر عن البنك المركزي (التعميم 18318/486)', onIA: false, origin: 'SAMA Rulebook (rulebook.sama.gov.sa)', originAr: 'دليل أنظمة البنك المركزي (rulebook.sama.gov.sa)', url: 'https://rulebook.sama.gov.sa/en/guidance-anti-money-laundering-and-combating-terrorist-financing' },
     istitlaa: { title: 'Istitlaa public consultation platform', titleAr: 'منصة استطلاع', onIA: false, origin: 'Istitlaa (istitlaa.scbc.gov.sa)', originAr: 'منصة استطلاع (istitlaa.scbc.gov.sa)', url: 'https://istitlaa.scbc.gov.sa/' },
   };
 
@@ -1258,13 +1261,75 @@
     org: 'Rawabi Health Cooperative Insurance (fictional)', orgAr: 'روابي للتأمين الصحي التعاوني (وهمية)', mark: 'R',
     orgNote: 'Fictional licensed health insurer · all company figures are mock',
     user: 'Rand Al-Kharashi', userRole: 'Chief Compliance Officer', initials: 'RA', home: 'supervision',
-    nav: [['supervision', 'Supervision Overview'], ['returns', 'Returns Calendar'], ['art76', 'Article 76 Watch'], ['consult', 'Consultations'], ['pdpl', 'Data Protection (PDPL)'], ['fraud', 'Fraud Indicator Checks'], ['vault', 'Evidence Vault'], ['audit', 'Audit Trail'], ['market', 'Licensed Market'], ['pricing', 'Pricing'], ['settings', 'Settings']],
+    nav: [['supervision', 'Supervision Overview'], ['returns', 'Returns Calendar'], ['art76', 'Article 76 Watch'], ['consult', 'Consultations'], ['pdpl', 'Data Protection (PDPL)'], ['aml', 'AML/CTF'], ['fraud', 'Fraud Indicator Checks'], ['vault', 'Evidence Vault'], ['audit', 'Audit Trail'], ['market', 'Licensed Market'], ['pricing', 'Pricing'], ['settings', 'Settings']],
   };
+  // ===== AML/CTF (added 4 Dec 2026) =====
+  // Rule text: official English from SAMA's rulebook (rulebook.sama.gov.sa). The AML Law and the CTF Law bind every financial
+  // institution; SAMA's AML/CTF Guide (circular 18318/486, 17 Nov 2019) replaced SAMA's 2012 insurance-specific AML rules and is the
+  // Guide named in Insurtech Rules Art. 1. The Insurance Authority now supervises insurers for AML and fines under AML Law Art. 25
+  // and CTF Law Art. 83. Owners, status, evidence and monitor figures are MOCK.
+  const AM = (id, art, src, area, title, excerpt, owner, status, evidence) => ({ id, art, src, area, title, excerpt, owner, status, evidence });
+  D.aml = [
+    AM('AM-01', 'Art. 5', 'amlLaw', 'risk', 'Identify, assess and document ML risks', 'Financial Institutions (FIs), Designated Non-Financial Businesses and Professions (DNFBPs)shall identify, assess, and document their money laundering risks and keep it up to date, taking into account a wide range of risk factors, including those relating to its customers, countries or geographic areas, products, services, transactions and delivery channels, and provide risk assessment reports to the supervisory authorities upon request. The risk assessment under this Article shall include an assessment, prior to their use, of the risks associated with new products, business practices and technologies.', 'Rand', 'Gap', 1),
+    AM('AM-02', 'Art. 7', 'amlLaw', 'cdd', 'Customer due diligence, enhanced where risk is higher', 'FIs and DNFBPs shall: 1- Apply due diligence measures to their customers and the Implementing Regulation shall set forth the instances in which such measures shall be taken and the types of measures to be taken. 2- Determine the extent of due diligence measures based on the risks relation to a customer or business relationship. Where a higher risk of money laundering was identified, they shall apply enhanced due diligence measures.', 'Noura', 'In progress', 2),
+    AM('AM-03', 'Art. 8', 'amlLaw', 'cdd', 'Screen for politically exposed persons', 'FIs and DNFBPs shall use appropriate systems to determine whether a customer or beneficial owner is or has become assignee with a prominent public function in the Kingdom or a foreign country; or with a senior management position in an international organization and if so, apply additional measures as prescribed by the Implementing Regulation.', 'Noura', 'Compliant', 2),
+    AM('AM-04', 'Art. 11(1)', 'amlLaw', 'cdd', 'Enhanced due diligence for high-risk countries', '1- FIs and DNFBPs shall apply enhanced due diligence measures proportionate to the risks involving business relationships and transactions with a person from a country that was identified as high risk by the FI or DNFBP or the Anti-Money Laundering Permanent Committee.', 'Noura', 'In progress', 1),
+    AM('AM-05', 'Art. 13', 'amlLaw', 'monitoring', 'Ongoing monitoring of transactions', 'FIs and DNFBPs shall: 1- Monitor and scrutinize transactions, document and data on an ongoing basis to ensure that they are consistent with the reporting entity’s knowledge of the customer, the customer’s commercial activities and risk profile, and where necessary the customer\'s source of funds. 2- Examine any complex and unusual large transaction, and any unusual pattern of transactions that has no clear economic or legal objective.', 'Omar', 'Gap', 0),
+    AM('AM-06', 'Art. 14(1)', 'amlLaw', 'compliance', 'Internal AML policies, procedures and controls', 'FIs and DNFBPs shall: A- Have in place and effectively implement internal policies, procedures and controls against money laundering aimed at managing and mitigating any risks identified as clarified in Article 5. The policies, procedures and controls shall be proportionate to the nature and size of the FI and DNFBP’s business and shall be approved by senior management. FI and DNFBP shall review and enhance them as needed. B- Apply its internal policies, procedures and controls said in (A) of this Article, to all of its branches and majority-owned subsidiaries.', 'Rand', 'Compliant', 3),
+    AM('AM-07', 'Art. 15', 'amlLaw', 'reporting', 'Report suspicious transactions to the General Directorate of Financial Intelligence', 'FIs, DNFBPs, and NPOs including the attorneys and any person providing legal or accounting type services, that suspects or has reasonable grounds to suspect that funds or parts thereof, regardless of their amounts, are proceeds of crime or are related to money laundering or that such funds will be used in acts of money laundering, including attempts to initiate such a transaction, shall Promptly and directly take the following measures: 1- Report such transaction to the General Directorate of Financial Intelligence; and provide a detailed report including all available data and information on such transaction and relevant parties. 2- Promptly and fully respond to requests from the Directorate for additional information.', 'Rand', 'Compliant', 1),
+    AM('AM-08', 'Art. 16(1)', 'amlLaw', 'reporting', 'Do not tip off the customer', '1- FIs, DNFBPs, and NPOs as well as their Members of Board of Directors, directors, Members of its executive or supervisory management, and employees are prohibited from disclosing to a customer or any other person the fact that a report under this Law or related information will be, is being or has been submitted to the Directorate, or that a criminal investigation is being or has been carried out. ...', 'Rand', 'Compliant', 1),
+    AM('AM-09', 'Art. 12', 'amlLaw', 'records', 'Keep records for at least ten years', '1- FIs and DNFBPs shall, for all domestic or international financial transactions as well as commercial and monetary transactions, keep all records and documents for a period of no less than ten years from the date of concluding the transaction or closure of account. 2- FIs and DNFBPs shall keep all records obtained through due diligence measures, account files and business correspondences and copies of personal identification documents, including the results of any analysis undertaken, for at least ten years after the business relationship has ended ...', 'Omar', 'In progress', 1),
+  ];
+  // What the supervisor may impose: AML Law Art. 25 (CTF Law Art. 83 has the same list; item 9 there reads "withdraw").
+  D.amlMeasures = { excerpt: 'Without prejudice to any stricter sanctions and subject to the procedures provided for in other laws, if the supervisory authority find that FIs, DNFBPs, and NPOs or any of their directors, board members, executive or supervisory management members failed to comply with any provision of this Law, its Implementing Regulation or relevant decisions or circulars, or any violation referred from other competent authority, the supervisory authority may impose one or more of the following measures: 1. Issue a written warning; 2. Issue an order to comply with a specific instruction; 3. Issue an order to provide regular reports on the measures taken to address the identified violation; 4. Impose a monetary fine of up to 5.000.000 riyals per violation; ... 9. Suspend, restrict or revoke the license;' };
+  // Areas the Insurance Authority names in its AML penalty notices.
+  D.amlAreas = {
+    risk: { en: 'Risk assessment', ar: 'تقييم المخاطر' }, cdd: { en: 'Due diligence and beneficial owner', ar: 'العناية الواجبة والمستفيد الحقيقي' },
+    monitoring: { en: 'Monitoring and ongoing review', ar: 'المراقبة والمراجعة المستمرة' }, compliance: { en: 'Compliance arrangements and governance', ar: 'ترتيبات الالتزام والحوكمة' },
+    tfs: { en: 'Targeted financial sanctions', ar: 'العقوبات المالية المستهدفة' }, reporting: { en: 'Suspicious transaction reporting', ar: 'الإبلاغ عن العمليات المشتبه بها' },
+    records: { en: 'Record keeping', ar: 'حفظ السجلات' }, training: { en: 'Training', ar: 'التدريب' },
+  };
+  // REAL: AML/CTF penalty notices published by the Insurance Authority (ia.gov.sa news pages 80 and 101-127, read 4 Dec 2026).
+  // Firms are not named in the notices. 'decided' is the decision date as printed.
+  const PN = (n, published, decided, amount, firm, areas, ctf, extra) => ({ n, url: 'https://www.ia.gov.sa/en/media-center/news/' + n, published, decided, amount, firm, areas, ctf, extra: extra || null });
+  D.amlPenalties = [
+    PN(125, '20 Aug 2026', '20 Aug 2026', 650000, 'insurer', ['cdd', 'monitoring', 'records', 'training', 'tfs'], true),
+    PN(124, '18 Aug 2026', '18 Aug 2026', 300000, 'support', ['cdd', 'risk'], true),
+    PN(121, '16 Aug 2026', '03 Aug 2026', 910000, 'insurer', ['risk', 'cdd', 'monitoring', 'compliance'], true),
+    PN(120, '16 Aug 2026', '10 Aug 2026', 480000, 'support', ['compliance', 'tfs', 'reporting'], true),
+    PN(114, '04 Jun 2026', '26 May 2026', 807000, 'insurer', ['risk', 'cdd'], true),
+    PN(113, '04 Jun 2026', '26 May 2026', 500000, 'insurer', ['cdd', 'compliance'], true),
+    PN(112, '04 Jun 2026', '31 May 2026', 300000, 'insurer', ['risk', 'cdd'], true),
+    PN(109, '20 May 2026', '13 May 2026', 250000, 'insurer', ['risk', 'monitoring'], false),
+    PN(108, '20 May 2026', '10 May 2026', 875000, 'insurer', ['risk', 'cdd', 'monitoring', 'compliance'], false),
+    PN(106, '07 Apr 2026', '25 Mar 2026', 500000, 'insurer', ['monitoring'], false),
+    PN(105, '07 Apr 2026', '11 Mar 2026', 880000, 'insurer', ['risk', 'cdd', 'monitoring'], false, { en: 'Ordered to appoint an independent external consultant at its own expense', ar: 'أُلزمت بتعيين استشاري خارجي مستقل على نفقتها' }),
+    PN(80, '30 Oct 2025', '28 Oct 2025', 1000000, 'insurer', [], false),
+  ];
+  // MOCK monitors for the licensed insurer, one per area the Authority fines most often. Thresholds are Hawkmatech's design.
+  D.amlMonitors = [
+    { area: 'risk', status: 'Breach', signal: 'Enterprise ML/TF risk assessment last approved 412 days ago. The telemedicine add-on launched on 1 Oct 2026 without a prior risk assessment.', signalAr: 'آخر اعتماد لتقييم مخاطر غسل الأموال وتمويل الإرهاب قبل 412 يوماً. أُطلقت إضافة الطب الاتصالي في 1 أكتوبر 2026 دون تقييم مسبق للمخاطر.', test: 'Assessment reviewed within 12 months and before any new product (Art. 5)', testAr: 'مراجعة التقييم خلال 12 شهراً وقبل أي منتج جديد (المادة 5)', ob: 'AM-01' },
+    { area: 'cdd', status: 'At risk', signal: '1,874 of 1,920 group-policy customer files complete. 6 corporate customers have no verified beneficial owner.', signalAr: 'اكتمل 1,874 من 1,920 ملف عميل في الوثائق الجماعية. 6 عملاء من الشركات دون مستفيد حقيقي موثّق.', test: 'Every file complete, every beneficial owner verified (Arts. 7 and 8)', testAr: 'اكتمال كل ملف وتوثيق كل مستفيد حقيقي (المادتان 7 و8)', ob: 'AM-02' },
+    { area: 'monitoring', status: 'At risk', signal: '38 transaction-monitoring alerts open, 11 of them older than 30 days.', signalAr: '38 تنبيهاً مفتوحاً في مراقبة العمليات، منها 11 تجاوزت 30 يوماً.', test: 'No alert open longer than 30 days (Art. 13)', testAr: 'لا يبقى أي تنبيه مفتوحاً أكثر من 30 يوماً (المادة 13)', ob: 'AM-05' },
+    { area: 'compliance', status: 'OK', signal: 'AML policy approved by the board on 14 Sep 2026. MLRO in post. Annual AML training completed by 96% of staff.', signalAr: 'اعتمد مجلس الإدارة سياسة مكافحة غسل الأموال في 14 سبتمبر 2026. مسؤول الإبلاغ في منصبه. أكمل 96% من الموظفين التدريب السنوي.', test: 'Policy approved by senior management within 12 months; training above 90% (Art. 14)', testAr: 'اعتماد السياسة من الإدارة العليا خلال 12 شهراً؛ والتدريب فوق 90% (المادة 14)', ob: 'AM-06' },
+  ];
+  // MOCK screening lists for the customer upload. Country codes XA, XB, XC are ISO 3166 user-assigned codes, not real countries.
+  D.amlWatch = ['Mock Listed Person One', 'Mock Listed Trading Co', 'Mock Listed Person Two'];
+  D.amlHighRisk = ['XA', 'XB', 'XC'];
+  Object.assign(D.tr, {
+    'AML/CTF': 'مكافحة غسل الأموال وتمويل الإرهاب', 'AML/CTF Enforcement': 'إنفاذ مكافحة غسل الأموال',
+    'Identify, assess and document ML risks': 'تحديد مخاطر غسل الأموال وتقييمها وتوثيقها', 'Customer due diligence, enhanced where risk is higher': 'العناية الواجبة تجاه العملاء، والمعززة عند ارتفاع المخاطر',
+    'Screen for politically exposed persons': 'التحقق من الأشخاص السياسيين ممثلي المخاطر', 'Enhanced due diligence for high-risk countries': 'العناية الواجبة المعززة للدول عالية المخاطر',
+    'Ongoing monitoring of transactions': 'المراقبة المستمرة للعمليات', 'Internal AML policies, procedures and controls': 'السياسات والإجراءات والضوابط الداخلية لمكافحة غسل الأموال',
+    'Report suspicious transactions to the General Directorate of Financial Intelligence': 'الإبلاغ عن العمليات المشتبه بها للإدارة العامة للتحريات المالية', 'Do not tip off the customer': 'عدم تنبيه العميل',
+    'Keep records for at least ten years': 'حفظ السجلات عشر سنوات على الأقل', 'Breach': 'مخالفة', 'At risk': 'معرّض للمخالفة', 'OK': 'سليم',
+  });
   // Sources for the update feed
   D.updates.forEach(u => { u.srcKey = u.id === 'U1' ? 'impl' : u.id === 'U2' ? 'rules' : 'istitlaa'; });
   // Licensed-mode services. status: Live = grounded in a loaded source; Mock = screen runs on mock data; Planned = not built or not grounded.
   D.services = [
     { go: 'art76', title: 'Article 76 Watch', titleAr: 'رصد المادة 76', desc: 'Eleven licence-withdrawal grounds, evaluated against mock company signals.', descAr: 'أحد عشر سبباً لسحب الترخيص، تُقيَّم مقابل مؤشرات تجريبية للشركة.', status: 'Live', src: 'impl' },
+    { go: 'aml', title: 'AML/CTF', titleAr: 'مكافحة غسل الأموال وتمويل الإرهاب', desc: 'Nine AML Law obligations, four monitors for the areas the Authority fines most, and policyholder screening.', descAr: 'تسعة التزامات من نظام مكافحة غسل الأموال، وأربعة مؤشرات رصد للمجالات الأكثر تعرضاً للغرامات، وفحص حملة الوثائق.', status: 'Live', src: 'amlLaw' },
     { go: 'fraud', title: 'Fraud indicator checks', titleAr: 'فحص مؤشرات الاحتيال', desc: 'Ten policyholder indicators from Table III, run on 12 mock claims.', descAr: 'عشرة مؤشرات من الجدول الثالث، تُطبَّق على 12 مطالبة تجريبية.', status: 'Live', src: 'antifraud' },
     { go: 'pdpl', title: 'Data protection (PDPL)', titleAr: 'حماية البيانات الشخصية', desc: 'Seven controller obligations from the Personal Data Protection Law.', descAr: 'سبعة التزامات على جهة التحكم من نظام حماية البيانات الشخصية.', status: 'Live', src: 'pdpl' },
     { go: 'consult', title: 'Consultations tracker', titleAr: 'متابعة الاستطلاعات', desc: 'Open consultation drafts, tracked and never treated as binding.', descAr: 'مسودات الاستطلاع المفتوحة، تُتابَع ولا تُعامل كالتزام.', status: 'Live', src: 'istitlaa' },
@@ -1417,6 +1482,12 @@
       descAr: 'يُطابق كل صف مع سجل الهيئة (إصدار 19 نوفمبر 2026) برقم الهوية الموحد ثم رقم الترخيص ثم الاسم المطابق، ويُعطى نتيجة تاريخ الانتهاء المطبوع.',
       cols: ['name'], anyOf: ['unified_id', 'licence_no'], opt: ['unified_id', 'licence_no'],
       sample: [['Example Reinsurance Broker (mock)', '7000000000', '']] },
+    { id: 'customers', en: 'Policyholder and payee list', ar: 'قائمة حملة الوثائق والمستفيدين', for: ['licensed'], link: null, accept: '.csv',
+      fmt: 'CSV, one row per customer or payee', fmtAr: 'CSV، صف لكل عميل أو مستفيد',
+      desc: 'Screened for AML/CTF: the name against a watchlist, the country of residence against a high-risk list, the PEP flag, and a beneficial owner for every company. Both lists are mock in this prototype; a live service would use the official lists. Results appear on the AML/CTF screen.',
+      descAr: 'يُفحص لأغراض مكافحة غسل الأموال: الاسم مقابل قائمة رصد، وبلد الإقامة مقابل قائمة الدول عالية المخاطر، ومؤشر الشخص السياسي، والمستفيد الحقيقي لكل شركة. القائمتان تجريبيتان في هذا النموذج؛ والخدمة الفعلية تستخدم القوائم الرسمية. تظهر النتائج في شاشة مكافحة غسل الأموال.',
+      cols: ['customer_id', 'name', 'customer_type', 'nationality', 'residence_country'], opt: ['pep_declared', 'beneficial_owner', 'annual_premium_sar'], numeric: ['annual_premium_sar'],
+      sample: [['C-1001', 'Sample Policyholder (mock)', 'individual', 'SA', 'SA', 'no', '', '4200'], ['C-1002', 'Sample Trading Co (mock)', 'entity', 'SA', 'SA', 'no', '', '185000'], ['C-1003', 'Sample Official (mock)', 'individual', 'SA', 'SA', 'yes', '', '9800'], ['C-1004', 'Sample Resident Abroad (mock)', 'individual', 'XA', 'XA', 'no', '', '3100'], ['C-1005', 'Mock Listed Person One', 'individual', 'XB', 'XB', 'no', '', '1500']] },
     { id: 'regdoc', en: 'Regulatory document received', ar: 'مستند رقابي وارد', for: ['applying', 'licensed', 'reinsurer'], link: null, accept: '.pdf',
       fmt: 'PDF', fmtAr: 'PDF',
       desc: 'A circular, draft rule or letter from the Authority. Logged for extraction review. In this prototype the extraction demo runs on the built-in sample, not on the uploaded file.',
