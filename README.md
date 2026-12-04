@@ -21,6 +21,8 @@ whom, and what proves it was done.
 - **Licensing readiness** — every requirement for a licence, with status and attached evidence
 - **Extraction review** — a new circular parsed into candidate obligations; nothing enters the register until a human approves it
 - **Obligation register** — owner, deadline, procedure, evidence and risk on every line
+- **Licensed market**: all 191 entities on the Insurance Authority's licensed companies register (19 November 2026 edition), with licence expiry in Gregorian and Hijri and a computed licence status
+- **Article 76 watch**: the 11 licence-withdrawal grounds of the Implementing Regulations, Art. 76(1), as live monitored conditions with official English and Arabic text
 
 ## How it works
 
@@ -52,7 +54,7 @@ the layout is unaffected.
 | Path | Purpose |
 |---|---|
 | `index.html` | The prototype |
-| `hawkma-data.js` | Sample obligation and rulebook data |
+| `hawkma-data.js` | Obligations from the Insurtech Rules and Implementing Regulations (official text), the IA licensed register, Article 76 grounds, and mock company data |
 | `support.js` | Runtime helpers |
 | `_ds/` | Design-system bundle (tokens, styles) |
 
