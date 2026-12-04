@@ -169,6 +169,7 @@ mark.bad{background:var(--red-soft);box-shadow:0 0 0 2px var(--red-soft)}
 .opt .ck{width:16px;height:16px;border-radius:4px;border:1.5px solid currentColor;display:inline-flex;align-items:center;justify-content:center}
 .opt.on .ck{background:var(--gold);border-color:var(--gold)}
 .result{position:sticky;top:128px;padding:20px;max-height:calc(100vh - 250px);display:flex;flex-direction:column}
+.result .btn,.result .splitbar,.result .legend{flex:none}
 .result .big{font-size:40px;font-weight:700;line-height:1}
 .result .big small{font-size:17px;color:var(--muted);font-weight:600}
 .result .rl{margin-top:12px;flex:1;min-height:80px;overflow:auto;padding-inline-end:4px}

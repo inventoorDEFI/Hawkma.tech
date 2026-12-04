@@ -363,7 +363,7 @@ function Dashboard(){
         <div class="legend">${["compliant","progress","pending","gap"].map(s=>`<span><i class="dot" style="background:${STATUS[s][3]}"></i>${L(STATUS[s][0],STATUS[s][1])} <b class="num">${by(s)}</b></span>`).join("")}</div></div>
       <div class="card kpi"><div class="label">${L("الالتزامات المنطبقة","Applicable obligations")}</div><div class="v num">${c.applies}<small> / ${c.total}</small></div><div class="s">${L(`${c.out} مستبعدة حسب ملف الشركة · ${c.judge} تحتاج تقديركم`,`${c.out} excluded by your profile · ${c.judge} need judgement`)}</div></div>
       <div class="card kpi hl"><div class="label" style="color:#8A6418">${L("تحمي المؤمَّن له مباشرة","Protect policyholders directly")}</div><div class="v num">${ben.length}</div><div class="s" style="color:var(--red);font-weight:600">${L(`${benGaps.length} فجوة تمسّه الآن`,`${benGaps.length} gaps affect them now`)}</div></div>
-      <div class="card kpi"><div class="label">${L("مواعيد خلال 30 يوماً","Due in 30 days")}</div><div class="v num">${due.length}</div><div class="s">${due.slice(0,2).map(o=>esc(obTitle(o))).join(" · ")||"—"}</div></div>
+      <div class="card kpi"><div class="label">${L("مواعيد خلال 30 يوماً","Due in 30 days")}</div><div class="v num">${due.length}</div><div class="s">${due.slice(0,2).map(o=>esc(obTitle(o))).join(" · ")||"-"}</div></div>
     </div>
     <div class="grid2">
       <div class="card pad"><div class="sect-h"><h3>${L("فجوات تمس المؤمَّن له","Gaps that affect policyholders")}</h3><a class="link small" style="margin-inline-start:auto" href="#/company/register">${L("السجل كاملاً","Full register")}</a></div>
