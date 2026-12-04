@@ -11,7 +11,7 @@
 <helmet>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
-<script src="./hawkma-data.js?v=a1"></script>
+<script src="./hawkma-data.js?v=u4"></script>
 <style>
   body { margin:0; background:#E9EBED; font-family:'IBM Plex Sans',sans-serif; color:#0B1B2E; }
   a { color:#7A5A12; text-decoration:none; } a:hover { color:#B8862B; }
@@ -562,6 +562,34 @@
               <span style="font-size:12px; color:#5A6A78">{{ cp.summary }}</span>
             </div>
           </div>
+          <div style="background:#FFFFFF; border:1px solid #E2E6E9; padding:18px 22px; display:flex; flex-direction:column; gap:12px">
+            <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">{{ up.title }}</span>
+            <div style="display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap">
+              <label style="display:flex; flex-direction:column; gap:4px; font-size:11px; color:#5A6A78">{{ up.typeLbl }}<select value="{{ up.type }}" onChange="{{ up.setType }}" style="height:38px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E; min-width:240px"><sc-for list="{{ up.typeOptions }}" as="o"><option value="{{ o.v }}">{{ o.label }}</option></sc-for></select></label>
+              <sc-if value="{{ up.needOb }}"><label style="display:flex; flex-direction:column; gap:4px; font-size:11px; color:#5A6A78">{{ up.linkLbl }}<select value="{{ up.upOb }}" onChange="{{ up.setOb }}" style="height:38px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E; max-width:460px"><sc-for list="{{ up.obOptions }}" as="o"><option value="{{ o.v }}">{{ o.label }}</option></sc-for></select></label></sc-if>
+              <sc-if value="{{ up.needRet }}"><label style="display:flex; flex-direction:column; gap:4px; font-size:11px; color:#5A6A78">{{ up.linkLbl }}<select value="{{ up.upRet }}" onChange="{{ up.setRet }}" style="height:38px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E; max-width:460px"><sc-for list="{{ up.retOptions }}" as="o"><option value="{{ o.v }}">{{ o.label }}</option></sc-for></select></label></sc-if>
+              <label style="display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:#FFFFFF; background:#06694A; padding:10px 16px; cursor:pointer"><svg viewBox="0 0 24 24" width="16" height="16"><use href="#i-upload"></use></svg>{{ up.chooseLbl }}<input type="file" accept="{{ up.accept }}" onChange="{{ up.onFile }}" style="display:none"></label>
+              <sc-if value="{{ up.hasTemplate }}"><button onClick="{{ up.template }}" style="height:38px; font-size:12px; font-weight:600; color:#0B1B2E; background:#FFFFFF; border:1px solid #0B1B2E; padding:0 14px">{{ up.templateLbl }}</button></sc-if>
+            </div>
+            <span style="font-size:13px; color:#0B1B2E; line-height:1.5">{{ up.desc }}</span>
+            <span style="font-size:12px; color:#5A6A78">{{ up.fmt }}</span>
+            <sc-if value="{{ up.hasTemplate }}"><span style="font-size:12px; color:#5A6A78"><bdi>{{ up.colsLbl }}</bdi></span></sc-if>
+            <span style="font-size:11px; color:#8FA2B0">{{ up.hint }}</span>
+            <sc-if value="{{ up.has }}">
+              <table style="width:100%; border-collapse:collapse; font-size:13px">
+                <thead><tr style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#5A6A78; text-align:start"><sc-for list="{{ up.head }}" as="h"><th style="padding:8px 10px; border-bottom:1px solid #E2E6E9">{{ h }}</th></sc-for></tr></thead>
+                <tbody><sc-for list="{{ up.rows }}" as="u"><tr style="border-bottom:1px solid #EBEFF1; vertical-align:top"><td style="padding:8px 10px"><span style="display:flex; flex-direction:column; gap:2px"><span style="font-weight:500">{{ u.name }}</span><span style="font-size:11px; color:#8FA2B0">{{ u.size }}</span></span></td><td style="padding:8px 10px; color:#4A5A68">{{ u.type }}</td><td style="padding:8px 10px; color:#7A5A12; font-weight:600; white-space:nowrap">{{ u.link }}</td><td style="padding:8px 10px"><span style="display:flex; flex-direction:column; gap:4px; align-items:flex-start"><span style="{{ u.checkStyle }}">{{ u.check }}</span><span style="font-size:11px; color:#5A6A78; max-width:340px">{{ u.checkNote }}</span></span></td><td style="padding:8px 10px; color:#4A5A68; white-space:nowrap">{{ u.when }}</td><td style="padding:8px 10px; color:#4A5A68">{{ u.who }}</td></tr></sc-for></tbody>
+              </table>
+            </sc-if>
+            <sc-if value="{{ up.none }}"><span style="font-size:12px; color:#8FA2B0">{{ up.noneLbl }}</span></sc-if>
+          </div>
+          <sc-if value="{{ up.cpHas }}"><div style="background:#FFFFFF; border:1px solid #E2E6E9; padding:18px 22px; display:flex; flex-direction:column; gap:10px">
+            <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">{{ up.cpTitle }}</span>
+            <table style="width:100%; border-collapse:collapse; font-size:13px">
+              <thead><tr style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#5A6A78; text-align:start"><sc-for list="{{ up.cpHead }}" as="h"><th style="padding:8px 10px; border-bottom:1px solid #E2E6E9">{{ h }}</th></sc-for></tr></thead>
+              <tbody><sc-for list="{{ up.cpRows }}" as="r"><tr style="border-bottom:1px solid #EBEFF1; vertical-align:top"><td style="padding:8px 10px; font-weight:500">{{ r.given }}</td><td style="padding:8px 10px; color:#4A5A68; font-variant-numeric:tabular-nums"><bdi>{{ r.id }}</bdi></td><td style="padding:8px 10px"><span style="display:flex; flex-direction:column; gap:2px"><span style="color:#0B1B2E">{{ r.match }}</span><span style="font-size:11px; color:#8FA2B0">{{ r.type }}</span></span></td><td style="padding:8px 10px"><span style="display:flex; flex-direction:column; gap:4px; align-items:flex-start"><span style="{{ r.resultStyle }}">{{ r.result }}</span><span style="font-size:11px; color:#5A6A78; max-width:300px">{{ r.note }}</span></span></td></tr></sc-for></tbody>
+            </table>
+          </div></sc-if>
           <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:12px">
             <sc-for list="{{ cp.tiles }}" as="t">
               <button onClick="{{ t.pick }}" style="{{ t.style }}">
@@ -719,19 +747,25 @@
             </div>
           </div>
           <div style="background:#FFFFFF; border:1px solid #E2E6E9; padding:18px 22px; display:flex; flex-direction:column; gap:12px">
-            <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">{{ lx.upTitle }}</span>
-            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap">
-              <select value="{{ lx.upOb }}" onChange="{{ lx.setUpOb }}" style="height:38px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E; max-width:520px"><sc-for list="{{ lx.obOptions }}" as="o"><option value="{{ o.v }}">{{ o.label }}</option></sc-for></select>
-              <label style="display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:#FFFFFF; background:#06694A; padding:10px 16px; cursor:pointer"><svg viewBox="0 0 24 24" width="16" height="16"><use href="#i-upload"></use></svg>{{ L.k154 }}<input type="file" onChange="{{ lx.onFile }}" style="display:none"></label>
+            <span style="font-size:11px; font-weight:600; letter-spacing:0.14em; color:#5A6A78">{{ up.title }}</span>
+            <div style="display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap">
+              <label style="display:flex; flex-direction:column; gap:4px; font-size:11px; color:#5A6A78">{{ up.typeLbl }}<select value="{{ up.type }}" onChange="{{ up.setType }}" style="height:38px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E; min-width:240px"><sc-for list="{{ up.typeOptions }}" as="o"><option value="{{ o.v }}">{{ o.label }}</option></sc-for></select></label>
+              <sc-if value="{{ up.needOb }}"><label style="display:flex; flex-direction:column; gap:4px; font-size:11px; color:#5A6A78">{{ up.linkLbl }}<select value="{{ up.upOb }}" onChange="{{ up.setOb }}" style="height:38px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E; max-width:460px"><sc-for list="{{ up.obOptions }}" as="o"><option value="{{ o.v }}">{{ o.label }}</option></sc-for></select></label></sc-if>
+              <sc-if value="{{ up.needRet }}"><label style="display:flex; flex-direction:column; gap:4px; font-size:11px; color:#5A6A78">{{ up.linkLbl }}<select value="{{ up.upRet }}" onChange="{{ up.setRet }}" style="height:38px; border:1px solid #E2E6E9; background:#FFFFFF; padding:0 10px; font-size:13px; color:#0B1B2E; max-width:460px"><sc-for list="{{ up.retOptions }}" as="o"><option value="{{ o.v }}">{{ o.label }}</option></sc-for></select></label></sc-if>
+              <label style="display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:#FFFFFF; background:#06694A; padding:10px 16px; cursor:pointer"><svg viewBox="0 0 24 24" width="16" height="16"><use href="#i-upload"></use></svg>{{ up.chooseLbl }}<input type="file" accept="{{ up.accept }}" onChange="{{ up.onFile }}" style="display:none"></label>
+              <sc-if value="{{ up.hasTemplate }}"><button onClick="{{ up.template }}" style="height:38px; font-size:12px; font-weight:600; color:#0B1B2E; background:#FFFFFF; border:1px solid #0B1B2E; padding:0 14px">{{ up.templateLbl }}</button></sc-if>
             </div>
-            <span style="font-size:12px; color:#5A6A78">{{ lx.upHint }}</span>
-            <sc-if value="{{ lx.hasUploads }}">
+            <span style="font-size:13px; color:#0B1B2E; line-height:1.5">{{ up.desc }}</span>
+            <span style="font-size:12px; color:#5A6A78">{{ up.fmt }}</span>
+            <sc-if value="{{ up.hasTemplate }}"><span style="font-size:12px; color:#5A6A78"><bdi>{{ up.colsLbl }}</bdi></span></sc-if>
+            <span style="font-size:11px; color:#8FA2B0">{{ up.hint }}</span>
+            <sc-if value="{{ up.has }}">
               <table style="width:100%; border-collapse:collapse; font-size:13px">
-                <thead><tr style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#5A6A78; text-align:start"><sc-for list="{{ lx.upHead }}" as="h"><th style="padding:8px 10px; border-bottom:1px solid #E2E6E9">{{ h }}</th></sc-for></tr></thead>
-                <tbody><sc-for list="{{ lx.uploads }}" as="u"><tr style="border-bottom:1px solid #EBEFF1"><td style="padding:8px 10px; font-weight:500">{{ u.name }}</td><td style="padding:8px 10px; color:#4A5A68; white-space:nowrap">{{ u.size }}</td><td style="padding:8px 10px; color:#7A5A12; font-weight:600">{{ u.ob }}</td><td style="padding:8px 10px; color:#4A5A68; white-space:nowrap">{{ u.when }}</td><td style="padding:8px 10px; color:#4A5A68">{{ u.who }}</td></tr></sc-for></tbody>
+                <thead><tr style="font-size:10px; font-weight:600; letter-spacing:0.1em; color:#5A6A78; text-align:start"><sc-for list="{{ up.head }}" as="h"><th style="padding:8px 10px; border-bottom:1px solid #E2E6E9">{{ h }}</th></sc-for></tr></thead>
+                <tbody><sc-for list="{{ up.rows }}" as="u"><tr style="border-bottom:1px solid #EBEFF1; vertical-align:top"><td style="padding:8px 10px"><span style="display:flex; flex-direction:column; gap:2px"><span style="font-weight:500">{{ u.name }}</span><span style="font-size:11px; color:#8FA2B0">{{ u.size }}</span></span></td><td style="padding:8px 10px; color:#4A5A68">{{ u.type }}</td><td style="padding:8px 10px; color:#7A5A12; font-weight:600; white-space:nowrap">{{ u.link }}</td><td style="padding:8px 10px"><span style="display:flex; flex-direction:column; gap:4px; align-items:flex-start"><span style="{{ u.checkStyle }}">{{ u.check }}</span><span style="font-size:11px; color:#5A6A78; max-width:340px">{{ u.checkNote }}</span></span></td><td style="padding:8px 10px; color:#4A5A68; white-space:nowrap">{{ u.when }}</td><td style="padding:8px 10px; color:#4A5A68">{{ u.who }}</td></tr></sc-for></tbody>
               </table>
             </sc-if>
-            <sc-if value="{{ lx.noUploads }}"><span style="font-size:12px; color:#8FA2B0">{{ lx.noUploadsLbl }}</span></sc-if>
+            <sc-if value="{{ up.none }}"><span style="font-size:12px; color:#8FA2B0">{{ up.noneLbl }}</span></sc-if>
           </div>
           <sc-if value="{{ lx.applying }}"><div style="background:#FFFFFF; border:1px solid #E2E6E9">
             <table style="width:100%; border-collapse:collapse; font-size:13px">
@@ -1210,7 +1244,7 @@ class Component extends DCLogic {
       added: 0, notif: 1,
       lang: 'ar', role: null, profileMenu: false, roleAudit: { reinsurer: [], authority: [] },
       cp: { q: '', group: 'All', result: 'All', checked: {} }, recon: { open: { noStatus: true }, logged: {} },
-      insMode: 'applying', uploads: [], upOb: '', fraud: { open: {}, review: {} }, pdOpen: {}, waitlist: { email: '', done: false },
+      insMode: 'applying', uploads: [], upOb: '', upType: '', upRet: '', upClaims: [], upCp: [], fraud: { open: {}, review: {} }, pdOpen: {}, waitlist: { email: '', done: false },
     };
   }
   componentDidMount() {
@@ -1295,6 +1329,66 @@ class Component extends DCLogic {
   }
   saveFile(name, text, mime) {
     try { const blob = new Blob([text], { type: mime }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); return true; } catch (err) { return false; }
+  }
+  parseCsv(text) {
+    const rows = []; let row = [], f = '', q = false; text = String(text).replace(/^﻿/, '');
+    for (let i = 0; i < text.length; i++) { const c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true; else if (c === ',') { row.push(f); f = ''; } else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; } else f += c; }
+    if (f !== '' || row.length) { row.push(f); rows.push(row); }
+    const clean = rows.filter(r => r.some(v => v.trim() !== ''));
+    const head = (clean[0] || []).map(h => h.trim().toLowerCase().replace(/[\s-]+/g, '_'));
+    return { head, rows: clean.slice(1).map(r => { const o = {}; head.forEach((h, i) => { o[h] = (r[i] || '').trim(); }); return o; }) };
+  }
+  normDate(v) {
+    const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; v = String(v || '').trim(); let d, m, y, x;
+    if ((x = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) { y = +x[1]; m = +x[2]; d = +x[3]; }
+    else if ((x = v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/))) { d = +x[1]; m = +x[2]; y = +x[3]; }
+    else if ((x = v.match(/^(\d{1,2}) ([A-Za-z]{3}) (\d{4})$/))) { d = +x[1]; m = M.findIndex(k => k.toLowerCase() === x[2].toLowerCase()) + 1; y = +x[3]; }
+    else return null;
+    if (!(m >= 1 && m <= 12 && d >= 1 && d <= 31 && y > 1900 && y < 2200)) return null;
+    const dt = new Date(Date.UTC(y, m - 1, d)); if (dt.getUTCDate() !== d) return null;
+    return String(d).padStart(2, '0') + ' ' + M[m - 1] + ' ' + y;
+  }
+  checkUpload(T, text) {
+    // returns { ok, en, ar, claims?, cp? }
+    const P = this.parseCsv(text); const D = window.HAWKMA_DATA;
+    if (!P.head.length) return { ok: false, en: 'The file is empty.', ar: 'الملف فارغ.' };
+    const miss = T.cols.filter(c => !P.head.includes(c)).concat(T.anyOf && !T.anyOf.some(c => P.head.includes(c)) ? [T.anyOf.join(' or ')] : []);
+    if (miss.length) return { ok: false, en: 'Missing columns: ' + miss.join(', ') + '. Download the template for the expected header.', ar: 'أعمدة ناقصة: ' + miss.join('، ') + '. نزّل النموذج لمعرفة العناوين المطلوبة.' };
+    if (!P.rows.length) return { ok: false, en: 'Columns match, but there are no data rows.', ar: 'الأعمدة مطابقة، لكن لا توجد صفوف بيانات.' };
+    const bad = []; const num = (v) => v !== '' && !isNaN(Number(String(v).replace(/,/g, '')));
+    P.rows.forEach((r, i) => { const n = i + 2;
+      const B = (en, a) => bad.push({ n, en: 'row ' + n + ': ' + en, ar: 'الصف ' + n + ': ' + a });
+      T.cols.forEach(c => { if (!r[c]) B(c + ' is blank', 'العمود ' + c + ' فارغ'); });
+      (T.numeric || (T.id === 'claims' ? ['amount_sar'] : [])).forEach(c => { if (r[c] && !num(r[c])) B(c + ' is not a number', 'العمود ' + c + ' ليس رقماً'); });
+      (T.dates || (T.id === 'claims' ? ['cover_start', 'cover_end', 'claim_date'] : [])).forEach(c => { if (r[c] && !this.normDate(r[c])) B(c + ' is not a date (use YYYY-MM-DD)', 'العمود ' + c + ' ليس تاريخاً (استخدم YYYY-MM-DD)'); });
+      if (T.anyOf && T.id !== 'counterparties' && !T.anyOf.some(c => r[c])) B('needs ' + T.anyOf.join(' or '), 'يلزم ' + T.anyOf.join(' أو ')); });
+    const badRows = new Set(bad.map(b => b.n)).size; const good = P.rows.length - badRows;
+    const probs = bad.length ? ' ' + bad.length + ' problem' + (bad.length > 1 ? 's' : '') + ', first: ' + bad[0].en + '.' : '';
+    const probsAr = bad.length ? ' عدد المشكلات: ' + bad.length + '، أولها: ' + bad[0].ar + '.' : '';
+    const base = { ok: bad.length === 0 ? true : good > 0 ? 'partial' : false, en: P.rows.length + (P.rows.length === 1 ? ' row' : ' rows') + ' read, ' + good + ' valid.' + probs, ar: 'قُرئت صفوف: ' + P.rows.length + '، الصالحة منها: ' + good + '.' + probsAr };
+    if (T.id === 'claims') {
+      const known = new Set(D.claims.map(c => c.id).concat(this.state.upClaims.map(c => c.id)));
+      const yes = (v) => /^(yes|y|true|1)$/i.test(String(v || '').trim()); const int = (v, d) => v === '' || v == null ? d : Math.round(Number(String(v).replace(/,/g, '')));
+      const claims = []; let dup = 0;
+      P.rows.forEach((r, i) => { const n = 'row ' + (i + 2); if (bad.some(b => 'row ' + b.n === n)) return; if (known.has(r.claim_id)) { dup++; return; } known.add(r.claim_id);
+        claims.push({ id: r.claim_id, member: r.member_id, type: r.claim_type, provider: r.provider, amount: Number(r.amount_sar.replace(/,/g, '')), coverStart: this.normDate(r.cover_start), coverEnd: this.normDate(r.cover_end), claimDate: this.normDate(r.claim_date),
+          changedDaysBefore: r.days_since_details_changed === '' || r.days_since_details_changed == null ? null : int(r.days_since_details_changed, null), payee: /third/i.test(r.payee || '') ? 'Third party' : /provider/i.test(r.payee || '') ? 'Provider' : 'Member',
+          sameCover: int(r.same_cover_claims, 1), providers: int(r.providers_count, 1), quick: yes(r.quick_claim), highClaims12m: int(r.high_claims_12m, 0),
+          address: /po ?box/i.test(r.address_type || '') ? 'PO box' : /hotel/i.test(r.address_type || '') ? 'Hotel' : 'Home', uploaded: true }); });
+      const fl = claims.filter(c => D.checkClaim(c).length).length;
+      return Object.assign(base, { claims, en: base.en + ' ' + claims.length + ' added to Fraud Indicator Checks, ' + fl + ' flagged.' + (dup ? ' ' + dup + ' skipped (claim ID already listed).' : ''),
+        ar: base.ar + ' أُضيف إلى فحص مؤشرات الاحتيال: ' + claims.length + '، المحالة للمراجعة منها: ' + fl + '.' + (dup ? ' تُخطي ' + dup + ' (رقم المطالبة مدرج مسبقاً).' : '') });
+    }
+    if (T.id === 'counterparties') {
+      const E = D.market.entities; const dig = (v) => String(v || '').replace(/[^0-9/]/g, ''); const nm = (v) => String(v || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      const cp = P.rows.map(r => { const e = (r.unified_id && E.find(x => dig(x.crn) === dig(r.unified_id))) || (r.licence_no && E.find(x => dig(x.licence) === dig(r.licence_no))) || E.find(x => nm(x.name) === nm(r.name) || nm(x.legal) === nm(r.name));
+        return { given: r.name, id: r.unified_id || r.licence_no || '', e }; });
+      const m = cp.filter(x => x.e).length;
+      return Object.assign(base, { cp, ok: m === P.rows.length ? true : m > 0 ? 'partial' : false, en: P.rows.length + (P.rows.length === 1 ? ' row' : ' rows') + ' read. ' + m + ' matched in the register, ' + (P.rows.length - m) + ' not found.', ar: 'قُرئت صفوف: ' + P.rows.length + '. المطابق في السجل: ' + m + '، وغير الموجود: ' + (P.rows.length - m) + '.' });
+    }
+    return base;
   }
   packFileName() { return this.profile().org.replace(/[^A-Za-z0-9]+/g, '_') + '_Inspection_Pack_' + new Date().toISOString().slice(0, 10) + '.html'; }
   buildPack() {
@@ -1586,7 +1680,7 @@ class Component extends DCLogic {
     const modeBtn = (on) => ({ fontSize: '12px', fontWeight: 600, padding: '0 12px', height: '34px', border: 0, background: on ? '#0B1B2E' : '#FFFFFF', color: on ? '#FFFFFF' : '#5A6A78', cursor: 'pointer', whiteSpace: 'nowrap' });
     const FIx = {}; D.fraudIndicators.forEach(x => { FIx[x.id] = x; });
     const FR = S.fraud; const setFR = (patch) => this.setState(s => ({ fraud: Object.assign({}, s.fraud, patch) }));
-    const claimRows = D.claims.map(c => { const fired = D.checkClaim(c); const open = !!FR.open[c.id]; const rv = FR.review[c.id];
+    const claimRows = D.claims.concat(S.upClaims).map(c => { const fired = D.checkClaim(c); const open = !!FR.open[c.id]; const rv = FR.review[c.id];
       const decide = (v, en, a) => { setFR({ review: Object.assign({}, FR.review, { [c.id]: v }) }); this.log('Fraud indicator review, ' + c.id + ': ' + v + ' (indicators ' + fired.join(', ') + ')', c.id); this.toast(t(en, a)); };
       return { id: c.id, member: c.member, type: c.type, provider: c.provider, amount: sar(c.amount), claimDate: c.claimDate, n: fired.length, flagged: fired.length > 0, clean: fired.length === 0,
         firedChips: fired.map(k => ({ k, style: this.chip('#FBEAE8', '#B42318') })), noneLabel: t('None', 'لا شيء'),
@@ -1600,6 +1694,47 @@ class Component extends DCLogic {
     const flaggedN = claimRows.filter(r => r.flagged).length;
     const upDefault = licensed ? 'PD-04' : (S.obligations[0] || {}).id;
     const tt = ar && D.trText ? D.trText : (x => x); const obOptions = (licensed ? D.pdpl.map(o => ({ v: o.id, label: o.id + ' · ' + tt(o.title) })) : []).concat(S.obligations.map(o => ({ v: o.id, label: o.id + ' · ' + tt(o.title) })));
+    const upMode = role === 'reinsurer' ? 'reinsurer' : licensed ? 'licensed' : 'applying';
+    const upTypes = D.uploadTypes.filter(x => x.for.includes(upMode)); const UT = upTypes.find(x => x.id === S.upType) || upTypes[0] || D.uploadTypes[0];
+    const retOptions = D.returnsCal.map(r => ({ v: r.ref, label: r.ref + ' · ' + tt(r.name) }));
+    const upLinkOf = () => UT.link === 'obligation' ? (this.state.upOb || upDefault) : UT.link === 'return' ? (this.state.upRet || retOptions[0].v) : '';
+    const upTypeName = (id) => { const x = D.uploadTypes.find(k => k.id === id) || D.uploadTypes[0]; return ar ? x.ar : x.en; };
+    const upMine = S.uploads.filter(u => (u.mode || 'applying') === upMode);
+    const up = {
+      title: upMode === 'reinsurer' ? t('UPLOAD A COUNTERPARTY LIST OR DOCUMENT', 'رفع قائمة أطراف مقابلة أو مستند') : t('UPLOAD DATA OR EVIDENCE', 'رفع بيانات أو أدلة'),
+      typeLbl: t('Type', 'النوع'), linkLbl: UT.link === 'return' ? t('Return', 'التقرير') : t('Obligation', 'الالتزام'),
+      typeOptions: upTypes.map(x => ({ v: x.id, label: ar ? x.ar : x.en })), type: UT.id, setType: (e) => this.setState({ upType: e.target.value }),
+      desc: ar ? UT.descAr : UT.desc, fmt: t('Accepted: ' + UT.fmt + ' · up to 20 MB', 'المقبول: ' + UT.fmtAr + ' · حتى 20 ميغابايت'), accept: UT.accept,
+      needOb: UT.link === 'obligation', needRet: UT.link === 'return', obOptions, upOb: S.upOb || upDefault, setOb: (e) => this.setState({ upOb: e.target.value }),
+      retOptions, upRet: S.upRet || retOptions[0].v, setRet: (e) => this.setState({ upRet: e.target.value }),
+      chooseLbl: t('Choose file', 'اختيار ملف'),
+      hasTemplate: !!UT.cols, templateLbl: t('Download CSV template', 'تنزيل نموذج CSV'),
+      template: () => { const q = (v) => /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; const head = UT.cols.concat((UT.opt || []).filter(c => !UT.cols.includes(c)));
+        const csv = '﻿' + [head.join(',')].concat((UT.sample || []).map(r => r.map(q).join(','))).join('\r\n') + '\r\n'; const name = 'hawkmatech-template-' + UT.id + '.csv';
+        const ok = this.saveFile(name, csv, 'text/csv;charset=utf-8'); this.toast(ok ? t('Template saved as ' + name + '. The sample rows are mock; replace them with your data.', 'حُفظ النموذج باسم ' + name + '. الصفوف النموذجية تجريبية؛ استبدلها ببياناتك.') : t('The browser blocked the download.', 'منع المتصفح التنزيل.')); },
+      colsLbl: UT.cols ? t('Required columns: ', 'الأعمدة المطلوبة: ') + UT.cols.join(', ') + (UT.anyOf ? t(', and ' + UT.anyOf.join(' or '), '، و' + UT.anyOf.join(' أو ')) : '') : '',
+      hint: t('Files stay in this browser tab only; nothing is sent anywhere.', 'تبقى الملفات في هذه النافذة فقط ولا تُرسل إلى أي جهة.'),
+      onFile: (e) => { const file = e.target.files && e.target.files[0]; e.target.value = ''; if (!file) return; const T = UT; const link = upLinkOf(); const who = this.profile().user;
+        const ext = '.' + (file.name.split('.').pop() || '').toLowerCase(); const add = (res) => {
+          this.setState(s => ({ uploads: [{ mode: upMode, type: T.id, name: file.name, size: file.size, link, when: this.now(), who, ok: res.ok, en: res.en, ar: res.ar }, ...s.uploads],
+            upClaims: res.claims ? s.upClaims.concat(res.claims) : s.upClaims, upCp: res.cp ? res.cp : s.upCp }));
+          this.log(T.en + ' uploaded: ' + file.name + (res.ok === false ? ' (rejected: ' + res.en + ')' : res.ok ? ' (' + res.en + ')' : '') + ' Held in browser memory only.', link || T.en);
+          this.toast(t(file.name + ': ' + (res.en || 'listed' + (link ? ' against ' + link : '') + '.'), file.name + ': ' + (res.ar || 'أُدرج' + (link ? ' مقابل ' + link : '') + '.'))); };
+        if (!T.accept.split(',').includes(ext)) return add({ ok: false, en: 'Not accepted for this type. Use ' + T.fmt + '.', ar: 'غير مقبول لهذا النوع. استخدم ' + T.fmtAr + '.' });
+        if (file.size > 20 * 1024 * 1024) return add({ ok: false, en: 'Larger than 20 MB.', ar: 'أكبر من 20 ميغابايت.' });
+        if (!T.cols) return add({ ok: null, en: '', ar: '' });
+        const rd = new FileReader(); rd.onload = () => add(this.checkUpload(T, rd.result)); rd.onerror = () => add({ ok: false, en: 'The file could not be read.', ar: 'تعذّرت قراءة الملف.' }); rd.readAsText(file); },
+      has: upMine.length > 0, none: upMine.length === 0, noneLbl: t('No files uploaded in this session yet.', 'لم يُرفع أي ملف في هذه الجلسة بعد.'),
+      head: [t('FILE', 'الملف'), t('TYPE', 'النوع'), t('LINKED TO', 'مرتبط بـ'), t('CHECK', 'الفحص'), t('UPLOADED', 'تاريخ الرفع'), t('BY', 'بواسطة')],
+      rows: upMine.map(u => ({ name: u.name, size: (u.size / 1024).toFixed(1) + ' KB', type: upTypeName(u.type || 'evidence'), link: u.link || u.ob || '-',
+        check: u.ok === true ? t('Passed', 'اجتاز') : u.ok === 'partial' ? t('Partly accepted', 'مقبول جزئياً') : u.ok === false ? t('Rejected', 'مرفوض') : t('Listed, content not checked', 'مُدرج، المحتوى غير مفحوص'), checkNote: ar ? (u.ar || '') : (u.en || ''),
+        checkStyle: u.ok === true ? this.chip('#E6F4EE', '#06694A') : u.ok === 'partial' ? this.chip('#FCF1E3', '#B45309') : u.ok === false ? this.chip('#FBEAE8', '#B42318') : this.chip('#EEF1F4', '#5A6A78'), when: u.when, who: u.who })),
+      cpHas: upMode === 'reinsurer' && S.upCp.length > 0, cpTitle: t('UPLOADED LIST CHECKED AGAINST THE REGISTER', 'القائمة المرفوعة مقارنة بالسجل'),
+      cpHead: [t('NAME IN YOUR LIST', 'الاسم في قائمتك'), t('ID GIVEN', 'الرقم المُدخل'), t('REGISTER MATCH', 'المطابق في السجل'), t('RESULT', 'النتيجة')],
+      cpRows: S.upCp.map(x => { if (!x.e) return { given: x.given, id: x.id || '-', match: t('Not found in the register', 'غير موجود في السجل'), type: '', result: t('Not in register', 'غير مدرج في السجل'), resultStyle: this.chip('#FBEAE8', '#B42318'), note: t('No row with this Unified ID, licence number or exact name. Confirm with the Authority.', 'لا يوجد صف بهذا الرقم الموحد أو رقم الترخيص أو الاسم. تحقق مع الهيئة.') };
+        const st = D.market.statusOf(x.e, D.today); const [result, note] = cpResult(Object.assign({}, x.e, st));
+        return { given: x.given, id: x.id || '-', match: x.e.name + (x.e.crn ? ' · ' + x.e.crn : ''), type: x.e.type, result, resultStyle: cpStyle(result), note }; }),
+    };
     const lx = {
       licensed, applying: !licensed,
       modeApplying: () => this.setMode('applying'), modeLicensed: () => this.setMode('licensed'), applyStyle: modeBtn(!licensed), licStyle: modeBtn(licensed),
@@ -1631,7 +1766,7 @@ class Component extends DCLogic {
         open, toggle: () => this.setState(s => ({ pdOpen: Object.assign({}, s.pdOpen, { [o.id]: !open }) })), toggleLabel: open ? t('Hide text', 'إخفاء النص') : t('Show text', 'عرض النص'), srcL: srcLink('pdpl') }; }),
       pdHead: [t('ID', 'المعرّف'), t('ARTICLE', 'المادة'), t('OBLIGATION', 'الالتزام'), t('OWNER', 'المسؤول'), t('EVIDENCE', 'الأدلة'), t('STATUS', 'الحالة')],
       frTitle: t('Fraud indicator checks', 'فحص مؤشرات الاحتيال'),
-      frSub: ar ? `${claimRows.length} مطالبة تجريبية · ${flaggedN} محالة للمراجعة · ${claimRows.length - flaggedN} دون مؤشرات · حد المراجعة ${sar(D.fraudThreshold)} (تجريبي)` : `${claimRows.length} mock claims · ${flaggedN} flagged for review · ${claimRows.length - flaggedN} with no indicator · review threshold ${sar(D.fraudThreshold)} (mock)`,
+      frSub: ar ? `${D.claims.length} مطالبة تجريبية${S.upClaims.length ? ' + ' + S.upClaims.length + ' مرفوعة' : ''} · ${flaggedN} محالة للمراجعة · ${claimRows.length - flaggedN} دون مؤشرات · حد المراجعة ${sar(D.fraudThreshold)} (تجريبي)` : `${D.claims.length} mock claims${S.upClaims.length ? ' + ' + S.upClaims.length + ' uploaded' : ''} · ${flaggedN} flagged for review · ${claimRows.length - flaggedN} with no indicator · review threshold ${sar(D.fraudThreshold)} (mock)`,
       frBanner: t('Rule checks from the regulator\'s published indicators. Flags for human review, not a fraud verdict.', 'فحوص قواعد مبنية على المؤشرات التي نشرتها الجهة الرقابية. الإحالات للمراجعة البشرية، وليست حكماً بوجود احتيال.'),
       frBannerSub: t('Indicator text is verbatim from Table III: Typical Policyholder Fraud Indicators, Anti Fraud Regulation (SAMA, 2008), as published on ia.gov.sa. Issued by SAMA, now supervised by the Insurance Authority. The rule that tests each indicator is Hawkmatech\'s design. Claims, members and providers are invented.', 'نص المؤشرات منقول حرفياً من الجدول الثالث: المؤشرات النموذجية لاحتيال حملة الوثائق، لائحة مكافحة الاحتيال (ساما، 2008)، كما هي منشورة في ia.gov.sa، ونقلناه بالإنجليزية كما ورد. صادرة عن البنك المركزي السعودي (ساما)، والإشراف الآن لهيئة التأمين. القاعدة التي تختبر كل مؤشر من تصميم Hawkmatech. المطالبات والأعضاء ومقدمو الخدمة وهميون.'),
       frSrc: srcLink('antifraud'), claims: claimRows,
@@ -1670,7 +1805,7 @@ class Component extends DCLogic {
     const OUT = {
       isSignin: screen === 'signin', isApp: screen !== 'signin',
       isDashboard: screen === 'dashboard', isRegister: screen === 'register', isReadiness: screen === 'readiness', isUpdates: screen === 'updates', isVault: screen === 'vault', isAudit: screen === 'audit', isSettings: screen === 'settings', isMarket: screen === 'market', mk, isCounterparty: screen === 'counterparty', cp, isRecon: screen === 'recon', rc, isArt76: screen === 'art76', w,
-      lx, gx, isSupervision: screen === 'supervision', isReturns: screen === 'returns', isConsult: screen === 'consult', isPdpl: screen === 'pdpl', isFraud: screen === 'fraud', isPricing: screen === 'pricing',
+      lx, gx, up, isSupervision: screen === 'supervision', isReturns: screen === 'returns', isConsult: screen === 'consult', isPdpl: screen === 'pdpl', isFraud: screen === 'fraud', isPricing: screen === 'pricing',
       P, isInsurer: role === 'insurer', profileMenu: S.profileMenu, toggleProfileMenu: () => this.setState(s => ({ profileMenu: !s.profileMenu })),
       profileCards: D.profiles.map(x => Object.assign({}, x, { alt: ar ? x.role : x.roleAr, signIn: () => this.signInAs(x.key) })),
       switchTo: D.profiles.filter(x => x.key !== role).map(x => Object.assign({}, x, { signIn: () => this.signInAs(x.key) })),
@@ -1689,7 +1824,7 @@ class Component extends DCLogic {
       readinessNote: mode === 'application' ? 'Estimated 8 weeks to a complete application at current pace. The business plan cannot be board-approved until the regulator\'s non-objection is in hand.' : 'Ongoing obligations begin on licensing. The monthly risk report, record retention and the technology risk profile are the largest open items.',
       gapsTitle: mode === 'application' ? 'TOP 5 GAPS BLOCKING SUBMISSION' : 'TOP 5 OPEN ONGOING OBLIGATIONS', topGaps, groups, modeApplication: () => this.setState({ readinessMode: 'application' }), modeOngoing: () => this.setState({ readinessMode: 'ongoing' }), appTabStyle: segStyle(mode === 'application'), ongoingTabStyle: segStyle(mode === 'ongoing'),
       showUpdatesList: !X || X.phase === 'running', showResults: !!X && X.phase === 'results', extractRunning: !!X && X.phase === 'running', ex, closeResults: () => this.setState({ extract: null }), updates,
-      vaultSummary: licensed ? t(S.uploads.length + ' files uploaded in this session · evidence is listed against an obligation', S.uploads.length + ' ملفات مرفوعة في هذه الجلسة · كل دليل مدرج مقابل التزام') : ar ? `${D.documents.length} مستنداً · ${D.documents.filter(x => x.status !== 'Current').length} قاربت الانتهاء أو انتهت · ${docs.filter(x => x.linkLabel === 'Unlinked').length} غير مرتبطة` : `${D.documents.length} documents · ${D.documents.filter(x => x.status !== 'Current').length} expiring or expired · ${docs.filter(x => x.linkLabel === 'Unlinked').length} unlinked`, docs, vaultDocOpen: !!vdoc, vd, closeVaultDoc: () => this.setState({ vaultDocId: null }), toastUpload: () => this.toast('Upload is simulated in this prototype.'),
+      vaultSummary: licensed ? t(upMine.length + ' files uploaded in this session · ' + upTypes.length + ' upload types', 'ملفات مرفوعة في هذه الجلسة: ' + upMine.length + ' · أنواع الرفع: ' + upTypes.length) : ar ? `${D.documents.length} مستنداً · ${D.documents.filter(x => x.status !== 'Current').length} قاربت الانتهاء أو انتهت · ${docs.filter(x => x.linkLabel === 'Unlinked').length} غير مرتبطة` : `${D.documents.length} documents · ${D.documents.filter(x => x.status !== 'Current').length} expiring or expired · ${docs.filter(x => x.linkLabel === 'Unlinked').length} unlinked`, docs, vaultDocOpen: !!vdoc, vd, closeVaultDoc: () => this.setState({ vaultDocId: null }), toastUpload: () => this.toast('Upload is simulated in this prototype.'),
       auditRows, auditFilters, toastAudit: () => { const q = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; const rows = (role === 'insurer' ? S.audit : S.roleAudit[role]) || []; const csv = '\ufeff' + [['when', 'who', 'action', 'ref', 'source'].join(',')].concat(rows.map(a => [a.when, a.who, a.what, a.ob, a.source].map(q).join(','))).concat(['', q('Synthetic demonstration data. Not digitally signed.')]).join('\r\n'); const name = 'audit-log-' + new Date().toISOString().slice(0, 10) + '.csv'; const ok = this.saveFile(name, csv, 'text/csv;charset=utf-8'); if (ok) this.log('Exported audit log (CSV, ' + rows.length + ' entries)', role === 'insurer' ? 'Register' : 'Audit'); this.toast(ok ? t('Audit log saved as ' + name + ' (' + rows.length + ' entries, unsigned).', 'حُفظ سجل التدقيق باسم ' + name + ' (' + rows.length + ' قيداً، غير موقّع).') : t('The browser blocked the download.', 'منع المتصفح التنزيل.')); },
       activities, toastIA: () => this.toast('Further Insurance Authority rules and circulars are mapped as they are added. Consultation drafts are tracked, never treated as binding.'),
       toast: S.toast, hasToast: !!S.toast,

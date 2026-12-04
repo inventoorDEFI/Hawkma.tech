@@ -1380,4 +1380,50 @@
     { item: 'Implementation', itemAr: 'التنفيذ والتهيئة', price: 'SAR 10,000 to 50,000', priceAr: '10,000 إلى 50,000 ريال', unit: 'first year only', unitAr: 'السنة الأولى فقط' },
   ];
   D.usage = { filings: 14, rate: 3500, year: '2026' }; // MOCK: 14 filings at a mock SAR 3,500 within the proposed range
+
+  // Upload types (Evidence Vault, Counterparty Check). Column names are Hawkmatech's design, not an Authority template.
+  D.uploadTypes = [
+    { id: 'evidence', en: 'Evidence document', ar: 'مستند دليل', for: ['applying', 'licensed'], link: 'obligation', accept: '.pdf,.doc,.docx,.jpg,.jpeg,.png,.heic',
+      fmt: 'PDF, Word or image', fmtAr: 'PDF أو Word أو صورة',
+      desc: 'Board minutes, approved policies, procedures, contracts, approvals, test reports. Listed against one obligation and included in the inspection pack.',
+      descAr: 'محاضر مجلس الإدارة والسياسات المعتمدة والإجراءات والعقود والموافقات وتقارير الاختبار. يُدرج مقابل التزام واحد ويدخل في حزمة التفتيش.' },
+    { id: 'return', en: 'Regulatory return working file', ar: 'ملف عمل لتقرير رقابي', for: ['licensed'], link: 'return', accept: '.xlsx,.xls,.csv,.pdf',
+      fmt: 'Excel or CSV for the figures, PDF for the signed copy', fmtAr: 'Excel أو CSV للأرقام، وPDF للنسخة الموقعة',
+      desc: 'Listed against one return on the returns calendar. The Authority\'s official return templates are not modelled, so the content is not checked.',
+      descAr: 'يُدرج مقابل تقرير واحد في تقويم التقارير. النماذج الرسمية للهيئة غير مضمّنة، لذلك لا يُفحص المحتوى.' },
+    { id: 'claims', en: 'Claims data file', ar: 'ملف بيانات المطالبات', for: ['licensed'], link: null, accept: '.csv',
+      fmt: 'CSV, one row per claim (save Excel as CSV)', fmtAr: 'CSV، صف لكل مطالبة (احفظ ملف Excel بصيغة CSV)',
+      desc: 'Columns are checked, then every row is run through the ten Table III fraud indicator tests and added to Fraud Indicator Checks.',
+      descAr: 'تُفحص الأعمدة، ثم يُختبر كل صف بمؤشرات الاحتيال العشرة في الجدول الثالث ويُضاف إلى شاشة فحص مؤشرات الاحتيال.',
+      cols: ['claim_id', 'member_id', 'claim_type', 'provider', 'amount_sar', 'cover_start', 'cover_end', 'claim_date'],
+      opt: ['days_since_details_changed', 'payee', 'same_cover_claims', 'providers_count', 'quick_claim', 'high_claims_12m', 'address_type'],
+      sample: [['MOCK-0001', 'M-90001', 'Outpatient', 'Provider X-01 (mock)', '14500', '2026-11-01', '2027-10-31', '2026-11-20', '5', 'Third party', '1', '1', 'no', '0', 'Home'],
+               ['MOCK-0002', 'M-90002', 'Dental', 'Provider X-02 (mock)', '600', '2026-01-01', '2026-12-31', '2026-11-22', '', 'Member', '1', '1', 'no', '0', 'Home']] },
+    { id: 'pdpl', en: 'Personal data records', ar: 'سجلات البيانات الشخصية', for: ['licensed'], link: null, accept: '.csv',
+      fmt: 'CSV, one row per processing activity', fmtAr: 'CSV، صف لكل نشاط معالجة',
+      desc: 'Record of processing activities, including transfers outside the Kingdom. Columns and rows are checked. Not yet linked to the PDPL screen in this prototype.',
+      descAr: 'سجل أنشطة المعالجة، بما فيها النقل خارج المملكة. تُفحص الأعمدة والصفوف. غير مرتبط بعد بشاشة حماية البيانات في هذا النموذج.',
+      cols: ['processing_activity', 'data_categories', 'purpose', 'legal_basis', 'retention_period'], opt: ['transfer_outside_kingdom', 'destination_country'],
+      sample: [['Claims handling (mock)', 'Health data; contact details', 'Settle medical claims', 'Contract', '10 years', 'no', '']] },
+    { id: 'financials', en: 'Financial and solvency figures', ar: 'الأرقام المالية والملاءة', for: ['licensed'], link: null, accept: '.csv',
+      fmt: 'CSV, one row per figure', fmtAr: 'CSV، صف لكل رقم',
+      desc: 'Capital, solvency margin and similar figures. Columns and values are checked. Not yet fed to the Article 76 monitors, which run on mock figures.',
+      descAr: 'رأس المال وهامش الملاءة وأرقام مماثلة. تُفحص الأعمدة والقيم. لا تُغذّي بعد مؤشرات المادة 76 التي تعمل على أرقام تجريبية.',
+      cols: ['metric', 'value_sar', 'as_of_date'], opt: [], numeric: ['value_sar'], dates: ['as_of_date'],
+      sample: [['Paid-up capital (mock)', '400000000', '2026-09-30'], ['Available solvency margin (mock)', '0', '2026-09-30']] },
+    { id: 'counterparties', en: 'Counterparty list', ar: 'قائمة الأطراف المقابلة', for: ['reinsurer'], link: null, accept: '.csv',
+      fmt: 'CSV, one row per counterparty', fmtAr: 'CSV، صف لكل طرف مقابل',
+      desc: 'Each row is matched to the IA register (19 Nov 2026 edition) by Unified ID, then licence number, then exact name, and given the printed-expiry result.',
+      descAr: 'يُطابق كل صف مع سجل الهيئة (إصدار 19 نوفمبر 2026) برقم الهوية الموحد ثم رقم الترخيص ثم الاسم المطابق، ويُعطى نتيجة تاريخ الانتهاء المطبوع.',
+      cols: ['name'], anyOf: ['unified_id', 'licence_no'], opt: ['unified_id', 'licence_no'],
+      sample: [['Example Reinsurance Broker (mock)', '7000000000', '']] },
+    { id: 'regdoc', en: 'Regulatory document received', ar: 'مستند رقابي وارد', for: ['applying', 'licensed', 'reinsurer'], link: null, accept: '.pdf',
+      fmt: 'PDF', fmtAr: 'PDF',
+      desc: 'A circular, draft rule or letter from the Authority. Logged for extraction review. In this prototype the extraction demo runs on the built-in sample, not on the uploaded file.',
+      descAr: 'تعميم أو مسودة قاعدة أو خطاب من الهيئة. يُسجَّل لمراجعة الاستخراج. في هذا النموذج يعمل عرض الاستخراج على العينة المدمجة، لا على الملف المرفوع.' },
+  ];
+  D.uploadTypes.forEach(x => { D.tr[x.en] = x.ar; });
+  (() => { const base = D.trText; if (!base) return;
+    D.trText = (s) => { const m = typeof s === 'string' && s.match(/^(.+?) uploaded: (.+?)(?: \((rejected: )?.+\))? Held in browser memory only\.$/);
+      if (!m) return base(s); const T = D.uploadTypes.find(x => x.en === m[1]); return 'رفع ' + (T ? T.ar : m[1]) + ': ' + m[2] + (m[3] ? ' (مرفوض)' : '') + '. محفوظ في ذاكرة المتصفح فقط.'; }; })();
 })();
